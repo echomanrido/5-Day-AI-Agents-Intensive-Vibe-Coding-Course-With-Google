@@ -381,12 +381,8 @@
     border-radius: 12px;
     padding: 16px 18px;
   }
-  .detail-box.c2-box {
-    border-left: 4px solid #059669;
-  }
-  .detail-box.pdf-box {
-    border-left: 4px solid #2563eb;
-  }
+  .detail-box.c2-box { border-left: 4px solid #059669; }
+  .detail-box.pdf-box { border-left: 4px solid #2563eb; }
   .detail-box h4 {
     font-size: 13.5px;
     font-weight: 800;
@@ -400,21 +396,30 @@
     line-height: 1.65;
     color: var(--text-sub, #475569);
   }
-  .detail-box li {
-    margin-bottom: 6px;
-  }
-  .detail-box li strong {
-    color: var(--text-main, #0f172a);
-  }
+  .detail-box li { margin-bottom: 6px; }
+  .detail-box li strong { color: var(--text-main, #0f172a); }
   .toc-sub-link {
     padding-left: 18px !important;
     font-size: 11.8px !important;
+  }
+  .ch-visual-wrap {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 10px 12px;
+    overflow-x: auto;
   }
 </style>
 
 </head>
 <body data-theme="light">
-  
+  <svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
+  </defs>
+</svg>
   <header>
     <a class="brand" href="index.html">
       <div class="logo-icon">G</div>
@@ -443,7 +448,8 @@
       <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
       <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
 
-      <div class="toc-group">📖 官方 PDF 章節與細項</div>
+      <div class="toc-group">🚀 總流程與官方章節細項</div>
+      <a class="toc-link" href="#day-master-flow">🚀 本日實戰總流程圖</a>
       <a class="toc-link" href="#pdf-outline">📋 官方章節總表 (51 頁)</a>
       <a class="toc-link toc-sub-link" href="#pdf-ch-1">1. Introduction</a>
       <a class="toc-link toc-sub-link" href="#pdf-ch-2">2. The shift from syntax to i…</a>
@@ -473,9 +479,9 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 01 專屬實戰頁 · 官方 PDF (51 頁) 全章節細項 ⇄ 機丙二數位孿生</div>
+        <div class="hero-badge">Day 01 專屬實戰頁 · 開頭總流程圖 + 官方 PDF (51 頁) 圖文並茂全章節細項</div>
         <h2>Day 01：新世代 SDLC（The New SDLC With Vibe Coding）</h2>
-        <p>完整展開 Day 1 白皮書 (51 頁) 全部 7 大章節細項，逐條對應至機丙二 IIoAdapter 虛實雙模架構、intent.md 與 4 階段安全乾跑驗收。</p>
+        <p>從語法轉向意圖、Context Engineering、Factory Model 與 Harness Engineering，全面落地至機丙二 IIoAdapter 虛實雙模架構、intent.md 與 4 階段安全乾跑驗收。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
             <h4>🎯 本日核心重點與機丙二落地</h4>
@@ -484,7 +490,7 @@
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <h4>📖 對應官方課程教材與 PDF</h4>
-              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整展開 <code>The New SDLC With Vibe Coding.pdf</code>（共 51 頁）的<strong>每一個官方章節與子節細項</strong>，逐一對應到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、FX3U 通訊與 FreeCAD 3D 數位孿生。</p>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁一開始即提供 <strong>Day 01 專屬總流程圖</strong>，並將 <code>The New SDLC With Vibe Coding.pdf</code>（共 51 頁）的<strong>每一個官方章節展開為圖文並茂的細項對照</strong>。</p>
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_01_The New SDLC With Vibe Coding/slides.html" target="_blank" rel="noopener">↗ 開啟 Day 1 原始詳細投影片</a>
@@ -494,11 +500,82 @@
         </div>
       </section>
 
+      <section class="section" id="day-master-flow">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">🚀 Day 01 起始總流程圖</span> 從口語需求到機丙二虛實軟體工廠（New SDLC 總流程圖）</div>
+            <div class="sec-sub">完整串聯 Day 1 五大工程支柱：意圖定義 → 四層工廠 → Harness 治具 → 人機 70/30 分工 → 4 階段安全乾跑上機</div>
+          </div>
+        </div>
+        <div class="svg-box" data-zoom="mf-day01">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('mf-day01',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('mf-day01',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('mf-day01')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1110 265" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1110" height="265" fill="#f8fafc"/>
+              <text x="555" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Day 01：從口語需求到機丙二虛實軟體工廠（New SDLC 總流程圖）</text>
+              <path d="M 991 78 L 991 48 L 119 48 L 119 73" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="260" y="35" width="590" height="22" rx="11" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="555" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">🔄 實機測試發現邊界條件（如 EMS 保壓 / 10 秒無料）→ 回流更新 intent.md 與 Harness 測試治具</text>
+              <g>
+                <rect x="24" y="78" width="190" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="78" width="190" height="26" rx="8" fill="#2563eb"/>
+                <text x="119" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">1. 意圖捕獲</text>
+                <text x="119" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Syntax → Intent</text>
+                <text x="119" y="151" text-anchor="middle" font-size="10.2" fill="#334155">Step1 3D + Step2 FX3U</text>
+                <text x="119" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">產出 intent.md + 教師簽核</text>
+              </g>
+              <line x1="214" y1="137" x2="238" y2="137" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="242" y="78" width="190" height="118" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="242" y="78" width="190" height="26" rx="8" fill="#7c3aed"/>
+                <text x="337" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">2. 軟體工廠</text>
+                <text x="337" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">Factory Model</text>
+                <text x="337" y="151" text-anchor="middle" font-size="10.2" fill="#334155">VS 2026 .slnx 四層解耦</text>
+                <text x="337" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">Core / IoAdapters / Twin / Tests</text>
+              </g>
+              <line x1="432" y1="137" x2="456" y2="137" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="460" y="78" width="190" height="118" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="460" y="78" width="190" height="26" rx="8" fill="#059669"/>
+                <text x="555" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">3. 治具建置</text>
+                <text x="555" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Harness Engineering</text>
+                <text x="555" y="151" text-anchor="middle" font-size="10.2" fill="#334155">IIoAdapter 虛擬沙箱</text>
+                <text x="555" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">dotnet build/test + 32 燈觀測</text>
+              </g>
+              <line x1="650" y1="137" x2="674" y2="137" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="678" y="78" width="190" height="118" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="678" y="78" width="190" height="26" rx="8" fill="#d97706"/>
+                <text x="773" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">4. 混合團隊</text>
+                <text x="773" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">70/30 黃金分工</text>
+                <text x="773" y="151" text-anchor="middle" font-size="10.2" fill="#334155">Conductor + Orchestrator</text>
+                <text x="773" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">AI 產碼測試 / 人類控工安</text>
+              </g>
+              <line x1="868" y1="137" x2="892" y2="137" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="896" y="78" width="190" height="118" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                <rect x="896" y="78" width="190" height="26" rx="8" fill="#e11d48"/>
+                <text x="991" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">5. 安全上機</text>
+                <text x="991" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">4 階段乾跑 SOP</text>
+                <text x="991" y="151" text-anchor="middle" font-size="10.2" fill="#334155">3D全測→斷氣→低壓→實機</text>
+                <text x="991" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">零撞機永續教學資產</text>
+              </g>
+              <rect x="24" y="214" width="1062" height="36" rx="10" fill="#0f172a"/>
+              <text x="555" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4ade80">⚙️ 貫穿機丙二虛實雙模引擎：Visual Studio 2026 (C# 14 / .NET 10) ＋ 三菱 FX3U (9600,7,E,1) ＋ FreeCAD 3D STEP 數位孿生</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="pdf-outline">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 51 頁</span> The New SDLC With Vibe Coding.pdf 官方章節總表（點擊章節直達下方細項）</div>
-            <div class="sec-sub">直接萃取自 <code>Doc/The New SDLC With Vibe Coding.pdf</code> 官方 Table of Contents，下方已將每一章完整展開為逐條子節與機丙二實作細項</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 51 頁</span> The New SDLC With Vibe Coding.pdf 官方章節總表（點擊章節直達下方圖文細項）</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/The New SDLC With Vibe Coding.pdf</code> 官方 Table of Contents，下方每一章皆配有專屬視覺圖解與逐條實作細項</div>
           </div>
           <a class="sub-day-pill active" href="./Day_01_The New SDLC With Vibe Coding/Doc/The New SDLC With Vibe Coding.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (51 頁) ↗</a>
         </div>
@@ -560,6 +637,43 @@
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
         </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 01：1. Introduction ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">工場痛點</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">實體機台稀缺</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">32點IO與急停除錯困難</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">時代轉折 (p.9)</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">瓶頸轉向意圖與驗證</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">從手寫語法升級代理工程</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">雙軌目標</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">VS 2026 C# 14</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">FreeCAD 3D + FX3U 連線</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">核心受眾</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">教師 / 工程師 / 學員</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">PO驗收・架構把關・模擬練習</text>
+              </g>
+          </svg>
+        </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
             <h4>📖 官方 PDF 本章所有子節細項</h4>
@@ -587,6 +701,43 @@
             <div class="sec-sub">AI Agents / Vibe Coding → Agentic Engineering / Context Engineering</div>
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 02：2. The shift from syntax to intent ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">原始需求</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Step1 3D + Step2 FX3U</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">零散文字與檢定口語</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">AI 詰問釐清</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">追問安全與邊界</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">EMS保壓 / 10s無料 / Toggle</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Context Engineering</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">32點IO + 官方SFC</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">餵入結構化規格防幻覺</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">產出成果</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">intent.md (Git版控)</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">教師簽核 PO Gate 啟動</text>
+              </g>
+          </svg>
         </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
@@ -617,6 +768,43 @@
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
         </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 03：3. The new software development life cycle ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Core 領域層</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">MechatronicsC2.Core</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">FSM + Safety (零UI零硬體)</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">IoAdapters 層</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">FX3U / VirtualTwin</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">統一實作 IIoAdapter</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">DigitalTwin 層</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">WPF .NET 10 + 3D</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">32綠燈 + 16鈕 + STEP 5軸</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Tests 驗證層</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">xUnit + 30題Evals</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">秒級重跑免接實體PLC</text>
+              </g>
+          </svg>
+        </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
             <h4>📖 官方 PDF 本章所有子節細項</h4>
@@ -644,6 +832,43 @@
             <div class="sec-sub">What's in the harness / Configuring, Running, Feedback Loop, Observing</div>
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 04：4. Harness Engineering: What surrounds the model ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1. Configuring</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">設定建置與邊界</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">dotnet build / IIoAdapter</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2. Running</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">受控沙箱實作</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">VirtualTwinIoAdapter</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3. Feedback Loop</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">單一非零退出碼</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">dotnet test 自主修至全綠</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">4. Observing</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">32點綠燈 + 3D快照</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">全程可視化每步動作</text>
+              </g>
+          </svg>
         </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
@@ -675,6 +900,43 @@
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
         </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 05：5. The developer's evolving role ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Conductor 指揮家</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">近距離引導關鍵核心</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">EMS保壓 + 20ms掃描架構</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Orchestrator 編排者</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">多代理並行產出</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">FX3U + xUnit + 10大UML</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">The 80% Problem</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">最後 20% 決定成敗</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">磁簧微調 / 空壓調壓</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">70/30 黃金分工</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">人類為唯一工安授權者</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">雙人簽核才准上實體機台</text>
+              </g>
+          </svg>
+        </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
             <h4>📖 官方 PDF 本章所有子節細項</h4>
@@ -703,14 +965,51 @@
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
         </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 06：6. Coding agents in practice &amp; Economics ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">隨性 Vibe Coding</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">低 CapEx / 高 OpEx</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">現場抓鬼與撞機成本極高</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">代理工程投資</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">高 CapEx / 低 OpEx</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">前期寫清規格與 IIoAdapter</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">動態上下文</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">按需載入 FX3U / 3D</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">降低 Token 與注意力稀釋</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">跨題資產複用</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">框架複製至丙一/三/四</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">一次投資長期複利</text>
+              </g>
+          </svg>
+        </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
             <h4>📖 官方 PDF 本章所有子節細項</h4>
             <ul>
-              <li><strong>Where coding agents fit & Production-ready Agents (p.35–38)</strong>：將代理無縫嵌入日常開發、重構、測試與文件維護。</li>
+              <li><strong>Where coding agents fit &amp; Production-ready Agents (p.35–38)</strong>：將代理無縫嵌入日常開發、重構、測試與文件維護。</li>
               <li><strong>Hidden Debt of Vibe Coding (p.40)</strong>：低 CapEx、高 OpEx——看似寫得快，但後續修撞機 Bug 與重工成本極高。</li>
               <li><strong>Investment of Agentic Engineering (p.41)</strong>：高 CapEx、低 OpEx——前期投資規格、Harness 與測試，長期維護成本趨近於零。</li>
-              <li><strong>Context Engineering & Intelligent Model Routing (p.41–42)</strong>：以動態技能載入與分級模型路由降低 Token 成本並維持精準度。</li>
+              <li><strong>Context Engineering &amp; Intelligent Model Routing (p.41–42)</strong>：以動態技能載入與分級模型路由降低 Token 成本並維持精準度。</li>
             </ul>
           </div>
           <div class="detail-box c2-box">
@@ -731,6 +1030,43 @@
             <div class="sec-sub">For individual developers / engineering leaders / organizations / Intent as the new Interface</div>
           </div>
           <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="ch-visual-wrap">
+          <svg viewBox="0 0 986 124" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:145px;display:block;">
+            <rect width="986" height="124" fill="#f8fafc"/>
+            <text x="493" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">📊 圖解 07：7. Where to start &amp; Conclusion ⇄ 機丙二落地流程</text>
+              <g>
+                <rect x="24" y="34" width="215" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="24" y="34" width="215" height="22" rx="7" fill="#2563eb"/>
+                <text x="131" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Stage A 3D全測</text>
+                <text x="131" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">免接硬體跑完 30 題</text>
+                <text x="131" y="97" text-anchor="middle" font-size="10" fill="#475569">紅黑料/翻料/急停全綠</text>
+              </g>
+              <line x1="239" y1="73" x2="261" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="265" y="34" width="215" height="78" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+                <rect x="265" y="34" width="215" height="22" rx="7" fill="#7c3aed"/>
+                <text x="372" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Stage B 斷氣點檢</text>
+                <text x="372" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">關閉空壓連線 FX3U</text>
+                <text x="372" y="97" text-anchor="middle" font-size="10" fill="#475569">核對 32 顆 X/Y 綠燈</text>
+              </g>
+              <line x1="480" y1="73" x2="502" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="506" y="34" width="215" height="78" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+                <rect x="506" y="34" width="215" height="22" rx="7" fill="#059669"/>
+                <text x="613" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Stage C 低壓單動</text>
+                <text x="613" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">逐一按 16 顆強制 Y 鈕</text>
+                <text x="613" y="97" text-anchor="middle" font-size="10" fill="#475569">確認無干涉與 EMS 保壓</text>
+              </g>
+              <line x1="721" y1="73" x2="743" y2="73" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="747" y="34" width="215" height="78" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="747" y="34" width="215" height="22" rx="7" fill="#d97706"/>
+                <text x="854" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Stage D 全自動驗收</text>
+                <text x="854" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">實機投料 + 3D 同步</text>
+                <text x="854" y="97" text-anchor="middle" font-size="10" fill="#475569">延遲小於 30ms 正式上線</text>
+              </g>
+          </svg>
         </div>
         <div class="detail-chapter-grid">
           <div class="detail-box pdf-box">
@@ -877,7 +1213,7 @@
             <h4>🎯 如何套用到機丙二</h4>
             <ul>
               <li>傳統實習課學員必須排隊搶一台實體機台，且修改 PLC 階梯圖缺乏版本控制。</li>
-              <li>套用 Ch 01–02 哲學：先將所有實體點位抽象為統一介面 <code class="inline">IIoAdapter</code>，讓同一套 C# 控制核心能一鍵切換「<strong>真實三菱 FX3U 模式</strong>」與「<strong>FreeCAD 3D 數位孿生模式</strong>」。</li>
+              <li>套用 Day 01 Harness Engineering 哲學：先將所有實體點位抽象為統一介面 <code class="inline">IIoAdapter</code>，讓同一套 C# 控制核心能一鍵切換「<strong>真實三菱 FX3U 模式</strong>」與「<strong>FreeCAD 3D 數位孿生模式</strong>」。</li>
               <li>所有需求、規格、程式與測試統一提交至 Git，讓每一版控制邏輯皆可追溯。</li>
             </ul>
           </div>
