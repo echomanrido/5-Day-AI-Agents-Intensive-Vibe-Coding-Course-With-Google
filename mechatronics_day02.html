@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 02：智能體工具（MCP 模型上下文協定、N×M 整合危機與 A2A / A2UI 跨網路溝通） — 機電整合丙級二到數位孿生實戰</title>
+  <title>Day 02：智能體工具與互操作性（Agent Tools & Interoperability） — 機電整合丙級二到數位孿生實戰</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -324,8 +324,8 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 18px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
     border-radius: 14px;
     margin-bottom: 20px;
     align-items: center;
@@ -334,7 +334,7 @@
   .sub-day-label {
     font-size: 12px;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--color-primary, #2563eb);
     margin-right: 6px;
     white-space: nowrap;
   }
@@ -344,77 +344,37 @@
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: var(--text-sub, #475569);
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
     transition: all 0.2s;
   }
   .sub-day-pill:hover {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
+    border-color: var(--color-primary, #2563eb);
+    color: var(--color-primary, #2563eb);
   }
   .sub-day-pill.active {
-    background: #2563eb;
+    background: var(--color-primary, #2563eb);
     color: #ffffff;
-    border-color: #2563eb;
+    border-color: var(--color-primary, #2563eb);
   }
-  .day-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .day-nav-card {
-    display: block;
-    text-decoration: none;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 16px;
-    color: #0f172a;
-    transition: all 0.2s;
-  }
-  .day-nav-card:hover {
-    border-color: #2563eb;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(37,99,235,0.1);
-  }
-  .day-nav-tag {
+  .outline-table th { white-space: nowrap; }
+  .outline-page-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
-    color: #2563eb;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .day-nav-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .day-nav-desc {
-    font-size: 12.2px;
-    color: #475569;
-    line-height: 1.55;
-  }
-  .day-nav-go {
-    margin-top: 10px;
-    font-size: 12px;
     font-weight: 700;
-    color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
   }
 </style>
 
 </head>
 <body data-theme="light">
-  <svg width="0" height="0" style="position:absolute;">
-  <defs>
-    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
-    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
-    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
-    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
-  </defs>
-</svg>
+  
   <header>
     <a class="brand" href="index.html">
       <div class="logo-icon">G</div>
@@ -445,6 +405,7 @@
 
       <div class="toc-group">本頁章節快速跳轉</div>
       <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
+      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
       <a class="toc-link" href="#map-06">對應 06 • Day 2 + Day 3 (FX3U 與 20ms …</a>
       <a class="toc-link" href="#map-11">對應 11 • Day 2 + Day 4 (MCP 排錯與 5-Wh…</a>
       <a class="toc-link" href="#uml-03">03 產生路徑圖 (Control/Data Path)</a>
@@ -463,23 +424,77 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 02 專屬實戰頁 · 5-Day AI Agents Course ⇄ 機丙二數位孿生</div>
-        <h2>Day 02：智能體工具（MCP 模型上下文協定、N×M 整合危機與 A2A / A2UI 跨網路溝通）</h2>
-        <p>將 Day 2 的開放工具與互操作協定套用到機丙二與三菱 PLC FX3U：以分級 MCP Server 打通 3D 模擬沙箱與唯讀遙測，實作獨立 MitsubishiFx3uSerialClient (9600, 7, E, 1) 4-Nibble 解碼器與 32 綠燈/16 強制 Y 鈕互動介面。</p>
+        <div class="hero-badge">Day 02 專屬實戰頁 · 官方 PDF (49 頁) ⇄ 機丙二數位孿生</div>
+        <h2>Day 02：智能體工具與互操作性（Agent Tools & Interoperability）</h2>
+        <p>完整對應 Day 2 白皮書 (49 頁)：MCP Discovery/Configuration/Connection 解決 N×M 危機、A2A 代理協作、A2UI 動態介面與 AP2/UCP 協定，落地於機丙二 MCP 工具分級、三菱 FX3U (9600,7,E,1) 5584 解碼與 32 綠燈/16 強制 Y 鈕介面。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
-            <h4>🎯 本日核心學習重點與機丙二套用</h4>
-            <ul><li><strong>MCP 解決 N×M 危機</strong>：以 <code>virtual-twin-mcp</code>（沙盒讀寫）與 <code>fx3u-telemetry-mcp</code>（唯讀）標準化連接工具與硬體遙測。</li><li><strong>FX3U 真實序列協定</strong>：完整實作 <code>02 35 35 38 34 03 43 33</code> → ASCII <code>5584</code> 特殊位元解碼圖解與 16 組強制 Y 封包。</li><li><strong>A2A / MCP 線上排錯閉環</strong>：工場異常時由 Agent 透過 MCP 拉取 FX3U Log 與 3D 快照，秒級定位 Step 5 卡機根因。</li></ul>
+            <h4>🎯 本日核心重點與機丙二落地</h4>
+            <ul><li><strong>MCP 消弭 N×M 危機</strong>：以分級 MCP Server 隔離 3D 沙箱讀寫與 FX3U 唯讀遙測，禁止 AI 直發 Force Y。</li><li><strong>FX3U 真實序列協定</strong>：完整實作 <code>02 35 35 38 34 03 43 33</code> → ASCII <code>5584</code> 位元解碼圖解與 16 組強制 Y 封包。</li><li><strong>A2A / A2UI 協同落地</strong>：結合 32 綠燈/16 按鈕互動面板與工場異常 MCP 拉取遙測秒級排錯流程。</li></ul>
           </div>
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <h4>📖 對應原始課程教材</h4>
-              <p style="font-size:13px;color:#475569;margin-top:6px;">本頁完整對齊 5-Day AI Agents Intensive Vibe Coding Course 的 <strong>Day 02</strong>，並將其逐項落地於 Visual Studio 2026 (C# 14 / .NET 10 WPF) 機丙二控制系統與 FreeCAD 3D 數位孿生。</p>
+              <h4>📖 對應官方課程教材與 PDF</h4>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Agent Tools & Interoperability_Day_2.pdf</code>（共 49 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
             </div>
-            <div style="margin-top:14px;">
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_02_Agent Tools & Interoperability/index.html" target="_blank" rel="noopener">↗ 開啟 Day 2 原始詳細投影片</a>
+              <a class="sub-day-pill" href="./Day_02_Agent Tools & Interoperability/Doc/Agent Tools & Interoperability_Day_2.pdf" target="_blank" rel="noopener">📄 閱讀官方 PDF</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-outline">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 49 頁</span> Agent Tools & Interoperability_Day_2.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Agent Tools & Interoperability_Day_2.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+          </div>
+          <a class="sub-day-pill active" href="./Day_02_Agent Tools & Interoperability/Doc/Agent Tools & Interoperability_Day_2.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (49 頁) ↗</a>
+        </div>
+        <div class="table-wrap">
+          <table class="outline-table">
+            <thead>
+              <tr>
+                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:10%;">頁碼</th>
+                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><strong>1. Introduction</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why this paper, why now / Who this paper is for</span></td>
+            <td><span class="outline-page-pill">p.6–9</span></td>
+            <td>說明機電系統如何透過開放標準連接 AI Agent、PLC 與 3D 數位孿生，不再寫一次性膠水程式。</td>
+          </tr>
+          <tr>
+            <td><strong>2. The Vibe Coder's View of MCP</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Discovery / Configuration / Connection / Bypassing NxM / Debugging</span></td>
+            <td><span class="outline-page-pill">p.10–16</span></td>
+            <td>建立 <code>virtual-twin-mcp</code> 與唯讀 <code>fx3u-telemetry-mcp</code>，獨立封裝 <code>MitsubishiFx3uSerialClient</code> 並視覺化除錯 <code>5584</code> 解碼。</td>
+          </tr>
+          <tr>
+            <td><strong>3. Agent-to-Agent (A2A) Interoperability</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Agent Card / Registries / Bounded vs. Unbounded / Exposing & Connecting</span></td>
+            <td><span class="outline-page-pill">p.17–31</span></td>
+            <td>分工「實作代理」、「獨立 Verifier 驗證代理」與「工場值班 RCA 代理」，透過結構化介面協同排錯。</td>
+          </tr>
+          <tr>
+            <td><strong>4. Agent-to-UI (A2UI) Interoperability</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Generative UI / Basic Catalog / Two Patterns / Canvas + A2UI</span></td>
+            <td><span class="outline-page-pill">p.32–43</span></td>
+            <td>對應 WPF 數位孿生監控面板：即時渲染 32 顆 X/Y 綠燈、16 顆 Y 強制切換按鈕與 FreeCAD 5 軸 3D 視景。</td>
+          </tr>
+          <tr>
+            <td><strong>5. Agents and Commerce (AP2 & UCP)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Autonomous Procurement / UCP / AP2 Strict Rules</span></td>
+            <td><span class="outline-page-pill">p.43–46</span></td>
+            <td>延伸應用：當 <code>bands.yaml</code> 偵測吸盤老化或電磁閥耗損時，可依嚴格預算規則自動發起備品請購流程。</td>
+          </tr>
+          <tr>
+            <td><strong>6. Conclusion & Endnotes</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Interoperable Agentic Ecosystem</span></td>
+            <td><span class="outline-page-pill">p.47–49</span></td>
+            <td>以 Control/Data Path 雙軌與 UML 循序圖固化 FX3U 與 3D 數位孿生的標準化通訊契約。</td>
+          </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -884,12 +899,8 @@ tools: [Read, Bash(dotnet test), Bash(dotnet build)]
     </main>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="放大檢視">
-  </div>
-
   <footer style="text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#ffffff;margin-top:32px;">
-    5-Day AI Agents Intensive Vibe Coding Course · Day 02 (智能體工具（MCP 模型上下文協定、N×M 整合危機與 A2A / A2UI 跨網路溝通）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
+    5-Day AI Agents Intensive Vibe Coding Course · Day 02 (智能體工具與互操作性（Agent Tools & Interoperability）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
   </footer>
 
   <script>

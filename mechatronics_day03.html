@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 03：智能體技能（程序性記憶 Primitives、SKILL.md 解剖與 DAG 工作流編排） — 機電整合丙級二到數位孿生實戰</title>
+  <title>Day 03：智能體技能與程序性記憶（Agent Skills） — 機電整合丙級二到數位孿生實戰</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -324,8 +324,8 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 18px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
     border-radius: 14px;
     margin-bottom: 20px;
     align-items: center;
@@ -334,7 +334,7 @@
   .sub-day-label {
     font-size: 12px;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--color-primary, #2563eb);
     margin-right: 6px;
     white-space: nowrap;
   }
@@ -344,77 +344,37 @@
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: var(--text-sub, #475569);
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
     transition: all 0.2s;
   }
   .sub-day-pill:hover {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
+    border-color: var(--color-primary, #2563eb);
+    color: var(--color-primary, #2563eb);
   }
   .sub-day-pill.active {
-    background: #2563eb;
+    background: var(--color-primary, #2563eb);
     color: #ffffff;
-    border-color: #2563eb;
+    border-color: var(--color-primary, #2563eb);
   }
-  .day-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .day-nav-card {
-    display: block;
-    text-decoration: none;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 16px;
-    color: #0f172a;
-    transition: all 0.2s;
-  }
-  .day-nav-card:hover {
-    border-color: #2563eb;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(37,99,235,0.1);
-  }
-  .day-nav-tag {
+  .outline-table th { white-space: nowrap; }
+  .outline-page-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
-    color: #2563eb;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .day-nav-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .day-nav-desc {
-    font-size: 12.2px;
-    color: #475569;
-    line-height: 1.55;
-  }
-  .day-nav-go {
-    margin-top: 10px;
-    font-size: 12px;
     font-weight: 700;
-    color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
   }
 </style>
 
 </head>
 <body data-theme="light">
-  <svg width="0" height="0" style="position:absolute;">
-  <defs>
-    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
-    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
-    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
-    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
-  </defs>
-</svg>
+  
   <header>
     <a class="brand" href="index.html">
       <div class="logo-icon">G</div>
@@ -445,6 +405,7 @@
 
       <div class="toc-group">本頁章節快速跳轉</div>
       <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
+      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
       <a class="toc-link" href="#map-02">對應 02 • Day 5 (專案憲章與 4 層指令) 撰寫機丙二專屬…</a>
       <a class="toc-link" href="#map-03">對應 03 • Day 3 + Day 4 (Skill + Hook…</a>
       <a class="toc-link" href="#uml-04">04 產生 Call Graph（函式呼叫圖）</a>
@@ -463,23 +424,82 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 03 專屬實戰頁 · 5-Day AI Agents Course ⇄ 機丙二數位孿生</div>
-        <h2>Day 03：智能體技能（程序性記憶 Primitives、SKILL.md 解剖與 DAG 工作流編排）</h2>
-        <p>將 Day 3 的程序性記憶與 Agent Skills 完整落地到機丙二開發：透過專案憲章、c2-safety-rules SKILL.md、自訂指令 /verify-c2 與獨立 verifier.md 子代理，將機電工安規範與 20ms 掃描邏輯固化為可重複執行的標準技能。</p>
+        <div class="hero-badge">Day 03 專屬實戰頁 · 官方 PDF (62 頁) ⇄ 機丙二數位孿生</div>
+        <h2>Day 03：智能體技能與程序性記憶（Agent Skills）</h2>
+        <p>完整對應 Day 3 白皮書 (62 頁)：SKILL.md Anatomy & Progressive Disclosure、Skills vs. MCP vs. AGENTS.md、Skill Evaluation、Context Overflow、Meta-Skills 與 DAG Orchestration，完整落地於機丙二工安 Skill、Hook 防護與 DAG 呼叫架構。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
-            <h4>🎯 本日核心學習重點與機丙二套用</h4>
-            <ul><li><strong>程序性記憶防 Context 腐爛</strong>：把急停保壓鐵律、復歸先升後翻與 FX3U Nibble 順序寫入 <code>c2-safety-rules/SKILL.md</code>。</li><li><strong>軟約束 + 硬門禁雙層防護</strong>：Skill 讓違規極罕見，搭配 <code>PreToolUse</code> Hook 腳本 <code>fx3u-guard.ps1</code> 讓違規不可能。</li><li><strong>DAG 呼叫與活動編排</strong>：透過自訂指令 <code>/verify-c2</code> 與 UML Call Graph / 活動圖精準掌控執行相依性。</li></ul>
+            <h4>🎯 本日核心重點與機丙二落地</h4>
+            <ul><li><strong>Progressive Disclosure</strong>：清楚區分專案憲章、<code>c2-safety-rules/SKILL.md</code> 與 MCP 工具職責，防止 Context 溢位。</li><li><strong>軟約束 + 硬門禁</strong>：Skill 讓違規極罕見，<code>fx3u-guard.ps1</code> PreToolUse Hook (Exit 2) 讓偷改測試不可能。</li><li><strong>DAG 與流程編排</strong>：對齊 C# Call Graph 與 4 泳道並行活動圖，精準管控實作相依性與執行效能。</li></ul>
           </div>
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <h4>📖 對應原始課程教材</h4>
-              <p style="font-size:13px;color:#475569;margin-top:6px;">本頁完整對齊 5-Day AI Agents Intensive Vibe Coding Course 的 <strong>Day 03</strong>，並將其逐項落地於 Visual Studio 2026 (C# 14 / .NET 10 WPF) 機丙二控制系統與 FreeCAD 3D 數位孿生。</p>
+              <h4>📖 對應官方課程教材與 PDF</h4>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Agent Skills_Day_3.pdf</code>（共 62 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
             </div>
-            <div style="margin-top:14px;">
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_03_Agent Skills/Agent_Skills_Day_3.html" target="_blank" rel="noopener">↗ 開啟 Day 3 原始詳細投影片</a>
+              <a class="sub-day-pill" href="./Day_03_Agent Skills/Doc/Agent Skills_Day_3.pdf" target="_blank" rel="noopener">📄 閱讀官方 PDF</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-outline">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 62 頁</span> Agent Skills_Day_3.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Agent Skills_Day_3.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+          </div>
+          <a class="sub-day-pill active" href="./Day_03_Agent Skills/Doc/Agent Skills_Day_3.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (62 頁) ↗</a>
+        </div>
+        <div class="table-wrap">
+          <table class="outline-table">
+            <thead>
+              <tr>
+                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:10%;">頁碼</th>
+                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><strong>1–2. Introduction & What is an Agent Skill</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Skill Anatomy & Progressive Disclosure / Path A & B / Skill vs. MCP vs. AGENTS.md</span></td>
+            <td><span class="outline-page-pill">p.4–11</span></td>
+            <td>清楚切分：<code>CLAUDE.md</code>（全域憲章）、<code>c2-safety-rules/SKILL.md</code>（工安程序記憶）與 MCP（FX3U/3D 工具連線）。</td>
+          </tr>
+          <tr>
+            <td><strong>3. Why Agent Skills became popular</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Chatbots vs. Coding Agents vs. Multi-Agent Enterprise</span></td>
+            <td><span class="outline-page-pill">p.12–14</span></td>
+            <td>把機丙二領域知識（EMS NC 反邏輯、FX3U 位元序、20ms 掃描）打包成跨 IDE 可攜技能包。</td>
+          </tr>
+          <tr>
+            <td><strong>4. Evaluating Skills</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Trigger as first gate / Tool trajectory / Evaluation Illusion / Token budget / Eval coverage</span></td>
+            <td><span class="outline-page-pill">p.15–24</span></td>
+            <td>確保編輯 FX3U 或復歸邏輯時 100% 觸發 <code>c2-safety-rules</code>，並透過 <code>/verify-c2</code> 驗證輸出品質。</td>
+          </tr>
+          <tr>
+            <td><strong>5. From Prototype to Production</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Agent Runtime / Unit of improvement / Context overflow / Token budget</span></td>
+            <td><span class="outline-page-pill">p.25–31</span></td>
+            <td>避免把 32 點 I/O 與官方 SFC 全塞進 System Prompt 造成 Context 溢出，改以漸進式揭露按需載入。</td>
+          </tr>
+          <tr>
+            <td><strong>6. Meta-Skills & Self-Improving Skills</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Where it falls apart / Where this is going</span></td>
+            <td><span class="outline-page-pill">p.32–35</span></td>
+            <td>將每次工場踩坑（如 Step 5 未讀 <code>e0/e1</code>）透過 5-Whys 沉澱回寫技能與憲章，實現受控自我進化。</td>
+          </tr>
+          <tr>
+            <td><strong>7–8. Composing, Packaging & Selecting Skills</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">DAG Orchestration / Capability Profiles / Context Debt / Shifting Intelligence Left</span></td>
+            <td><span class="outline-page-pill">p.36–41</span></td>
+            <td>用 Call Graph 與 4 泳道活動圖編排「讀 IO → 互鎖 → FSM → 3D 同步」DAG 流程，並以 Hook Exit 2 鎖死紅線。</td>
+          </tr>
+          <tr>
+            <td><strong>Appendix A & B</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Practical Cheatsheet (Minimal SKILL.md, Skill Smells, Checklists) & Vertical Case Study</span></td>
+            <td><span class="outline-page-pill">p.43–56</span></td>
+            <td>以機丙二垂直領域示範「Read / Draft / Act」三階權限階梯與部署檢查清單。</td>
+          </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -836,12 +856,8 @@ if ($ToolTarget -match "Tests" -and $env:BUGFIX_MODE -eq "1") {
     </main>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="放大檢視">
-  </div>
-
   <footer style="text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#ffffff;margin-top:32px;">
-    5-Day AI Agents Intensive Vibe Coding Course · Day 03 (智能體技能（程序性記憶 Primitives、SKILL.md 解剖與 DAG 工作流編排）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
+    5-Day AI Agents Intensive Vibe Coding Course · Day 03 (智能體技能與程序性記憶（Agent Skills）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
   </footer>
 
   <script>

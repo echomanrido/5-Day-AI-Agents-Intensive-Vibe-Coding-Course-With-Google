@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 01：新世代 SDLC（從語法到意圖的轉移、Coding Agents 與混合開發團隊） — 機電整合丙級二到數位孿生實戰</title>
+  <title>Day 01：新世代 SDLC（The New SDLC With Vibe Coding） — 機電整合丙級二到數位孿生實戰</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -324,8 +324,8 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 18px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
     border-radius: 14px;
     margin-bottom: 20px;
     align-items: center;
@@ -334,7 +334,7 @@
   .sub-day-label {
     font-size: 12px;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--color-primary, #2563eb);
     margin-right: 6px;
     white-space: nowrap;
   }
@@ -344,77 +344,37 @@
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: var(--text-sub, #475569);
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
     transition: all 0.2s;
   }
   .sub-day-pill:hover {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
+    border-color: var(--color-primary, #2563eb);
+    color: var(--color-primary, #2563eb);
   }
   .sub-day-pill.active {
-    background: #2563eb;
+    background: var(--color-primary, #2563eb);
     color: #ffffff;
-    border-color: #2563eb;
+    border-color: var(--color-primary, #2563eb);
   }
-  .day-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .day-nav-card {
-    display: block;
-    text-decoration: none;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 16px;
-    color: #0f172a;
-    transition: all 0.2s;
-  }
-  .day-nav-card:hover {
-    border-color: #2563eb;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(37,99,235,0.1);
-  }
-  .day-nav-tag {
+  .outline-table th { white-space: nowrap; }
+  .outline-page-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
-    color: #2563eb;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .day-nav-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .day-nav-desc {
-    font-size: 12.2px;
-    color: #475569;
-    line-height: 1.55;
-  }
-  .day-nav-go {
-    margin-top: 10px;
-    font-size: 12px;
     font-weight: 700;
-    color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
   }
 </style>
 
 </head>
 <body data-theme="light">
-  <svg width="0" height="0" style="position:absolute;">
-  <defs>
-    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
-    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
-    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
-    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
-  </defs>
-</svg>
+  
   <header>
     <a class="brand" href="index.html">
       <div class="logo-icon">G</div>
@@ -445,6 +405,7 @@
 
       <div class="toc-group">本頁章節快速跳轉</div>
       <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
+      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
       <a class="toc-link" href="#real-photos">實體圖與 3D 模型 機電整合丙級第二題：官方機構圖、實體照、流程圖與…</a>
       <a class="toc-link" href="#hardware-spec">動作說明與 I/O 機丙二完整動作規範、控制面板與三菱 FX3U I/…</a>
       <a class="toc-link" href="#map-01">對應 01 • Day 1 (新世代 SDLC) PLC 邏輯轉 C#…</a>
@@ -464,23 +425,82 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 01 專屬實戰頁 · 5-Day AI Agents Course ⇄ 機丙二數位孿生</div>
-        <h2>Day 01：新世代 SDLC（從語法到意圖的轉移、Coding Agents 與混合開發團隊）</h2>
-        <p>將 Day 1 的新世代軟體開發生命週期範式完整套用到機電整合丙級第二題：以統一 IIoAdapter 虛實雙模架構隔離硬體、透過口語詰問產出 intent.md，並落實人機 70/30 黃金分工與 4 階段安全乾跑驗收。</p>
+        <div class="hero-badge">Day 01 專屬實戰頁 · 官方 PDF (51 頁) ⇄ 機丙二數位孿生</div>
+        <h2>Day 01：新世代 SDLC（The New SDLC With Vibe Coding）</h2>
+        <p>完整對應 Day 1 白皮書 (51 頁)：從語法轉向意圖、Context Engineering、Factory Model 與 Harness Engineering，並將其落地至機丙二 IIoAdapter 虛實雙模架構、intent.md 與 4 階段安全乾跑驗收。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
-            <h4>🎯 本日核心學習重點與機丙二套用</h4>
-            <ul><li><strong>從語法到意圖</strong>：彙整 Step1 (3D) 與 Step2 (FX3U) 需求為版本控管的 <code>intent.md</code>，由指導教師簽核 PO Gate。</li><li><strong>Visual Studio 2026 四層解耦</strong>：建立 <code>MechatronicsC2.slnx</code> 與 <code>IIoAdapter</code>，讓 Coding Agent 在無硬體環境高速開發。</li><li><strong>混合團隊 70/30 範式</strong>：AI 承擔 70% 通訊/FSM/測試/UML，工程師主導 30% 空壓氣源、磁簧感測與 4 階段乾跑驗收。</li></ul>
+            <h4>🎯 本日核心重點與機丙二落地</h4>
+            <ul><li><strong>Intent as Interface</strong>：彙整 Step1 (3D) 與 Step2 (FX3U) 為版本控管 <code>intent.md</code> 並由教師簽核 PO Gate。</li><li><strong>Harness Engineering</strong>：以 <code>MechatronicsC2.slnx</code> 四層分層與 <code>IIoAdapter</code> 隔離硬體，在無實機環境驗證全流程。</li><li><strong>Conductors &amp; Orchestrators</strong>：人機 70/30 分工搭配 4 階段乾跑驗收 SOP，確保零事故上機。</li></ul>
           </div>
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <h4>📖 對應原始課程教材</h4>
-              <p style="font-size:13px;color:#475569;margin-top:6px;">本頁完整對齊 5-Day AI Agents Intensive Vibe Coding Course 的 <strong>Day 01</strong>，並將其逐項落地於 Visual Studio 2026 (C# 14 / .NET 10 WPF) 機丙二控制系統與 FreeCAD 3D 數位孿生。</p>
+              <h4>📖 對應官方課程教材與 PDF</h4>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>The New SDLC With Vibe Coding.pdf</code>（共 51 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
             </div>
-            <div style="margin-top:14px;">
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_01_The New SDLC With Vibe Coding/slides.html" target="_blank" rel="noopener">↗ 開啟 Day 1 原始詳細投影片</a>
+              <a class="sub-day-pill" href="./Day_01_The New SDLC With Vibe Coding/Doc/The New SDLC With Vibe Coding.pdf" target="_blank" rel="noopener">📄 閱讀官方 PDF</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-outline">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 51 頁</span> The New SDLC With Vibe Coding.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/The New SDLC With Vibe Coding.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+          </div>
+          <a class="sub-day-pill active" href="./Day_01_The New SDLC With Vibe Coding/Doc/The New SDLC With Vibe Coding.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (51 頁) ↗</a>
+        </div>
+        <div class="table-wrap">
+          <table class="outline-table">
+            <thead>
+              <tr>
+                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:10%;">頁碼</th>
+                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><strong>1. Introduction</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why this paper, why now / Who this paper is for</span></td>
+            <td><span class="outline-page-pill">p.6–9</span></td>
+            <td>確立為何用 C# + AI Agent 開發 PC-based 機丙二與數位孿生，解決實體機台不足與除錯困難。</td>
+          </tr>
+          <tr>
+            <td><strong>2. The shift from syntax to intent</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Vibe Coding → Agentic Engineering / Context Engineering</span></td>
+            <td><span class="outline-page-pill">p.10–18</span></td>
+            <td>將機丙二口語需求（Step1 3D + Step2 FX3U）透過教師詰問結構化為 <code>intent.md</code>，避免隨性寫法。</td>
+          </tr>
+          <tr>
+            <td><strong>3. The new software development life cycle</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">AI transforms 6 SDLC phases / The Factory Model</span></td>
+            <td><span class="outline-page-pill">p.19–25</span></td>
+            <td>以 Visual Studio 2026 <code>MechatronicsC2.slnx</code> 四層解耦打造可重複產出控制碼與測試的軟體工廠。</td>
+          </tr>
+          <tr>
+            <td><strong>4. Harness Engineering: What surrounds the model</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Configuring / Running / Feedback Loop / Observing</span></td>
+            <td><span class="outline-page-pill">p.26–30</span></td>
+            <td>圍繞模型建置 <code>IIoAdapter</code> 虛擬沙箱、xUnit 測試治具與 32 點 I/O 觀測儀表板。</td>
+          </tr>
+          <tr>
+            <td><strong>5. The developer's evolving role</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Conductors vs. Orchestrators / The 80% problem</span></td>
+            <td><span class="outline-page-pill">p.31–34</span></td>
+            <td>落實人機 70/30 分工：AI 負責 70% 通訊/FSM/測試，工程師攻克最後 20~30% 工安與實體調校。</td>
+          </tr>
+          <tr>
+            <td><strong>6. Coding agents in practice & Economics</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Hidden Debt vs. Agentic Investment / Dynamic Context & Routing</span></td>
+            <td><span class="outline-page-pill">p.35–42</span></td>
+            <td>前期投資 <code>IIoAdapter</code> 與規格（高 CapEx），換取後續零撞機、低維護成本（低 OpEx）。</td>
+          </tr>
+          <tr>
+            <td><strong>7. Where to start & Conclusion</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Individual / Leaders / Organizations / Intent as the new Interface</span></td>
+            <td><span class="outline-page-pill">p.43–51</span></td>
+            <td>以 4 階段安全乾跑驗收 SOP（3D 全測 → 斷氣 32 燈 → 低壓 16 鈕 → 實機全自動）穩健落地。</td>
+          </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -786,12 +806,8 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
     </main>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="放大檢視">
-  </div>
-
   <footer style="text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#ffffff;margin-top:32px;">
-    5-Day AI Agents Intensive Vibe Coding Course · Day 01 (新世代 SDLC（從語法到意圖的轉移、Coding Agents 與混合開發團隊）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
+    5-Day AI Agents Intensive Vibe Coding Course · Day 01 (新世代 SDLC（The New SDLC With Vibe Coding）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
   </footer>
 
   <script>

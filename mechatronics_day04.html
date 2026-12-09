@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 04：安全與評估（信任雙軸重構、沙箱隔離、7 大安全支柱與意圖品質評估） — 機電整合丙級二到數位孿生實戰</title>
+  <title>Day 04：安全防禦與品質評估（Vibe Coding Agent Security and Evaluation） — 機電整合丙級二到數位孿生實戰</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -324,8 +324,8 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 18px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
     border-radius: 14px;
     margin-bottom: 20px;
     align-items: center;
@@ -334,7 +334,7 @@
   .sub-day-label {
     font-size: 12px;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--color-primary, #2563eb);
     margin-right: 6px;
     white-space: nowrap;
   }
@@ -344,77 +344,37 @@
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: var(--text-sub, #475569);
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
     transition: all 0.2s;
   }
   .sub-day-pill:hover {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
+    border-color: var(--color-primary, #2563eb);
+    color: var(--color-primary, #2563eb);
   }
   .sub-day-pill.active {
-    background: #2563eb;
+    background: var(--color-primary, #2563eb);
     color: #ffffff;
-    border-color: #2563eb;
+    border-color: var(--color-primary, #2563eb);
   }
-  .day-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .day-nav-card {
-    display: block;
-    text-decoration: none;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 16px;
-    color: #0f172a;
-    transition: all 0.2s;
-  }
-  .day-nav-card:hover {
-    border-color: #2563eb;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(37,99,235,0.1);
-  }
-  .day-nav-tag {
+  .outline-table th { white-space: nowrap; }
+  .outline-page-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
-    color: #2563eb;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .day-nav-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .day-nav-desc {
-    font-size: 12.2px;
-    color: #475569;
-    line-height: 1.55;
-  }
-  .day-nav-go {
-    margin-top: 10px;
-    font-size: 12px;
     font-weight: 700;
-    color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
   }
 </style>
 
 </head>
 <body data-theme="light">
-  <svg width="0" height="0" style="position:absolute;">
-  <defs>
-    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
-    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
-    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
-    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
-  </defs>
-</svg>
+  
   <header>
     <a class="brand" href="index.html">
       <div class="logo-icon">G</div>
@@ -445,6 +405,7 @@
 
       <div class="toc-group">本頁章節快速跳轉</div>
       <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
+      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
       <a class="toc-link" href="#map-07">對應 07 • Day 4 (本地 TDD 自我驗證) 本地 Feed…</a>
       <a class="toc-link" href="#map-08">對應 08 • Day 4 (30 題 Continuous Eval…</a>
       <a class="toc-link" href="#map-10">對應 10 • Day 4 (bands.yaml 監控閉環) ban…</a>
@@ -463,23 +424,82 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 04 專屬實戰頁 · 5-Day AI Agents Course ⇄ 機丙二數位孿生</div>
-        <h2>Day 04：安全與評估（信任雙軸重構、沙箱隔離、7 大安全支柱與意圖品質評估）</h2>
-        <p>將 Day 4 的外部安全包絡與雙軸品質評估完整落實於機丙二：在 3D 沙箱中以 TDD 自我驗證 FX3U 解碼與 EMS 保壓不掉料，建置 30 題 CI Continuous Evals (≥95%) 與 bands.yaml 實機健康控制帶。</p>
+        <div class="hero-badge">Day 04 專屬實戰頁 · 官方 PDF (41 頁) ⇄ 機丙二數位孿生</div>
+        <h2>Day 04：安全防禦與品質評估（Vibe Coding Agent Security and Evaluation）</h2>
+        <p>完整對應 Day 4 白皮書 (41 頁)：7-Pillar Agent Security Architecture、Sandboxes & Supply Chain、Zero Ambient Authority & JIT Downscoping、Red/Blue/Green Security Teaming、Observability 與 Intent-Driven Evaluation，完整落地於機丙二安全包絡、30 題 Evals 與 bands.yaml。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
-            <h4>🎯 本日核心學習重點與機丙二套用</h4>
-            <ul><li><strong>外部安全包絡 (Zero Ambient Authority)</strong>：AI 僅有 3D 沙箱讀寫權限，並由 <code>fx3u-guard.ps1</code> 鎖定 <code>Tests/**</code> 防止偷改考卷。</li><li><strong>本地 TDD 與 30 題 CI Evals</strong>：先寫失敗測試驗證封包 <code>5584</code> 與 Step 9 急停 <code>Y10</code> 不放氣，CI 強制通過率 ≥95%。</li><li><strong>bands.yaml 健康監控與閉環</strong>：監控真空 <code>ps1</code> 耗時、FX3U Checksum 錯誤率與 3D 同步偏差，越界自動開立改善意圖。</li></ul>
+            <h4>🎯 本日核心重點與機丙二落地</h4>
+            <ul><li><strong>7 大安全支柱落地</strong>：以 <code>VirtualTwinIoAdapter</code> 沙箱隔離、唯讀 MCP 與 EMS 保壓斷路器守住工安紅線。</li><li><strong>本地 TDD + 30 題 CI Evals</strong>：先寫失敗測試驗證封包 <code>5584</code> 與 Step 9 急停 <code>Y10</code> 不放氣，CI 通過率 ≥95%。</li><li><strong>Observability 閉環</strong>：透過 <code>bands.yaml</code> 監控實機健康控制帶，異常即觸發診斷與回歸評測。</li></ul>
           </div>
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <h4>📖 對應原始課程教材</h4>
-              <p style="font-size:13px;color:#475569;margin-top:6px;">本頁完整對齊 5-Day AI Agents Intensive Vibe Coding Course 的 <strong>Day 04</strong>，並將其逐項落地於 Visual Studio 2026 (C# 14 / .NET 10 WPF) 機丙二控制系統與 FreeCAD 3D 數位孿生。</p>
+              <h4>📖 對應官方課程教材與 PDF</h4>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Vibe Coding Agent Security and Evaluation_Day_4.pdf</code>（共 41 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
             </div>
-            <div style="margin-top:14px;">
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html" target="_blank" rel="noopener">↗ 開啟 Day 4 原始詳細投影片</a>
+              <a class="sub-day-pill" href="./Day_04_Vibe Coding Agent Security and Evaluation/Doc/Vibe Coding Agent Security and Evaluation_Day_4.pdf" target="_blank" rel="noopener">📄 閱讀官方 PDF</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-outline">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 41 頁</span> Vibe Coding Agent Security and Evaluation_Day_4.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Vibe Coding Agent Security and Evaluation_Day_4.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+          </div>
+          <a class="sub-day-pill active" href="./Day_04_Vibe Coding Agent Security and Evaluation/Doc/Vibe Coding Agent Security and Evaluation_Day_4.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (41 頁) ↗</a>
+        </div>
+        <div class="table-wrap">
+          <table class="outline-table">
+            <thead>
+              <tr>
+                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:10%;">頁碼</th>
+                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><strong>1–2.1 Foundation: 7-Pillar Security Architecture</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Evolution to Secure Agentic Development / 7 Pillars</span></td>
+            <td><span class="outline-page-pill">p.6–12</span></td>
+            <td>為非決定性 Coding Agent 套上機電外部安全包絡，確保任何 AI 產碼錯誤絕不導致實體撞機。</td>
+          </tr>
+          <tr>
+            <td><strong>2.2 Sandboxes & Supply Chain Defence (Pillars 1 & 4)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Ephemeral Sandboxing / Hallucinated Packages / Egress Governance</span></td>
+            <td><span class="outline-page-pill">p.13–14</span></td>
+            <td>所有自動化測試先在無頭 <code>VirtualTwinIoAdapter</code> 沙箱執行，並鎖定 NuGet 套件白名單防 Slopsquatting。</td>
+          </tr>
+          <tr>
+            <td><strong>2.3 Securing Application Logic (Pillar 4)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">App Vulnerabilities / IDE vs. CI/CD / MCP Spoofing</span></td>
+            <td><span class="outline-page-pill">p.15–17</span></td>
+            <td>本地 IDE 跑 TDD <code>dotnet test</code>，CI 強制跑 30 題 Evals，並用唯讀 MCP 防範偽造 Force Y 指令。</td>
+          </tr>
+          <tr>
+            <td><strong>2.4 Identity, Trust & High-Stakes Actions (Pillar 5)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Confused Deputy / Zero Ambient Authority / JIT Downscoping / Vibe Diff</span></td>
+            <td><span class="outline-page-pill">p.18–19</span></td>
+            <td>落實 Zero Ambient Authority：AI 無實體 COM Port 權限，高危實機部署需人類教師與工程師雙人授權。</td>
+          </tr>
+          <tr>
+            <td><strong>2.5 Red, Blue, and Green Security Teaming (Pillar 6)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Repository Poisoning / Red Attacker / Blue Defender / Green Fixer / Small Batches</span></td>
+            <td><span class="outline-page-pill">p.20–23</span></td>
+            <td>模擬異常注入（紅隊：急停、殘缺 HEX 封包）、<code>C2SafetyInterlockGuard</code> 攔截（藍隊）與自動補丁（綠隊）。</td>
+          </tr>
+          <tr>
+            <td><strong>2.6 Observability: Auditing the Agent's Mind (Pillars 6 & 7)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Vibe Trajectory / Intent Drift / Checkpoints & Circuit Breakers</span></td>
+            <td><span class="outline-page-pill">p.24–26</span></td>
+            <td>以 <code>bands.yaml</code> 持續監測 <code>ps1</code> 建立耗時、FX3U Checksum 錯誤率與 3D 偏差，越界即觸發斷路器。</td>
+          </tr>
+          <tr>
+            <td><strong>3–4. Evaluation in Intent-Driven Systems</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why different / What & How to Evaluate / Observability Prerequisite / Applied Tips</span></td>
+            <td><span class="outline-page-pill">p.27–41</span></td>
+            <td>建置 30 題黃金 Evals (≥95%)、4 維客觀驗收矩陣與參數化 <code>[Theory]</code> 驗證 4 種圓料與急停保壓。</td>
+          </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -802,12 +822,8 @@ monitors:
     </main>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="放大檢視">
-  </div>
-
   <footer style="text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#ffffff;margin-top:32px;">
-    5-Day AI Agents Intensive Vibe Coding Course · Day 04 (安全與評估（信任雙軸重構、沙箱隔離、7 大安全支柱與意圖品質評估）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
+    5-Day AI Agents Intensive Vibe Coding Course · Day 04 (安全防禦與品質評估（Vibe Coding Agent Security and Evaluation）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
   </footer>
 
   <script>

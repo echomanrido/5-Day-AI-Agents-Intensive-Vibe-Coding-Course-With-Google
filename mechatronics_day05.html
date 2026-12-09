@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 05：規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理） — 機電整合丙級二到數位孿生實戰</title>
+  <title>Day 05：規格驅動生產級開發（Spec-Driven Production Grade Development） — 機電整合丙級二到數位孿生實戰</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -324,8 +324,8 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 18px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
     border-radius: 14px;
     margin-bottom: 20px;
     align-items: center;
@@ -334,7 +334,7 @@
   .sub-day-label {
     font-size: 12px;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--color-primary, #2563eb);
     margin-right: 6px;
     white-space: nowrap;
   }
@@ -344,77 +344,37 @@
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: var(--text-sub, #475569);
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
     transition: all 0.2s;
   }
   .sub-day-pill:hover {
-    border-color: #2563eb;
-    color: #2563eb;
-    background: #eff6ff;
+    border-color: var(--color-primary, #2563eb);
+    color: var(--color-primary, #2563eb);
   }
   .sub-day-pill.active {
-    background: #2563eb;
+    background: var(--color-primary, #2563eb);
     color: #ffffff;
-    border-color: #2563eb;
+    border-color: var(--color-primary, #2563eb);
   }
-  .day-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .day-nav-card {
-    display: block;
-    text-decoration: none;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 16px;
-    color: #0f172a;
-    transition: all 0.2s;
-  }
-  .day-nav-card:hover {
-    border-color: #2563eb;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(37,99,235,0.1);
-  }
-  .day-nav-tag {
+  .outline-table th { white-space: nowrap; }
+  .outline-page-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
-    color: #2563eb;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-  }
-  .day-nav-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .day-nav-desc {
-    font-size: 12.2px;
-    color: #475569;
-    line-height: 1.55;
-  }
-  .day-nav-go {
-    margin-top: 10px;
-    font-size: 12px;
     font-weight: 700;
-    color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
   }
 </style>
 
 </head>
 <body data-theme="light">
-  <svg width="0" height="0" style="position:absolute;">
-  <defs>
-    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
-    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
-    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
-    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
-  </defs>
-</svg>
+  
   <header>
     <a class="brand" href="index.html">
       <div class="logo-icon">G</div>
@@ -445,6 +405,7 @@
 
       <div class="toc-group">本頁章節快速跳轉</div>
       <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
+      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
       <a class="toc-link" href="#map-05">對應 05 • Day 5 (Spec-First 技術規格) 建立 …</a>
       <a class="toc-link" href="#map-09">對應 09 • Day 5 (三通道審查與雙人門禁) REVIEW.m…</a>
       <a class="toc-link" href="#uml-06">06 產生流程圖 (Detailed Decision Flowcha…</a>
@@ -464,23 +425,77 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 05 專屬實戰頁 · 5-Day AI Agents Course ⇄ 機丙二數位孿生</div>
-        <h2>Day 05：規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理）</h2>
-        <p>將 Day 5 的 Spec-Driven Production Grade Development 完整貫徹於機丙二：以 spec.md 鎖定 32 點 IO、4 種圓料真值表、4 大計時器與 FreeCAD 5 軸關節，搭配 REVIEW.md 三通道審查與 production-gate.sh 雙人簽章發佈門禁。</p>
+        <div class="hero-badge">Day 05 專屬實戰頁 · 官方 PDF (38 頁) ⇄ 機丙二數位孿生</div>
+        <h2>Day 05：規格驅動生產級開發（Spec-Driven Production Grade Development）</h2>
+        <p>完整對應 Day 5 白皮書 (38 頁)：Spec-Driven Development (SDD)、BDD 格式、指令階層、MCP 框架整合、Team Culture & Code Reviews 與 Zero-Trust Development (Guardrails / Sandboxing / HITL / Policy Server / Context Hygiene)，完整落地於機丙二 spec.md、三通道審查與雙人發佈門禁。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
-            <h4>🎯 本日核心學習重點與機丙二套用</h4>
-            <ul><li><strong>Spec-First 唯一真理來源</strong>：完整建立 4 種紅/黑圓料決策真值表、<code>T0/T1/T2/T_Cont</code> 計時器與 FreeCAD 5 軸規格。</li><li><strong>三通道審查代理與雙人發佈鎖</strong>：以 <code>REVIEW.md</code> 嚴審 Bugs / Safety / Compliance，實機 MSIX 必過教師+工程師雙人簽核。</li><li><strong>完整規格化 UML 藍圖</strong>：附上機丙二詳細決策流程圖、UML 2.5 狀態圖與完整 C# 物件導向類別圖。</li></ul>
+            <h4>🎯 本日核心重點與機丙二落地</h4>
+            <ul><li><strong>Spec-First 唯一真實來源</strong>：完整定義 4 種紅/黑圓料決策真值表、4 大計時器與 FreeCAD 5 軸規格。</li><li><strong>Zero-Trust 與 HITL 門禁</strong>：以 <code>REVIEW.md</code> 三通道審查搭配 <code>production-gate.sh</code> 教師+工程師雙人簽核。</li><li><strong>生產級 UML 藍圖</strong>：附上機丙二完整決策流程圖、UML 2.5 狀態圖與四層解耦 C# 類別圖。</li></ul>
           </div>
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <h4>📖 對應原始課程教材</h4>
-              <p style="font-size:13px;color:#475569;margin-top:6px;">本頁完整對齊 5-Day AI Agents Intensive Vibe Coding Course 的 <strong>Day 05</strong>，並將其逐項落地於 Visual Studio 2026 (C# 14 / .NET 10 WPF) 機丙二控制系統與 FreeCAD 3D 數位孿生。</p>
+              <h4>📖 對應官方課程教材與 PDF</h4>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf</code>（共 38 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
             </div>
-            <div style="margin-top:14px;">
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html" target="_blank" rel="noopener">↗ 開啟 Day 5 原始詳細投影片</a>
+              <a class="sub-day-pill" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/Doc/Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf" target="_blank" rel="noopener">📄 閱讀官方 PDF</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-outline">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 38 頁</span> Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+          </div>
+          <a class="sub-day-pill active" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/Doc/Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (38 頁) ↗</a>
+        </div>
+        <div class="table-wrap">
+          <table class="outline-table">
+            <thead>
+              <tr>
+                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:10%;">頁碼</th>
+                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><strong>1. Introduction</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Warp Speed & Illusion of Speed — Vibe Coding is not Vibe In Production</span></td>
+            <td><span class="outline-page-pill">p.5–6</span></td>
+            <td>明確區分「玩具原型」與「實習工場可上機的機丙二生產級控制系統」，杜絕 YOLO 寫法。</td>
+          </tr>
+          <tr>
+            <td><strong>2. Spec-Driven Development (SDD)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Good Spec / Formats / Behavior Driven (BDD) / Where Instructions Live / Different Prompts</span></td>
+            <td><span class="outline-page-pill">p.7–14</span></td>
+            <td>以 <code>spec.md</code> 鎖定 4 種圓料真值表、4 大計時器、FreeCAD 5 軸關節與 Gherkin BDD 驗收情境。</td>
+          </tr>
+          <tr>
+            <td><strong>3. MCP: One Integration, Every Framework</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Building an MCP Server / Connecting an MCP Client</span></td>
+            <td><span class="outline-page-pill">p.15–18</span></td>
+            <td>將機丙二虛擬機台與 FX3U 遙測封裝為標準 MCP Server，供 Visual Studio 2026 與 CLI 代理共用。</td>
+          </tr>
+          <tr>
+            <td><strong>4. Team Culture & Process Evolution</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Code Reviews / Sustainability</span></td>
+            <td><span class="outline-page-pill">p.18–25</span></td>
+            <td>實作 <code>REVIEW.md</code> 三通道審查（Bugs / Safety / Compliance，最多 5 Nits）與 PR 討論串自動修復。</td>
+          </tr>
+          <tr>
+            <td><strong>5. Zero-Trust Development: Building the Safety Net</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Guardrails / Sandboxing / Human-in-the-Loop / AI Test Coverage / Evaluation / Policy Server / Context Hygiene</span></td>
+            <td><span class="outline-page-pill">p.26–35</span></td>
+            <td>建置 <code>production-gate.sh</code> 雙人簽章發佈鎖（HITL）、Policy 檢查與嚴格上下文衛生管理。</td>
+          </tr>
+          <tr>
+            <td><strong>6. Summary & Endnotes</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Production-Grade Spec-Driven Engineering</span></td>
+            <td><span class="outline-page-pill">p.36–38</span></td>
+            <td>以詳細決策流程圖、UML 2.5 狀態圖與完整 C# 物件導向類別圖作為系統永續技術藍圖。</td>
+          </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -906,12 +921,8 @@ echo "APPROVED by Instructor=$INSTRUCTOR_APPROVAL_ID, Engineer=$ENGINEER_APPROVA
     </main>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="放大檢視">
-  </div>
-
   <footer style="text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#ffffff;margin-top:32px;">
-    5-Day AI Agents Intensive Vibe Coding Course · Day 05 (規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
+    5-Day AI Agents Intensive Vibe Coding Course · Day 05 (規格驅動生產級開發（Spec-Driven Production Grade Development）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
   </footer>
 
   <script>
