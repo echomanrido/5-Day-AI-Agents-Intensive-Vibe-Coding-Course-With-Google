@@ -570,19 +570,34 @@ flowchart LR
         const isDarkInit = localStorage.getItem('theme') === 'dark';
         if (isDarkInit) document.body.setAttribute('data-theme', 'dark');
 
+        function extractRawMermaid(el) {
+            return el.innerHTML
+                .replace(/<br\s*\/?>/gi, '<br/>')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&')
+                .trim();
+        }
+
         // 保存原始 mermaid 語法以便切換主題時重新渲染
         document.querySelectorAll('.mermaid').forEach(el => {
-            el.setAttribute('data-raw', el.textContent.trim());
+            el.setAttribute('data-raw', extractRawMermaid(el));
         });
 
+        let renderSeq = 0;
         async function renderAllMermaid(themeMode) {
             initMermaid(themeMode);
             const nodes = document.querySelectorAll('.mermaid');
-            nodes.forEach(el => {
-                el.removeAttribute('data-processed');
-                el.innerHTML = el.getAttribute('data-raw');
-            });
-            await mermaid.run({ nodes });
+            for (const el of nodes) {
+                const raw = el.getAttribute('data-raw') || '';
+                const id = `arch-svg-${++renderSeq}`;
+                try {
+                    const { svg } = await mermaid.render(id, raw);
+                    el.innerHTML = svg;
+                } catch (err) {
+                    el.innerHTML = `<pre style="color:#ef4444;background:#fef2f2;padding:12px;">Mermaid 渲染錯誤: ${err.message}</pre>`;
+                }
+            }
         }
 
         renderAllMermaid(isDarkInit ? 'dark' : 'light');

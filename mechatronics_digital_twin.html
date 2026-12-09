@@ -974,7 +974,7 @@ Feature: 機電整合丙級第二題 - 紅黑圓料翻料排料與 FX3U 數位�
 flowchart LR
     S1["1. 初始化<br/>載入 IIoAdapter (FX3U 或 3D 模擬)<br/>載入 Mechatronics_C2.step"] --> S2["2. 20ms PeriodicTimer 掃描<br/>讀取 X0~X17 &amp; Y0~Y17<br/>4-Nibble 解析更新 32 顆綠燈"]
     S2 --> S3["3. 安全與手動強制檢核<br/>檢查 EMS(X17 NC=FALSE)<br/>處理 16 顆強制 Y Toggle"]
-    S3 --> S4["4. 執行 C2StepSequenceFsm<br/>Step 1~12 / 3&quot;~7&quot; / 22~27<br/>Step 5 先讀 e0/e1 選 R1/R2"]
+    S3 --> S4["4. 執行 C2StepSequenceFsm<br/>Step 1~12 / 3''~7'' / 22~27<br/>Step 5 先讀 e0/e1 選 R1/R2"]
     S4 --> S5["5. 互鎖驗證與 3D 同步<br/>雙線圈檢查 → 寫入輸出<br/>推播 5 軸姿態至 WPF 3D"]
     S5 -->|"每 20ms 重複"| S2
                         </div>
@@ -1100,14 +1100,14 @@ flowchart LR
 
     subgraph ControlPath["🔴 Control Path (20ms 決定性控制通道)"]
         Guard["C2SafetyInterlockGuard<br/>EMS保壓 + 雙線圈互鎖 + 原點檢核"]
-        FSM["C2StepSequenceFsm<br/>Step 1~12 / 3&quot;~7&quot; / 22~27"]
+        FSM["C2StepSequenceFsm<br/>Step 1~12 / 3''~7'' / 22~27"]
         Enc["FX3U Force Y HEX 編碼器"]
     end
 
     subgraph DataPath["🔵 Data Path (解碼、32燈號、3D孿生與 bands.yaml)"]
         Dec["FX3U 4-Nibble ASCII 解碼器<br/>[4..7, 0..3, 14..17, 10..13]"]
         HMI["WPF HMI: 32綠燈 + 16強制Y鈕"]
-        Twin["FreeCAD 3D 5軸即時渲染 (&lt;30ms)"]
+        Twin["FreeCAD 3D 5軸即時渲染 (小於30ms)"]
         Bands["bands.yaml 健康監控 (ps1/Checksum)"]
     end
 
@@ -1183,7 +1183,7 @@ flowchart TD
                         <div class="mermaid">
 flowchart LR
     S1(("Step 1<br/>IDLE 待機")) -->|"COS1右 &amp; 原點 &amp; s0 &amp; ST"| S2(("Step 2 / 3'<br/>判色姿勢 + T0"))
-    S1 -->|"COS1右 &amp; COS2左 &amp; ST"| SF(("Step 3&quot;~7&quot;<br/>指定單次翻料"))
+    S1 -->|"COS1右 &amp; COS2左 &amp; ST"| SF(("Step 3''~7''<br/>指定單次翻料"))
     SF -->|"c0 完成"| S1
 
     S2 -->|"開口朝下 (¬s1)"| S3(("Step 3~7<br/>C+→A+→R1/R2→A-→C-"))
@@ -1228,7 +1228,7 @@ flowchart TD
     ModeSel -->|"右切: 工作模式"| WorkReady{"原點(a0,b0,c0) &amp; ST/RST?"}
     WorkReady -->|"否"| Start
     WorkReady -->|"是"| COS2{"COS2 選擇功能?"}
-    COS2 -->|"左切: 指定翻料"| FlipOnly["Step 3&quot;~7&quot;: RL閃爍<br/>C+(T1)→A+(a1)→讀e0/e1送R1/R2→A-(a0)→C-(c0)"] --> Start
+    COS2 -->|"左切: 指定翻料"| FlipOnly["Step 3''~7'': RL閃爍<br/>C+(T1)→A+(a1)→讀e0/e1送R1/R2→A-(a0)→C-(c0)"] --> Start
 
     COS2 -->|"中立:單循環 / 右切:連續"| HasPart{"s0 進料感測 = ON?"}
     HasPart -->|"是"| DelayT0["Step 2: 鎖存 s2(色) 與 s1(姿)<br/>GL滅、進料延遲 T0 (3~5s)"]
@@ -1267,13 +1267,13 @@ stateDiagram-v2
     [*] --> Idle
     Idle : entry / GL = ON, RL = OFF, YL = OFF
 
-    Idle --> DesignatedFlip : ST_Pressed [COS1==Work && COS2==Left && IsHome]
-    Idle --> WorkingMode : ST_Pressed [COS1==Work && COS2!=Left && IsHome && s0]
+    Idle --> DesignatedFlip : ST_Pressed (COS1=Work, COS2=Left, Home)
+    Idle --> WorkingMode : ST_Pressed (COS1=Work, COS2!=Left, Home, s0)
 
     state DesignatedFlip {
         [*] --> FlipRun
         FlipRun : entry / RL = Blink
-        FlipRun : do / C+(T1) -> A+(a1) -> R1/R2(e0/e1) -> A-(a0) -> C-(c0)
+        FlipRun : do / C+(T1) → A+(a1) → R1/R2(e0/e1) → A-(a0) → C-(c0)
         FlipRun --> [*] : c0_On
     }
     DesignatedFlip --> Idle : FlipCompleted
@@ -1281,18 +1281,18 @@ stateDiagram-v2
     state WorkingMode {
         [*] --> InspectAndDelay
         InspectAndDelay : entry / Latch(s1, s2), GL = OFF
-        InspectAndDelay : do / Wait T0(3~5s), If(!s2) RL=Blink
+        InspectAndDelay : do / Wait T0(3~5s), BlackPart RL=Blink
 
-        InspectAndDelay --> Flipping : T0_Done [!M_s1]
-        InspectAndDelay --> VacuumTransfer : T0_Done [M_s1]
+        InspectAndDelay --> Flipping : T0_Done (OpenDown)
+        InspectAndDelay --> VacuumTransfer : T0_Done (OpenUp)
 
-        Flipping : do / C+(T1) -> A+(a1) -> R1/R2(e0/e1) -> A-(a0) -> C-(c0)
+        Flipping : do / C+(T1) → A+(a1) → R1/R2(e0/e1) → A-(a0) → C-(c0)
         Flipping --> VacuumTransfer : c0_On
 
-        VacuumTransfer : do / B(b1) -> D+(ps1) -> B(b0) -> D-(!ps1)
+        VacuumTransfer : do / B(b1) → D+(ps1) → B(b0) → D-(ps1 OFF)
         VacuumTransfer --> ModeCheck : VacuumReleased
 
-        ModeCheck --> InspectAndDelay : s0_Within10s [COS2==Continuous]
+        ModeCheck --> InspectAndDelay : s0_Within10s (Continuous)
         ModeCheck --> [*] : SingleDoneOr10sTimeout
     }
 
@@ -1301,14 +1301,14 @@ stateDiagram-v2
     DesignatedFlip --> EmergencyStopHold : EMS_NC_Open / CutMotionKeepHold()
 
     EmergencyStopHold : entry / StopMotion(), Keep(C+, D+)
-    EmergencyStopHold --> AutoHoming : RST_Pressed [EMS_NC_Closed && COS1==Home]
+    EmergencyStopHold --> AutoHoming : RST_Pressed (EMS Released, COS1=Home)
 
     state AutoHoming {
         [*] --> CheckGripper
-        CheckGripper --> RecoverClamped : [!c0]
-        CheckGripper --> RecoverOpen : [c0]
-        RecoverClamped : do / YL=Blink(>=3s), A+ -> R1/R2 -> A- -> C-
-        RecoverOpen : do / YL=Blink(>=3s), B(b0) -> D-(!ps1)
+        CheckGripper --> RecoverClamped : (c0 OFF)
+        CheckGripper --> RecoverOpen : (c0 ON)
+        RecoverClamped : do / YL=Blink(≥3s), A+ → R1/R2 → A- → C-
+        RecoverOpen : do / YL=Blink(≥3s), B(b0) → D-(ps1 OFF)
         RecoverClamped --> [*] : HomeAndT2Done
         RecoverOpen --> [*] : HomeAndT3Done
     }
@@ -1457,11 +1457,11 @@ classDiagram
     }
 
     class Fx3uProtocolCodec {
-        +BuildReadXFrame() byte[]
-        +BuildReadYFrame() byte[]
-        +BuildForceYFrame(yOctal: int, isOn: bool) byte[]
-        +TryValidateChecksum(rx: byte[]) bool
-        +DecodeFx3uBits(rx: byte[]) bool[]
+        +BuildReadXFrame() ByteArray
+        +BuildReadYFrame() ByteArray
+        +BuildForceYFrame(yOctal: int, isOn: bool) ByteArray
+        +TryValidateChecksum(rx: ByteArray) bool
+        +DecodeFx3uBits(rx: ByteArray) BoolArray
     }
 
     class VirtualTwinIoAdapter {
@@ -1502,8 +1502,8 @@ classDiagram
     }
 
     class HmiPanelViewModel {
-        +bool[] LedXStates
-        +bool[] LedYStates
+        +BoolArray LedXStates
+        +BoolArray LedYStates
         +ToggleYCommand(yOctal: int) void
         +Update32GreenLeds(x: IoInputs, y: IoOutputs) void
     }
@@ -1552,18 +1552,33 @@ classDiagram
         const isDarkInit = localStorage.getItem('theme') === 'dark';
         if (isDarkInit) document.body.setAttribute('data-theme', 'dark');
 
+        function extractRawMermaid(el) {
+            return el.innerHTML
+                .replace(/<br\s*\/?>/gi, '<br/>')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&')
+                .trim();
+        }
+
         document.querySelectorAll('.mermaid').forEach(el => {
-            el.setAttribute('data-raw', el.textContent.trim());
+            el.setAttribute('data-raw', extractRawMermaid(el));
         });
 
+        let renderSeq = 0;
         async function renderAllMermaid(themeMode) {
             initMermaid(themeMode);
             const nodes = document.querySelectorAll('.mermaid');
-            nodes.forEach(el => {
-                el.removeAttribute('data-processed');
-                el.innerHTML = el.getAttribute('data-raw');
-            });
-            await mermaid.run({ nodes });
+            for (const el of nodes) {
+                const raw = el.getAttribute('data-raw') || '';
+                const id = `mmd-svg-${++renderSeq}`;
+                try {
+                    const { svg } = await mermaid.render(id, raw);
+                    el.innerHTML = svg;
+                } catch (err) {
+                    el.innerHTML = `<pre style="color:#ef4444;background:#fef2f2;padding:12px;">Mermaid 渲染錯誤: ${err.message}</pre>`;
+                }
+            }
         }
 
         renderAllMermaid(isDarkInit ? 'dark' : 'light');
