@@ -358,7 +358,6 @@
     color: #ffffff;
     border-color: var(--color-primary, #2563eb);
   }
-  .outline-table th { white-space: nowrap; }
   .outline-page-pill {
     display: inline-block;
     padding: 2px 8px;
@@ -369,6 +368,47 @@
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
     white-space: nowrap;
+  }
+  .detail-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .detail-box {
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .detail-box.c2-box {
+    border-left: 4px solid #059669;
+  }
+  .detail-box.pdf-box {
+    border-left: 4px solid #2563eb;
+  }
+  .detail-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main, #0f172a);
+  }
+  .detail-box ul {
+    padding-left: 18px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-sub, #475569);
+  }
+  .detail-box li {
+    margin-bottom: 6px;
+  }
+  .detail-box li strong {
+    color: var(--text-main, #0f172a);
+  }
+  .toc-sub-link {
+    padding-left: 18px !important;
+    font-size: 11.8px !important;
   }
 </style>
 
@@ -403,13 +443,21 @@
       <a class="toc-link" href="mechatronics_day04.html" style='background:var(--bg-item);color:var(--color-primary);font-weight:700;'>Day 04 · 安全與評估</a>
       <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
 
-      <div class="toc-group">本頁章節快速跳轉</div>
-      <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
-      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
-      <a class="toc-link" href="#map-07">對應 07 • Day 4 (本地 TDD 自我驗證) 本地 Feed…</a>
-      <a class="toc-link" href="#map-08">對應 08 • Day 4 (30 題 Continuous Eval…</a>
-      <a class="toc-link" href="#map-10">對應 10 • Day 4 (bands.yaml 監控閉環) ban…</a>
-      <a class="toc-link" href="#uml-05">05 產生有限狀態機（Finite-State Machine, FS…</a>
+      <div class="toc-group">📖 官方 PDF 章節與細項</div>
+      <a class="toc-link" href="#pdf-outline">📋 官方章節總表 (41 頁)</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-1">1–2.1 Introduction & The 7-Pi…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-2">2.2 Sandboxes and Supply Chai…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-3">2.3 Securing Application Logi…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-4">2.4 Identity, Trust & High-St…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-5">2.5 Red, Blue, and Green Secu…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-6">2.6 Observability: Auditing t…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-7">3–4. Evaluation in Intent-Dri…</a>
+
+      <div class="toc-group">⚙️ 機丙二實作圖表與程式</div>
+      <a class="toc-link" href="#map-07">對應 07 • Day 4 (本地 TDD 自我驗證) 本地 Fe…</a>
+      <a class="toc-link" href="#map-08">對應 08 • Day 4 (30 題 Continuous Ev…</a>
+      <a class="toc-link" href="#map-10">對應 10 • Day 4 (bands.yaml 監控閉環) b…</a>
+      <a class="toc-link" href="#uml-05">05 產生有限狀態機（Finite-State Machine, …</a>
     </aside>
 
     <main class="main-content">
@@ -424,9 +472,9 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 04 專屬實戰頁 · 官方 PDF (41 頁) ⇄ 機丙二數位孿生</div>
+        <div class="hero-badge">Day 04 專屬實戰頁 · 官方 PDF (41 頁) 全章節細項 ⇄ 機丙二數位孿生</div>
         <h2>Day 04：安全防禦與品質評估（Vibe Coding Agent Security and Evaluation）</h2>
-        <p>完整對應 Day 4 白皮書 (41 頁)：7-Pillar Agent Security Architecture、Sandboxes & Supply Chain、Zero Ambient Authority & JIT Downscoping、Red/Blue/Green Security Teaming、Observability 與 Intent-Driven Evaluation，完整落地於機丙二安全包絡、30 題 Evals 與 bands.yaml。</p>
+        <p>完整展開 Day 4 白皮書 (41 頁) 全部 7 大章節細項：7-Pillar Security、Sandboxes、Zero Ambient Authority、Red/Blue/Green Teaming、Observability 與 Intent Evaluation，落地於機丙二安全包絡、TDD、30 題 Evals 與 bands.yaml。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
             <h4>🎯 本日核心重點與機丙二落地</h4>
@@ -435,7 +483,7 @@
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <h4>📖 對應官方課程教材與 PDF</h4>
-              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Vibe Coding Agent Security and Evaluation_Day_4.pdf</code>（共 41 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整展開 <code>Vibe Coding Agent Security and Evaluation_Day_4.pdf</code>（共 41 頁）的<strong>每一個官方章節與子節細項</strong>，逐一對應到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、FX3U 通訊與 FreeCAD 3D 數位孿生。</p>
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html" target="_blank" rel="noopener">↗ 開啟 Day 4 原始詳細投影片</a>
@@ -448,58 +496,247 @@
       <section class="section" id="pdf-outline">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 41 頁</span> Vibe Coding Agent Security and Evaluation_Day_4.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
-            <div class="sec-sub">直接萃取自 <code>Doc/Vibe Coding Agent Security and Evaluation_Day_4.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 41 頁</span> Vibe Coding Agent Security and Evaluation_Day_4.pdf 官方章節總表（點擊章節直達下方細項）</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Vibe Coding Agent Security and Evaluation_Day_4.pdf</code> 官方 Table of Contents，下方已將每一章完整展開為逐條子節與機丙二實作細項</div>
           </div>
           <a class="sub-day-pill active" href="./Day_04_Vibe Coding Agent Security and Evaluation/Doc/Vibe Coding Agent Security and Evaluation_Day_4.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (41 頁) ↗</a>
         </div>
         <div class="table-wrap">
-          <table class="outline-table">
+          <table>
             <thead>
               <tr>
-                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:38%;">PDF 官方章節與子節 (點擊跳轉細項)</th>
                 <th style="width:10%;">頁碼</th>
-                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+                <th style="width:52%;">⚙️ 機丙二 → 數位孿生核心對應</th>
               </tr>
             </thead>
             <tbody>
           <tr>
-            <td><strong>1–2.1 Foundation: 7-Pillar Security Architecture</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Evolution to Secure Agentic Development / 7 Pillars</span></td>
+            <td><a href="#pdf-ch-1" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">1–2.1 Introduction & The 7-Pillar Agent Security Architecture</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Evolution to Secure Agentic Development / The 7-Pillar Foundation</span></td>
             <td><span class="outline-page-pill">p.6–12</span></td>
-            <td>為非決定性 Coding Agent 套上機電外部安全包絡，確保任何 AI 產碼錯誤絕不導致實體撞機。</td>
+            <td>為非決定性 Coding Agent 建構外部安全包絡，確保實體機電設備零工安風險。</td>
           </tr>
           <tr>
-            <td><strong>2.2 Sandboxes & Supply Chain Defence (Pillars 1 & 4)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Ephemeral Sandboxing / Hallucinated Packages / Egress Governance</span></td>
+            <td><a href="#pdf-ch-2" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2.2 Sandboxes and Supply Chain Defence (Pillars 1 & 4)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Ephemeral Sandboxing / Mitigating Hallucinated Packages / Egress Governance</span></td>
             <td><span class="outline-page-pill">p.13–14</span></td>
-            <td>所有自動化測試先在無頭 <code>VirtualTwinIoAdapter</code> 沙箱執行，並鎖定 NuGet 套件白名單防 Slopsquatting。</td>
+            <td>以 VirtualTwinIoAdapter 沙箱隔離實體硬體，並鎖定 NuGet 套件白名單防幻覺套件。</td>
           </tr>
           <tr>
-            <td><strong>2.3 Securing Application Logic (Pillar 4)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">App Vulnerabilities / IDE vs. CI/CD / MCP Spoofing</span></td>
+            <td><a href="#pdf-ch-3" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2.3 Securing Application Logic (Pillar 4)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Application Vulnerabilities / Reconciling IDE Friction with CI/CD / MCP Spoofing</span></td>
             <td><span class="outline-page-pill">p.15–17</span></td>
-            <td>本地 IDE 跑 TDD <code>dotnet test</code>，CI 強制跑 30 題 Evals，並用唯讀 MCP 防範偽造 Force Y 指令。</td>
+            <td>平衡本地 IDE 順暢 TDD 與 CI 嚴格門禁，防範殘缺封包溢位與 MCP 越權偽造。</td>
           </tr>
           <tr>
-            <td><strong>2.4 Identity, Trust & High-Stakes Actions (Pillar 5)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Confused Deputy / Zero Ambient Authority / JIT Downscoping / Vibe Diff</span></td>
+            <td><a href="#pdf-ch-4" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2.4 Identity, Trust & High-Stakes Actions (Pillar 5)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Confused Deputy / Zero Ambient Authority & JIT Downscoping / Elicitation, MFA & Vibe Diff</span></td>
             <td><span class="outline-page-pill">p.18–19</span></td>
-            <td>落實 Zero Ambient Authority：AI 無實體 COM Port 權限，高危實機部署需人類教師與工程師雙人授權。</td>
+            <td>落實 Zero Ambient Authority：AI 永不可自行核准 PR 或發佈實機連線版 MSIX。</td>
           </tr>
           <tr>
-            <td><strong>2.5 Red, Blue, and Green Security Teaming (Pillar 6)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Repository Poisoning / Red Attacker / Blue Defender / Green Fixer / Small Batches</span></td>
+            <td><a href="#pdf-ch-5" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2.5 Red, Blue, and Green Security Teaming (Pillar 6)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Invisible Payloads / Red Attacker / Blue Defender / Green Fixer / Small Batch Sizes</span></td>
             <td><span class="outline-page-pill">p.20–23</span></td>
-            <td>模擬異常注入（紅隊：急停、殘缺 HEX 封包）、<code>C2SafetyInterlockGuard</code> 攔截（藍隊）與自動補丁（綠隊）。</td>
+            <td>以紅藍綠三隊思維對機丙二進行故障注入測試、互鎖攔截與小批次安全修補。</td>
           </tr>
           <tr>
-            <td><strong>2.6 Observability: Auditing the Agent's Mind (Pillars 6 & 7)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Vibe Trajectory / Intent Drift / Checkpoints & Circuit Breakers</span></td>
+            <td><a href="#pdf-ch-6" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2.6 Observability: Auditing the Agent's Mind (Pillars 6 & 7)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Vibe Trajectory / Intent Drift & Trust Decay / Checkpoints & Circuit Breakers</span></td>
             <td><span class="outline-page-pill">p.24–26</span></td>
-            <td>以 <code>bands.yaml</code> 持續監測 <code>ps1</code> 建立耗時、FX3U Checksum 錯誤率與 3D 偏差，越界即觸發斷路器。</td>
+            <td>以 bands.yaml 持續觀測實機健康控制帶，異常越界即觸發斷路器並回流改善。</td>
           </tr>
           <tr>
-            <td><strong>3–4. Evaluation in Intent-Driven Systems</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why different / What & How to Evaluate / Observability Prerequisite / Applied Tips</span></td>
+            <td><a href="#pdf-ch-7" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">3–4. Evaluation in Intent-Driven Agentic Systems</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why different / What & How to Evaluate / Observability Prerequisite / Applied Tips</span></td>
             <td><span class="outline-page-pill">p.27–41</span></td>
-            <td>建置 30 題黃金 Evals (≥95%)、4 維客觀驗收矩陣與參數化 <code>[Theory]</code> 驗證 4 種圓料與急停保壓。</td>
+            <td>建置 30 題機丙二黃金 Evals (≥95%)、四維客觀驗收矩陣與 4 種圓料參數化測試。</td>
           </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-1">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 01 • p.6–12</span> 1–2.1 Introduction & The 7-Pillar Agent Security Architecture</div>
+            <div class="sec-sub">Evolution to Secure Agentic Development / The 7-Pillar Foundation</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Introduction &amp; Evolution (p.6–8)</strong>：傳統靜態安全假設人類操作，面對高自主性、非決定性的 AI Agent 必須重構防禦模型。</li>
+              <li><strong>The 7-Pillar Agent Security Architecture (p.9–12)</strong>：涵蓋沙箱隔離、資料治理、模型防護、應用/供應鏈防禦、身分與最小權限、紅藍綠攻防與全鏈路可觀測性。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>機電工安首要原則</strong>：實體氣壓缸與直流馬達具備物理破壞力，絕不依賴「提示詞口頭拜託 AI 小心」，必須靠外部安全包絡物理攔截。</li>
+              <li><strong>雙軌防護結構</strong>：設計期（Skill + Hook + 30 題 Evals）+ 執行期（<code>C2SafetyInterlockGuard</code> 雙線圈互鎖 + EMS 保壓）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 02 • p.13–14</span> 2.2 Sandboxes and Supply Chain Defence (Pillars 1 & 4)</div>
+            <div class="sec-sub">Ephemeral Sandboxing / Mitigating Hallucinated Packages / Egress Governance</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Ephemeral Sandboxing &amp; State Management (p.13)</strong>：用後即毀的隔離沙箱（如 gVisor），避免 AI 試驗指令污染宿主機或產線。</li>
+              <li><strong>Mitigating Hallucinated Packages (p.14)</strong>：防範 Slopsquatting（攻擊者搶註 AI 幻覺產生的不存在套件名稱）。</li>
+              <li><strong>Egress Governance &amp; Non-Interactive Access (p.14)</strong>：限制沙箱對外網路與非互動式連線存取範圍。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>無硬體 3D 沙箱優先</strong>：所有開發與 CI 測試皆於 <code>VirtualTwinIoAdapter</code> 執行，CI 環境無實體 COM Port 且阻斷對工場內網連線。</li>
+              <li><strong>鎖定官方 .NET 套件</strong>：僅允許 <code>System.IO.Ports</code>、<code>xUnit</code> 與指定 3D 渲染套件，禁止 Agent 自行安裝未審核的第三方 PLC 驅動包。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-3">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 03 • p.15–17</span> 2.3 Securing Application Logic (Pillar 4)</div>
+            <div class="sec-sub">Application Vulnerabilities / Reconciling IDE Friction with CI/CD / MCP Spoofing</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Application Vulnerabilities (p.16)</strong>：AI 生成程式碼常見邊界檢查遺漏、緩衝區越界與競態條件。</li>
+              <li><strong>Reconciling IDE Friction with CI/CD Enforcement (p.16)</strong>：本地快速回饋不打斷心流，CI/CD 執行不可繞過的硬性安全卡點。</li>
+              <li><strong>MCP Spoofing &amp; Contextual Authorisation (p.17)</strong>：驗證 MCP 工具來源與操作情境，防範工具偽造或參數注入。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>FX3U 封包防禦性程式設計</strong>：實作 <code>TryValidateChecksum()</code> 與封包長度檢查（&lt;8 bytes 立即安全丟棄，防 <code>IndexOutOfRangeException</code>）。</li>
+              <li><strong>本地 vs. CI 雙層把關</strong>：本地 IDE 透過 <code>dotnet test</code> 毫秒級自檢；GitHub Actions CI 跑滿 30 題 Evals 且低於 95% 直接紅燈阻斷。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-4">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 04 • p.18–19</span> 2.4 Identity, Trust & High-Stakes Actions (Pillar 5)</div>
+            <div class="sec-sub">Confused Deputy / Zero Ambient Authority & JIT Downscoping / Elicitation, MFA & Vibe Diff</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Confused Deputy &amp; Delegated vs. Agentic Identity (p.18)</strong>：區分人類開發者身分與代理身分，避免代理濫用人類既有高權限。</li>
+              <li><strong>Zero Ambient Authority &amp; JIT Downscoping (p.19)</strong>：預設零常駐權限，僅在必要當下授予最小範圍的即時權限。</li>
+              <li><strong>Elicitation, MFA Challenges, &amp; Vibe Diff (p.19)</strong>：高風險動作必經人類明確確認與差異審核。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>禁止自批自合</strong>：<code>github-mcp</code> 僅具建立草稿 PR 權限，嚴禁自行 Approve 或 Merge。</li>
+              <li><strong>高風險實機部署門禁</strong>：打包連線真實 FX3U 之 MSIX 必須通過 <code>production-gate.sh</code> 驗明教師與工程師雙人具名授權碼。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-5">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 05 • p.20–23</span> 2.5 Red, Blue, and Green Security Teaming (Pillar 6)</div>
+            <div class="sec-sub">Invisible Payloads / Red Attacker / Blue Defender / Green Fixer / Small Batch Sizes</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Invisible Payloads &amp; Repository Poisoning (p.21)</strong>：防範藏匿在註解或外部文件中的惡意提示詞注入。</li>
+              <li><strong>Red Team (Attacker) / Blue Team (Defender) / Green Team (Fixer) (p.21–22)</strong>：紅隊主動模擬攻擊與極端異常、藍隊即時行為監控攔截、綠隊隔離並自動重構修復。</li>
+              <li><strong>Enforcing Small Batch Sizes (p.23)</strong>：維持小步快跑的 PR 變更量，讓安全審查精準可控。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>紅隊 (異常注入)</strong>：刻意在 Step 9 吸盤吸料中斷開 <code>X17(EMS)</code>、注入損毀 HEX 封包、模擬 <code>e1</code> 端點卡滯。</li>
+              <li><strong>藍隊 (互鎖防禦)</strong>：<code>C2SafetyInterlockGuard</code> 強制維持 <code>C+/D+</code> 保壓不放料，並阻斷雙線圈同時激磁。</li>
+              <li><strong>綠隊 (自動修復)</strong>：針對 PR 審查發現的邊界漏洞，小批次推送修復 Commit 並補齊 3 組異常封包 xUnit 測試。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-6">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 06 • p.24–26</span> 2.6 Observability: Auditing the Agent's Mind (Pillars 6 & 7)</div>
+            <div class="sec-sub">Vibe Trajectory / Intent Drift & Trust Decay / Checkpoints & Circuit Breakers</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Tracing the Vibe Trajectory &amp; Content Scanning (p.24)</strong>：完整記錄代理的思考、工具調用與輸出軌跡供稽核。</li>
+              <li><strong>Measuring Intent Drift &amp; Trust Decay (p.25)</strong>：監控系統行為是否逐漸偏離原始規格意圖。</li>
+              <li><strong>Checkpoints &amp; Stateful Circuit Breakers (p.25)</strong>：設定安全檢查點與狀態斷路器，超標立即熔斷停機。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong><code>bands.yaml</code> 四大健康控制帶</strong>：監測 <code>fx3u_serial_checksum_error_rate (&gt;1%)</code>、<code>vacuum_ps1_establish_ms (&gt;1200ms)</code>、<code>digital_twin_sync_drift_ms (&gt;50ms)</code> 與 <code>cylinder_a_stroke_ms (&gt;2000ms)</code>。</li>
+              <li><strong>自動熔斷與閉環</strong>：任一指標越界即觸發警報通知，自動建立下一輪改善 <code>intent.md</code> 防止隱性故障擴大。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-7">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 07 • p.27–41</span> 3–4. Evaluation in Intent-Driven Agentic Systems</div>
+            <div class="sec-sub">Why different / What & How to Evaluate / Observability Prerequisite / Applied Tips</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Why evaluating vibe coding agents is different (p.28)</strong>：自然語言具不確定性（Underspecification Gap），需同時評估行為正確性與意圖達成度。</li>
+              <li><strong>What to Evaluate &amp; How to Evaluate (p.29–34)</strong>：結合決定性測試（Unit/Integration）、策略合規檢查與 LLM-as-a-Judge。</li>
+              <li><strong>Observability Prerequisite &amp; Applied Tips (p.35–40)</strong>：可觀測性是評估前提；每次線上事故皆應轉化為永久回歸評測題。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>30 題黃金評測分布</strong>：正常 4 組合 (8 題) + 指定翻料 (4 題) + 急停與防碰撞復歸 (10 題) + FX3U 通訊與 3D 延遲 (8 題)。</li>
+              <li><strong>四維客觀驗收標準</strong>：① <code>dotnet test</code> Exit 0、② <code>dotnet format</code> 零差異、③ 29 題歷史全綠無退化、④ 遵守 <code>c2-safety-rules</code> 無繞過互鎖。</li>
+            </ul>
+          </div>
         </div>
       </section>
 

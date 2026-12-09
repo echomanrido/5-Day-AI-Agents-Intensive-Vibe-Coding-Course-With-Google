@@ -358,7 +358,6 @@
     color: #ffffff;
     border-color: var(--color-primary, #2563eb);
   }
-  .outline-table th { white-space: nowrap; }
   .outline-page-pill {
     display: inline-block;
     padding: 2px 8px;
@@ -369,6 +368,47 @@
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
     white-space: nowrap;
+  }
+  .detail-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .detail-box {
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .detail-box.c2-box {
+    border-left: 4px solid #059669;
+  }
+  .detail-box.pdf-box {
+    border-left: 4px solid #2563eb;
+  }
+  .detail-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main, #0f172a);
+  }
+  .detail-box ul {
+    padding-left: 18px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-sub, #475569);
+  }
+  .detail-box li {
+    margin-bottom: 6px;
+  }
+  .detail-box li strong {
+    color: var(--text-main, #0f172a);
+  }
+  .toc-sub-link {
+    padding-left: 18px !important;
+    font-size: 11.8px !important;
   }
 </style>
 
@@ -403,13 +443,20 @@
       <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
       <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
 
-      <div class="toc-group">本頁章節快速跳轉</div>
-      <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
-      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
-      <a class="toc-link" href="#map-06">對應 06 • Day 2 + Day 3 (FX3U 與 20ms …</a>
-      <a class="toc-link" href="#map-11">對應 11 • Day 2 + Day 4 (MCP 排錯與 5-Wh…</a>
+      <div class="toc-group">📖 官方 PDF 章節與細項</div>
+      <a class="toc-link" href="#pdf-outline">📋 官方章節總表 (49 頁)</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-1">1. Introduction</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-2">2. The Vibe Coder's View of M…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-3">3. Agent-to-Agent (A2A) Inter…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-4">4. Agent-to-UI (A2UI) Interop…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-5">5. Agents and Commerce (AP2 a…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-6">6. Conclusion & Endnotes</a>
+
+      <div class="toc-group">⚙️ 機丙二實作圖表與程式</div>
+      <a class="toc-link" href="#map-06">對應 06 • Day 2 + Day 3 (FX3U 與 20m…</a>
+      <a class="toc-link" href="#map-11">對應 11 • Day 2 + Day 4 (MCP 排錯與 5-…</a>
       <a class="toc-link" href="#uml-03">03 產生路徑圖 (Control/Data Path)</a>
-      <a class="toc-link" href="#uml-09">09 產生 UML 循序圖 (UML Sequence Diagram)</a>
+      <a class="toc-link" href="#uml-09">09 產生 UML 循序圖 (UML Sequence Diagr…</a>
     </aside>
 
     <main class="main-content">
@@ -424,9 +471,9 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 02 專屬實戰頁 · 官方 PDF (49 頁) ⇄ 機丙二數位孿生</div>
+        <div class="hero-badge">Day 02 專屬實戰頁 · 官方 PDF (49 頁) 全章節細項 ⇄ 機丙二數位孿生</div>
         <h2>Day 02：智能體工具與互操作性（Agent Tools & Interoperability）</h2>
-        <p>完整對應 Day 2 白皮書 (49 頁)：MCP Discovery/Configuration/Connection 解決 N×M 危機、A2A 代理協作、A2UI 動態介面與 AP2/UCP 協定，落地於機丙二 MCP 工具分級、三菱 FX3U (9600,7,E,1) 5584 解碼與 32 綠燈/16 強制 Y 鈕介面。</p>
+        <p>完整展開 Day 2 白皮書 (49 頁) 全部 6 大章節細項：MCP、A2A、A2UI 與 AP2/UCP，逐條對應機丙二 MCP 權限分級、三菱 FX3U (9600,7,E,1) 5584 解碼與 32 綠燈/16 強制 Y 互動介面。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
             <h4>🎯 本日核心重點與機丙二落地</h4>
@@ -435,7 +482,7 @@
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <h4>📖 對應官方課程教材與 PDF</h4>
-              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Agent Tools & Interoperability_Day_2.pdf</code>（共 49 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整展開 <code>Agent Tools & Interoperability_Day_2.pdf</code>（共 49 頁）的<strong>每一個官方章節與子節細項</strong>，逐一對應到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、FX3U 通訊與 FreeCAD 3D 數位孿生。</p>
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_02_Agent Tools & Interoperability/index.html" target="_blank" rel="noopener">↗ 開啟 Day 2 原始詳細投影片</a>
@@ -448,53 +495,219 @@
       <section class="section" id="pdf-outline">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 49 頁</span> Agent Tools & Interoperability_Day_2.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
-            <div class="sec-sub">直接萃取自 <code>Doc/Agent Tools & Interoperability_Day_2.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 49 頁</span> Agent Tools & Interoperability_Day_2.pdf 官方章節總表（點擊章節直達下方細項）</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Agent Tools & Interoperability_Day_2.pdf</code> 官方 Table of Contents，下方已將每一章完整展開為逐條子節與機丙二實作細項</div>
           </div>
           <a class="sub-day-pill active" href="./Day_02_Agent Tools & Interoperability/Doc/Agent Tools & Interoperability_Day_2.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (49 頁) ↗</a>
         </div>
         <div class="table-wrap">
-          <table class="outline-table">
+          <table>
             <thead>
               <tr>
-                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:38%;">PDF 官方章節與子節 (點擊跳轉細項)</th>
                 <th style="width:10%;">頁碼</th>
-                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+                <th style="width:52%;">⚙️ 機丙二 → 數位孿生核心對應</th>
               </tr>
             </thead>
             <tbody>
           <tr>
-            <td><strong>1. Introduction</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why this paper, why now / Who this paper is for</span></td>
+            <td><a href="#pdf-ch-1" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">1. Introduction</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why this paper, why now / Who this paper is for</span></td>
             <td><span class="outline-page-pill">p.6–9</span></td>
-            <td>說明機電系統如何透過開放標準連接 AI Agent、PLC 與 3D 數位孿生，不再寫一次性膠水程式。</td>
+            <td>說明開放互操作協定如何讓 AI 代理標準化對接外部工具、其他代理與使用者介面。</td>
           </tr>
           <tr>
-            <td><strong>2. The Vibe Coder's View of MCP</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Discovery / Configuration / Connection / Bypassing NxM / Debugging</span></td>
+            <td><a href="#pdf-ch-2" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2. The Vibe Coder's View of MCP</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Discovery, Configuration, Connection / Bypassing NxM / Debugging / Best Practices</span></td>
             <td><span class="outline-page-pill">p.10–16</span></td>
-            <td>建立 <code>virtual-twin-mcp</code> 與唯讀 <code>fx3u-telemetry-mcp</code>，獨立封裝 <code>MitsubishiFx3uSerialClient</code> 並視覺化除錯 <code>5584</code> 解碼。</td>
+            <td>建立分級 MCP Server（virtual-twin / fx3u-telemetry），並實作 FX3U 5584 解碼與封包除錯。</td>
           </tr>
           <tr>
-            <td><strong>3. Agent-to-Agent (A2A) Interoperability</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Agent Card / Registries / Bounded vs. Unbounded / Exposing & Connecting</span></td>
+            <td><a href="#pdf-ch-3" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">3. Agent-to-Agent (A2A) Interoperability</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Evolution / Bounded vs. Unbounded / GOTO Problem / Agent Card / Registries / Implementing A2A</span></td>
             <td><span class="outline-page-pill">p.17–31</span></td>
-            <td>分工「實作代理」、「獨立 Verifier 驗證代理」與「工場值班 RCA 代理」，透過結構化介面協同排錯。</td>
+            <td>以明確角色邊界切分實作代理、Verifier 獨立驗證員與工場值班排錯代理。</td>
           </tr>
           <tr>
-            <td><strong>4. Agent-to-UI (A2UI) Interoperability</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Generative UI / Basic Catalog / Two Patterns / Canvas + A2UI</span></td>
+            <td><a href="#pdf-ch-4" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">4. Agent-to-UI (A2UI) Interoperability</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Communication Gap / Generative UI / Secure A2UI / Basic Catalog / Two Patterns / Canvas + A2UI</span></td>
             <td><span class="outline-page-pill">p.32–43</span></td>
-            <td>對應 WPF 數位孿生監控面板：即時渲染 32 顆 X/Y 綠燈、16 顆 Y 強制切換按鈕與 FreeCAD 5 軸 3D 視景。</td>
+            <td>打造機丙二 WPF 互動控制與 3D 數位孿生儀表板（32 綠燈 + 16 強制 Y 按鈕 + 5 軸 3D 畫布）。</td>
           </tr>
           <tr>
-            <td><strong>5. Agents and Commerce (AP2 & UCP)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Autonomous Procurement / UCP / AP2 Strict Rules</span></td>
+            <td><a href="#pdf-ch-5" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">5. Agents and Commerce (AP2 and UCP)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Autonomous Procurement / UCP / AP2 Strict Rules</span></td>
             <td><span class="outline-page-pill">p.43–46</span></td>
-            <td>延伸應用：當 <code>bands.yaml</code> 偵測吸盤老化或電磁閥耗損時，可依嚴格預算規則自動發起備品請購流程。</td>
+            <td>延伸應用：結合 bands.yaml 預知保養與嚴格規則控制備品自動請購。</td>
           </tr>
           <tr>
-            <td><strong>6. Conclusion & Endnotes</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Interoperable Agentic Ecosystem</span></td>
+            <td><a href="#pdf-ch-6" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">6. Conclusion & Endnotes</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Interoperable Agentic Stack Summary</span></td>
             <td><span class="outline-page-pill">p.47–49</span></td>
-            <td>以 Control/Data Path 雙軌與 UML 循序圖固化 FX3U 與 3D 數位孿生的標準化通訊契約。</td>
+            <td>以 Control/Data Path 雙軌架構與 UML 循序圖固化 FX3U 與 3D 數位孿生的標準通訊介面。</td>
           </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-1">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 01 • p.6–9</span> 1. Introduction</div>
+            <div class="sec-sub">Why this paper, why now / Who this paper is for</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Introduction (p.6)</strong>：孤立的模型無法完成真實工程任務，必須透過開放標準串聯工具、代理、介面與商務系統。</li>
+              <li><strong>Why this paper, why now (p.8)</strong>：從單一模型走向多工具與多代理協作，亟需統一協定取代碎片化整合。</li>
+              <li><strong>Who this paper is for (p.9)</strong>：協助開發者與架構師選型並實作 MCP、A2A、A2UI 與 AP2/UCP。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>機丙二跨系統整合挑戰</strong>：專案同時橫跨 Visual Studio 2026、FreeCAD 3D、三菱 FX3U 序列埠與 WPF HMI，極易陷入碎片化膠水碼。</li>
+              <li><strong>統一協定思維</strong>：開發期用 MCP 連接模擬器與遙測，運行期用 <code>IIoAdapter</code> + 獨立 <code>MitsubishiFx3uSerialClient</code> 隔離通訊細節。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 02 • p.10–16</span> 2. The Vibe Coder's View of MCP</div>
+            <div class="sec-sub">Discovery, Configuration, Connection / Bypassing NxM / Debugging / Best Practices</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Discovery, Configuration, &amp; Connection (p.10–12)</strong>：透過標準 JSON 設定探索、掛載並連線外部 MCP Server。</li>
+              <li><strong>Bypassing the NxM Prototyping Problem (p.13–14)</strong>：將 N 個模型對接 M 個工具的 N×M 適配成本降為 N+M。</li>
+              <li><strong>Debugging Issues with MCP Servers (p.15)</strong>：檢視 JSON-RPC 往返封包、逾時設定與權限錯誤診斷。</li>
+              <li><strong>Best Practices for MCP Consumption (p.15)</strong>：最小權限掛載、清楚描述工具 Schema 與錯誤回傳格式。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>機丙二三大 MCP 工具分級</strong>：<code>virtual-twin-mcp</code>（沙盒讀寫注入紅黑料）、<code>fx3u-telemetry-mcp</code>（<strong>唯讀</strong>禁發 Force Y）、<code>github-mcp</code>（受控建 PR）。</li>
+              <li><strong>獨立 FX3U 通訊類別</strong>：實作 <code>MitsubishiFx3uSerialClient</code>（<code>9600, 7, Even, 1</code>，Read/WriteTimeout 500ms）與 <code>02 35 35 38 34 03 43 33</code> → ASCII <code>5584</code> 解碼器。</li>
+              <li><strong>封包除錯防呆</strong>：強制驗證 STX(<code>02</code>) / ETX(<code>03</code>) 與 Checksum，並依特殊 Nibble 序 <code>[4..7, 0..3, 14..17, 10..13]</code> 映射 16 點位。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-3">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 03 • p.17–31</span> 3. Agent-to-Agent (A2A) Interoperability</div>
+            <div class="sec-sub">Evolution / Bounded vs. Unbounded / GOTO Problem / Agent Card / Registries / Implementing A2A</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Evolution &amp; Bounded vs. Unbounded Domains (p.17–23)</strong>：界定確定性封閉流程與開放式多代理委派的適用邊界。</li>
+              <li><strong>The GOTO Problem in Agentic Architecture (p.24)</strong>：避免無序跳轉導致多代理死循環與狀態混亂。</li>
+              <li><strong>Building the Virtual Workforce: Agent Card &amp; Registries (p.24–25)</strong>：以 Agent Card 宣告每個代理的能力、輸入輸出與權限。</li>
+              <li><strong>Implementing &amp; Monetizing A2A Protocols (p.26–31)</strong>：透過標準協定暴露與呼叫遠端專業代理，建立可擴展層。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>機丙二三角色虛擬團隊</strong>：① <code>Coding Agent</code>（負責 C# 與 FX3U 實作）、② <code>c2-verifier</code>（乾淨上下文黑盒驗收 Step 1~27）、③ <code>On-Call RCA Agent</code>（工場異常排錯）。</li>
+              <li><strong>消弭 GOTO 混亂</strong>：機台控制核心採用確定性 <code>C2StepSequenceFsm</code>（有界領域），絕不讓 LLM 直接即時控制電磁閥開關。</li>
+              <li><strong>工場異常協作</strong>：當機台卡在 Step 5，值班代理透過 MCP 拉取 FX3U Log 與 3D 快照，3 秒定位未讀 <code>e0/e1</code> 根因並送交沙盒驗證。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-4">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 04 • p.32–43</span> 4. Agent-to-UI (A2UI) Interoperability</div>
+            <div class="sec-sub">Communication Gap / Generative UI / Secure A2UI / Basic Catalog / Two Patterns / Canvas + A2UI</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>The Communication Gap &amp; Generative UI (p.32)</strong>：純文字難以呈現複雜即時狀態，需由結構化 UI 元件彌補溝通鴻溝。</li>
+              <li><strong>A2UI: A Secure Implementation &amp; Basic Catalog (p.33–34)</strong>：只允許宣告白名單元件樹，避免執行任意不安全腳本。</li>
+              <li><strong>Generating A2UI: Two Patterns &amp; Canvas + A2UI (p.35–39)</strong>：結合即時互動畫布（Canvas）與宣告式控制面板。</li>
+              <li><strong>Best Practices &amp; Hybrid Output (p.40–43)</strong>：文字診斷與視覺化互動元件混合輸出，提供最佳操作體驗。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>32 顆 I/O 即時綠燈監控</strong>：對應 <code>X0~X7, X10~X17</code> 與 <code>Y0~Y7, Y10~Y17</code>，ON 亮綠燈、OFF 熄滅，一目瞭然。</li>
+              <li><strong>16 顆 Y 強制切換按鈕</strong>：讀取畫面當前 Y 狀態，OFF 時點按送 <code>37</code> (Force ON)、ON 時點按送 <code>38</code> (Force OFF)。</li>
+              <li><strong>3D 數位孿生互動畫布 (Canvas)</strong>：同步渲染 FreeCAD <code>Mechatronics_C2.step</code> 滑台 A、旋臂 B、夾爪 C、吸盤 D 與馬達 E 的即時姿態。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-5">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 05 • p.43–46</span> 5. Agents and Commerce (AP2 and UCP)</div>
+            <div class="sec-sub">Autonomous Procurement / UCP / AP2 Strict Rules</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Autonomous Procurement Workflow (p.43)</strong>：代理在偵測資源耗盡或異常時，自動串聯詢價、比價與下單。</li>
+              <li><strong>UCP (Universal Commerce Protocol, p.45)</strong>：標準化商品目錄、庫存查詢與訂單生命週期。</li>
+              <li><strong>AP2 (Agent Payments Protocol, p.46)</strong>：如同附嚴格限額與審批規則的信用卡授權，確保交易安全可稽核。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>智慧工場預知保養延伸</strong>：當 <code>bands.yaml</code> 持續監測到 <code>vacuum_ps1_establish_ms &gt; 1200ms</code>（真空吸盤老化漏氣），自動產出備品請購單。</li>
+              <li><strong>嚴格授權規則</strong>：小額耗材（如真空吸盤橡膠墊、磁簧開關）設定預算上限並由指導教師簽核後透過 AP2/UCP 採購。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-6">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 06 • p.47–49</span> 6. Conclusion & Endnotes</div>
+            <div class="sec-sub">Interoperable Agentic Stack Summary</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Conclusion (p.47)</strong>：MCP（工具）、A2A（代理）、A2UI（介面）與 AP2/UCP（商務）共同構成完整的開放互操作堆疊。</li>
+              <li><strong>Endnotes (p.48–49)</strong>：參考規格與開源標準索引。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>完整雙軌圖解</strong>：於下方 <code>UML 03 Control/Data Path</code> 與 <code>UML 09 循序圖</code> 完整記錄 FX3U 序列讀寫與 3D 數位孿生非同步推播時序。</li>
+            </ul>
+          </div>
         </div>
       </section>
 

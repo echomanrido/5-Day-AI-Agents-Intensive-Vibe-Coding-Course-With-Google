@@ -358,7 +358,6 @@
     color: #ffffff;
     border-color: var(--color-primary, #2563eb);
   }
-  .outline-table th { white-space: nowrap; }
   .outline-page-pill {
     display: inline-block;
     padding: 2px 8px;
@@ -369,6 +368,47 @@
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
     white-space: nowrap;
+  }
+  .detail-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .detail-box {
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .detail-box.c2-box {
+    border-left: 4px solid #059669;
+  }
+  .detail-box.pdf-box {
+    border-left: 4px solid #2563eb;
+  }
+  .detail-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main, #0f172a);
+  }
+  .detail-box ul {
+    padding-left: 18px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-sub, #475569);
+  }
+  .detail-box li {
+    margin-bottom: 6px;
+  }
+  .detail-box li strong {
+    color: var(--text-main, #0f172a);
+  }
+  .toc-sub-link {
+    padding-left: 18px !important;
+    font-size: 11.8px !important;
   }
 </style>
 
@@ -403,12 +443,19 @@
       <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
       <a class="toc-link" href="mechatronics_day05.html" style='background:var(--bg-item);color:var(--color-primary);font-weight:700;'>Day 05 · 規格驅動開發</a>
 
-      <div class="toc-group">本頁章節快速跳轉</div>
-      <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
-      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
-      <a class="toc-link" href="#map-05">對應 05 • Day 5 (Spec-First 技術規格) 建立 …</a>
-      <a class="toc-link" href="#map-09">對應 09 • Day 5 (三通道審查與雙人門禁) REVIEW.m…</a>
-      <a class="toc-link" href="#uml-06">06 產生流程圖 (Detailed Decision Flowcha…</a>
+      <div class="toc-group">📖 官方 PDF 章節與細項</div>
+      <a class="toc-link" href="#pdf-outline">📋 官方章節總表 (38 頁)</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-1">1. Introduction</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-2">2. Spec-Driven Development (S…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-3">3. MCP: One Integration, Ever…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-4">4. Team Culture & Process Evo…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-5">5. Zero-Trust Development: Bu…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-6">6. Summary & Endnotes</a>
+
+      <div class="toc-group">⚙️ 機丙二實作圖表與程式</div>
+      <a class="toc-link" href="#map-05">對應 05 • Day 5 (Spec-First 技術規格) 建…</a>
+      <a class="toc-link" href="#map-09">對應 09 • Day 5 (三通道審查與雙人門禁) REVIEW…</a>
+      <a class="toc-link" href="#uml-06">06 產生流程圖 (Detailed Decision Flowc…</a>
       <a class="toc-link" href="#uml-07">07 產生 UML 狀態圖（UML State Diagram）</a>
       <a class="toc-link" href="#uml-10">10 產生 UML 類別圖 (UML Class Diagram)</a>
     </aside>
@@ -425,9 +472,9 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 05 專屬實戰頁 · 官方 PDF (38 頁) ⇄ 機丙二數位孿生</div>
+        <div class="hero-badge">Day 05 專屬實戰頁 · 官方 PDF (38 頁) 全章節細項 ⇄ 機丙二數位孿生</div>
         <h2>Day 05：規格驅動生產級開發（Spec-Driven Production Grade Development）</h2>
-        <p>完整對應 Day 5 白皮書 (38 頁)：Spec-Driven Development (SDD)、BDD 格式、指令階層、MCP 框架整合、Team Culture & Code Reviews 與 Zero-Trust Development (Guardrails / Sandboxing / HITL / Policy Server / Context Hygiene)，完整落地於機丙二 spec.md、三通道審查與雙人發佈門禁。</p>
+        <p>完整展開 Day 5 白皮書 (38 頁) 全部 6 大章節細項：SDD、BDD、指令階層、MCP 整合、Team Culture & Code Reviews 與 Zero-Trust Safety Net，落地於機丙二 spec.md、三通道審查與雙人門禁。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
             <h4>🎯 本日核心重點與機丙二落地</h4>
@@ -436,7 +483,7 @@
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <h4>📖 對應官方課程教材與 PDF</h4>
-              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf</code>（共 38 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整展開 <code>Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf</code>（共 38 頁）的<strong>每一個官方章節與子節細項</strong>，逐一對應到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、FX3U 通訊與 FreeCAD 3D 數位孿生。</p>
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html" target="_blank" rel="noopener">↗ 開啟 Day 5 原始詳細投影片</a>
@@ -449,53 +496,213 @@
       <section class="section" id="pdf-outline">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 38 頁</span> Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
-            <div class="sec-sub">直接萃取自 <code>Doc/Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 38 頁</span> Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf 官方章節總表（點擊章節直達下方細項）</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf</code> 官方 Table of Contents，下方已將每一章完整展開為逐條子節與機丙二實作細項</div>
           </div>
           <a class="sub-day-pill active" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/Doc/Spec-Driven Production Grade Development in the Age of Vibe Coding_Day_5_v3.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (38 頁) ↗</a>
         </div>
         <div class="table-wrap">
-          <table class="outline-table">
+          <table>
             <thead>
               <tr>
-                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:38%;">PDF 官方章節與子節 (點擊跳轉細項)</th>
                 <th style="width:10%;">頁碼</th>
-                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+                <th style="width:52%;">⚙️ 機丙二 → 數位孿生核心對應</th>
               </tr>
             </thead>
             <tbody>
           <tr>
-            <td><strong>1. Introduction</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Warp Speed & Illusion of Speed — Vibe Coding is not Vibe In Production</span></td>
+            <td><a href="#pdf-ch-1" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">1. Introduction</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Warp Speed & Illusion of Speed — Vibe Coding is not Vibe In Production</span></td>
             <td><span class="outline-page-pill">p.5–6</span></td>
-            <td>明確區分「玩具原型」與「實習工場可上機的機丙二生產級控制系統」，杜絕 YOLO 寫法。</td>
+            <td>破除速度幻覺：機電控制系統上線前必經規格化、測試與零信任門禁。</td>
           </tr>
           <tr>
-            <td><strong>2. Spec-Driven Development (SDD)</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Good Spec / Formats / Behavior Driven (BDD) / Where Instructions Live / Different Prompts</span></td>
+            <td><a href="#pdf-ch-2" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2. Spec-Driven Development (SDD)</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Good Spec / Formats / Behavior Driven (BDD) / Where Instructions Live / Different Prompts</span></td>
             <td><span class="outline-page-pill">p.7–14</span></td>
-            <td>以 <code>spec.md</code> 鎖定 4 種圓料真值表、4 大計時器、FreeCAD 5 軸關節與 Gherkin BDD 驗收情境。</td>
+            <td>建立機丙二 spec.md（4 種圓料真值表、4 大計時器、FreeCAD 5 軸）與 Gherkin BDD 規格。</td>
           </tr>
           <tr>
-            <td><strong>3. MCP: One Integration, Every Framework</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Building an MCP Server / Connecting an MCP Client</span></td>
+            <td><a href="#pdf-ch-3" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">3. MCP: One Integration, Every Framework</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Building an MCP Server / Connecting an MCP Client</span></td>
             <td><span class="outline-page-pill">p.15–18</span></td>
-            <td>將機丙二虛擬機台與 FX3U 遙測封裝為標準 MCP Server，供 Visual Studio 2026 與 CLI 代理共用。</td>
+            <td>以單一標準 MCP Server 封裝機丙二模擬器與 FX3U 遙測，讓所有開發框架無縫複用。</td>
           </tr>
           <tr>
-            <td><strong>4. Team Culture & Process Evolution</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Code Reviews / Sustainability</span></td>
+            <td><a href="#pdf-ch-4" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">4. Team Culture & Process Evolution</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Code Reviews / Sustainability</span></td>
             <td><span class="outline-page-pill">p.18–25</span></td>
-            <td>實作 <code>REVIEW.md</code> 三通道審查（Bugs / Safety / Compliance，最多 5 Nits）與 PR 討論串自動修復。</td>
+            <td>以 REVIEW.md 三通道審查與 PR 討論串自動修復重塑團隊審查文化與長期可維護性。</td>
           </tr>
           <tr>
-            <td><strong>5. Zero-Trust Development: Building the Safety Net</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Guardrails / Sandboxing / Human-in-the-Loop / AI Test Coverage / Evaluation / Policy Server / Context Hygiene</span></td>
+            <td><a href="#pdf-ch-5" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">5. Zero-Trust Development: Building the Safety Net</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Guardrails / Sandboxing / Human-in-the-Loop / AI Test Coverage / Evaluation / Policy Server / Context Hygiene</span></td>
             <td><span class="outline-page-pill">p.26–35</span></td>
-            <td>建置 <code>production-gate.sh</code> 雙人簽章發佈鎖（HITL）、Policy 檢查與嚴格上下文衛生管理。</td>
+            <td>建構 7 道零信任安全網：雙人簽核門禁 (HITL)、沙箱、策略檢查與上下文衛生。</td>
           </tr>
           <tr>
-            <td><strong>6. Summary & Endnotes</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Production-Grade Spec-Driven Engineering</span></td>
+            <td><a href="#pdf-ch-6" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">6. Summary & Endnotes</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Production-Grade Spec-Driven Engineering Blueprint</span></td>
             <td><span class="outline-page-pill">p.36–38</span></td>
-            <td>以詳細決策流程圖、UML 2.5 狀態圖與完整 C# 物件導向類別圖作為系統永續技術藍圖。</td>
+            <td>以完整決策流程圖、UML 2.5 狀態圖與四層解耦 C# 類別圖收斂全案永續藍圖。</td>
           </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-1">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 01 • p.5–6</span> 1. Introduction</div>
+            <div class="sec-sub">Warp Speed & Illusion of Speed — Vibe Coding is not Vibe In Production</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Warp Speed &amp; Illusion of Speed (p.5)</strong>：AI 雖能如不眠實習生軍團般秒產千行碼，但若缺乏工程紀律，錯誤也會以同樣速度倍增。</li>
+              <li><strong>Vibe Coding is not Vibe In Production (p.6)</strong>：生產環境系統必須具備可驗證規格、可稽核審查與安全防線。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>杜絕機電 YOLO 寫法</strong>：機丙二涵蓋 8 進位點位、4 種料件與雙路徑防碰撞復歸，絕不靠反覆「感覺好像對了」直接接實體氣壓機台。</li>
+              <li><strong>以規格為北極星</strong>：所有 C# 控制碼皆可視為從 <code>specs/</code> 生成的可重建物，規格與測試才是專案唯一真理。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 02 • p.7–14</span> 2. Spec-Driven Development (SDD)</div>
+            <div class="sec-sub">Good Spec / Formats / Behavior Driven (BDD) / Where Instructions Live / Different Prompts</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>A good specification &amp; Which format to use (p.8)</strong>：明確定義輸入輸出契約、邊界條件與例外行為，優先採用結構化 Markdown/YAML。</li>
+              <li><strong>Behavior Driven (BDD, p.9)</strong>：以 <code>Given / When / Then</code> Gherkin 語法消除自然語言歧義，直接轉化為自動化驗收測試。</li>
+              <li><strong>Where do the instructions live (p.11)</strong>：分層管理全域規範、專案憲章、技能檔案與單次任務提示詞。</li>
+              <li><strong>Different Prompts for Different Use Cases (p.12)</strong>：依架構設計、實作、除錯、審查等不同模式切換專屬提示策略。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong><code>spec.md</code> 精準契約</strong>：完整鎖定 4 種圓料（紅/黑 × 朝上/朝下）執行路徑、<code>T0(3~5s)/T1(0.5~1s)/T2(≥3s)/T_Cont(10s)</code> 與 FreeCAD 5 軸位移角度。</li>
+              <li><strong>四層指令階層落地</strong>：全域規範 → <code>CLAUDE.md</code> 專案憲章 → <code>c2-safety-rules/SKILL.md</code> → 單次 Feature 開發提示。</li>
+              <li><strong>5 大模式防 YOLO</strong>：先在架構師/Plan 模式核准 <code>plan.md</code> 與 10 大 UML，再切 Auto 模式生成 C# 碼。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-3">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 03 • p.15–18</span> 3. MCP: One Integration, Every Framework</div>
+            <div class="sec-sub">Building an MCP Server / Connecting an MCP Client</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>One Integration, Every Framework (p.15)</strong>：一次實作 MCP Server，即可同時服務各種 IDE、CLI 與 CI 代理。</li>
+              <li><strong>Building an MCP Server &amp; Connecting Client (p.16–18)</strong>：定義清晰的 Tool Schema、輸入驗證與結構化 JSON 回傳。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>統一機丙二工具層</strong>：將 <code>VirtualTwinIoAdapter</code> 與 FX3U 歷史 Log 查詢封裝為 MCP Server，無論在 Visual Studio 2026 或 CI Runner 皆採同一套呼叫協定。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-4">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 04 • p.18–25</span> 4. Team Culture & Process Evolution</div>
+            <div class="sec-sub">Code Reviews / Sustainability</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Code Reviews (p.19–24)</strong>：將機械性風格檢查交給自動化工具與審查代理，讓人類審查者專注於架構、安全與業務正確性。</li>
+              <li><strong>Sustainability (p.25)</strong>：透過持續重構、文件同步與知識沉澱，避免高速產碼導致團隊認知超載。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong><code>REVIEW.md</code> 三通道憲章</strong>：強制分開審查 <strong>Bugs</strong>（8 進位點位與計時器）、<strong>Safety</strong>（EMS 保壓與復歸順序）、<strong>Compliance</strong>（對齊官方 SFC），並限制最多 5 個 Nits。</li>
+              <li><strong>PR 討論串自動修復</strong>：審查者標註殘缺封包溢位問題後，代理自動推送 <code>TryValidateChecksum()</code> 與 3 組測試，由人類 Code Owner 核准合併。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-5">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 05 • p.26–35</span> 5. Zero-Trust Development: Building the Safety Net</div>
+            <div class="sec-sub">Guardrails / Sandboxing / Human-in-the-Loop / AI Test Coverage / Evaluation / Policy Server / Context Hygiene</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Implementing Guardrails &amp; Sandboxing (p.27–28)</strong>：前置確定性護欄與隔離執行環境。</li>
+              <li><strong>Human-in-the-Loop (HITL, p.28)</strong>：在關鍵發佈與高風險變更節點保留人類最終核准權。</li>
+              <li><strong>AI Generated Test Coverage &amp; Evaluation (p.29)</strong>：要求高覆蓋率自動化測試與持續評測。</li>
+              <li><strong>Policy Server (p.30)</strong>：集中化執行合規與授權政策，不可由單一代理繞過。</li>
+              <li><strong>Context Hygiene &amp; Prompt Sanitization (p.32–35)</strong>：清理過期上下文與過濾不安全輸入，避免提示污染。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>HITL 雙人發佈門禁 (<code>production-gate.sh</code>)</strong>：凡打包實體 FX3U 連線版 MSIX，強制驗明 <code>INSTRUCTOR_APPROVAL_ID</code> 與 <code>ENGINEER_APPROVAL_ID</code> 雙簽章。</li>
+              <li><strong>上下文衛生 (Context Hygiene)</strong>：獨立驗證員 <code>c2-verifier</code> 一律於乾淨上下文啟動，不受先前實作對話偏見污染。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-6">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 06 • p.36–38</span> 6. Summary & Endnotes</div>
+            <div class="sec-sub">Production-Grade Spec-Driven Engineering Blueprint</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Summary (p.36)</strong>：規格驅動（SDD）+ 標準工具（MCP）+ 零信任安全網 = 企業生產級 Vibe Coding 落地公式。</li>
+              <li><strong>Endnotes (p.37–38)</strong>：完整引用資源與進階閱讀。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>三大規格化 UML 總結</strong>：下方附上機丙二 <code>UML 06 詳細決策流程圖</code>、<code>UML 07 UML 2.5 狀態圖</code> 與 <code>UML 10 完整 C# 類別圖</code>，作為 Visual Studio 2026 專案永續藍圖。</li>
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -358,7 +358,6 @@
     color: #ffffff;
     border-color: var(--color-primary, #2563eb);
   }
-  .outline-table th { white-space: nowrap; }
   .outline-page-pill {
     display: inline-block;
     padding: 2px 8px;
@@ -369,6 +368,47 @@
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
     white-space: nowrap;
+  }
+  .detail-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .detail-box {
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .detail-box.c2-box {
+    border-left: 4px solid #059669;
+  }
+  .detail-box.pdf-box {
+    border-left: 4px solid #2563eb;
+  }
+  .detail-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main, #0f172a);
+  }
+  .detail-box ul {
+    padding-left: 18px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-sub, #475569);
+  }
+  .detail-box li {
+    margin-bottom: 6px;
+  }
+  .detail-box li strong {
+    color: var(--text-main, #0f172a);
+  }
+  .toc-sub-link {
+    padding-left: 18px !important;
+    font-size: 11.8px !important;
   }
 </style>
 
@@ -403,13 +443,21 @@
       <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
       <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
 
-      <div class="toc-group">本頁章節快速跳轉</div>
-      <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
-      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
-      <a class="toc-link" href="#map-02">對應 02 • Day 5 (專案憲章與 4 層指令) 撰寫機丙二專屬…</a>
-      <a class="toc-link" href="#map-03">對應 03 • Day 3 + Day 4 (Skill + Hook…</a>
+      <div class="toc-group">📖 官方 PDF 章節與細項</div>
+      <a class="toc-link" href="#pdf-outline">📋 官方章節總表 (62 頁)</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-1">1–2. Introduction & What is a…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-2">3. Why Agent Skills became po…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-3">4. Evaluating Skills</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-4">5. From Prototype to Producti…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-5">6. On Meta-Skills and Self-Im…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-6">7–8. Composing, Packaging & S…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-7">9. Appendix A & B — Cheatshee…</a>
+
+      <div class="toc-group">⚙️ 機丙二實作圖表與程式</div>
+      <a class="toc-link" href="#map-02">對應 02 • Day 5 (專案憲章與 4 層指令) 撰寫機丙二…</a>
+      <a class="toc-link" href="#map-03">對應 03 • Day 3 + Day 4 (Skill + Ho…</a>
       <a class="toc-link" href="#uml-04">04 產生 Call Graph（函式呼叫圖）</a>
-      <a class="toc-link" href="#uml-08">08 產生 UML 活動圖 (UML Activity Diagram…</a>
+      <a class="toc-link" href="#uml-08">08 產生 UML 活動圖 (UML Activity Diagr…</a>
     </aside>
 
     <main class="main-content">
@@ -424,9 +472,9 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 03 專屬實戰頁 · 官方 PDF (62 頁) ⇄ 機丙二數位孿生</div>
+        <div class="hero-badge">Day 03 專屬實戰頁 · 官方 PDF (62 頁) 全章節細項 ⇄ 機丙二數位孿生</div>
         <h2>Day 03：智能體技能與程序性記憶（Agent Skills）</h2>
-        <p>完整對應 Day 3 白皮書 (62 頁)：SKILL.md Anatomy & Progressive Disclosure、Skills vs. MCP vs. AGENTS.md、Skill Evaluation、Context Overflow、Meta-Skills 與 DAG Orchestration，完整落地於機丙二工安 Skill、Hook 防護與 DAG 呼叫架構。</p>
+        <p>完整展開 Day 3 白皮書 (62 頁) 全部 9 大章與 Appendix A/B 細項：SKILL.md 漸進式揭露、Skill 評測、Context Overflow、Meta-Skills 與 DAG 編排，落地於機丙二工安 Skill、Hook 門禁與 Call Graph/活動圖。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
             <h4>🎯 本日核心重點與機丙二落地</h4>
@@ -435,7 +483,7 @@
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <h4>📖 對應官方課程教材與 PDF</h4>
-              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>Agent Skills_Day_3.pdf</code>（共 62 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整展開 <code>Agent Skills_Day_3.pdf</code>（共 62 頁）的<strong>每一個官方章節與子節細項</strong>，逐一對應到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、FX3U 通訊與 FreeCAD 3D 數位孿生。</p>
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_03_Agent Skills/Agent_Skills_Day_3.html" target="_blank" rel="noopener">↗ 開啟 Day 3 原始詳細投影片</a>
@@ -448,58 +496,248 @@
       <section class="section" id="pdf-outline">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 62 頁</span> Agent Skills_Day_3.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
-            <div class="sec-sub">直接萃取自 <code>Doc/Agent Skills_Day_3.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 62 頁</span> Agent Skills_Day_3.pdf 官方章節總表（點擊章節直達下方細項）</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/Agent Skills_Day_3.pdf</code> 官方 Table of Contents，下方已將每一章完整展開為逐條子節與機丙二實作細項</div>
           </div>
           <a class="sub-day-pill active" href="./Day_03_Agent Skills/Doc/Agent Skills_Day_3.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (62 頁) ↗</a>
         </div>
         <div class="table-wrap">
-          <table class="outline-table">
+          <table>
             <thead>
               <tr>
-                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:38%;">PDF 官方章節與子節 (點擊跳轉細項)</th>
                 <th style="width:10%;">頁碼</th>
-                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+                <th style="width:52%;">⚙️ 機丙二 → 數位孿生核心對應</th>
               </tr>
             </thead>
             <tbody>
           <tr>
-            <td><strong>1–2. Introduction & What is an Agent Skill</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Skill Anatomy & Progressive Disclosure / Path A & B / Skill vs. MCP vs. AGENTS.md</span></td>
+            <td><a href="#pdf-ch-1" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">1–2. Introduction & What is an Agent Skill</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Skill Anatomy & Progressive Disclosure / Path A & B / Skill vs. MCP vs. AGENTS.md</span></td>
             <td><span class="outline-page-pill">p.4–11</span></td>
-            <td>清楚切分：<code>CLAUDE.md</code>（全域憲章）、<code>c2-safety-rules/SKILL.md</code>（工安程序記憶）與 MCP（FX3U/3D 工具連線）。</td>
+            <td>清楚區分專案憲章 (CLAUDE.md)、工安程序記憶 (SKILL.md) 與工具連線 (MCP)。</td>
           </tr>
           <tr>
-            <td><strong>3. Why Agent Skills became popular</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Chatbots vs. Coding Agents vs. Multi-Agent Enterprise</span></td>
+            <td><a href="#pdf-ch-2" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">3. Why Agent Skills became popular</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Chatbots vs. Coding Agents vs. Multi-Agent Enterprise Use Cases</span></td>
             <td><span class="outline-page-pill">p.12–14</span></td>
-            <td>把機丙二領域知識（EMS NC 反邏輯、FX3U 位元序、20ms 掃描）打包成跨 IDE 可攜技能包。</td>
+            <td>將機丙二領域 SOP 模組化為跨工具、跨學期可重複使用的標準技能包。</td>
           </tr>
           <tr>
-            <td><strong>4. Evaluating Skills</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Trigger as first gate / Tool trajectory / Evaluation Illusion / Token budget / Eval coverage</span></td>
+            <td><a href="#pdf-ch-3" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">4. Evaluating Skills</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Evaluation Toolkit / Trigger Gate / Tool Trajectory / Evaluation Illusion / Token Budget / Eval Coverage</span></td>
             <td><span class="outline-page-pill">p.15–24</span></td>
-            <td>確保編輯 FX3U 或復歸邏輯時 100% 觸發 <code>c2-safety-rules</code>，並透過 <code>/verify-c2</code> 驗證輸出品質。</td>
+            <td>驗證 Skill 觸發準確率、工具軌跡與輸出品質，並用 /verify-c2 把關覆蓋率。</td>
           </tr>
           <tr>
-            <td><strong>5. From Prototype to Production</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Agent Runtime / Unit of improvement / Context overflow / Token budget</span></td>
+            <td><a href="#pdf-ch-4" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">5. From Prototype to Production</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Inside Agent Runtime / Unit of Improvement / Context Overflow / Token Budget</span></td>
             <td><span class="outline-page-pill">p.25–31</span></td>
-            <td>避免把 32 點 I/O 與官方 SFC 全塞進 System Prompt 造成 Context 溢出，改以漸進式揭露按需載入。</td>
+            <td>防範 Context Overflow 導致的失憶與誤動作，以 Skill 作為最小持續改善單元。</td>
           </tr>
           <tr>
-            <td><strong>6. Meta-Skills & Self-Improving Skills</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Where it falls apart / Where this is going</span></td>
+            <td><a href="#pdf-ch-5" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">6. On Meta-Skills and Self-Improving Skills</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Where this falls apart / Where this is going</span></td>
             <td><span class="outline-page-pill">p.32–35</span></td>
-            <td>將每次工場踩坑（如 Step 5 未讀 <code>e0/e1</code>）透過 5-Whys 沉澱回寫技能與憲章，實現受控自我進化。</td>
+            <td>建立「人類審核把關」的受控自我改進循環，避免 AI 盲目改寫工安規則。</td>
           </tr>
           <tr>
-            <td><strong>7–8. Composing, Packaging & Selecting Skills</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">DAG Orchestration / Capability Profiles / Context Debt / Shifting Intelligence Left</span></td>
+            <td><a href="#pdf-ch-6" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">7–8. Composing, Packaging & Selecting Skills</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">DAG Orchestration / Capability Profiles / Canonical Taxonomy / Context Debt / Shifting Left</span></td>
             <td><span class="outline-page-pill">p.36–41</span></td>
-            <td>用 Call Graph 與 4 泳道活動圖編排「讀 IO → 互鎖 → FSM → 3D 同步」DAG 流程，並以 Hook Exit 2 鎖死紅線。</td>
+            <td>以 DAG 工作流與 Call Graph/活動圖編排機丙二多步驟開發與虛實並行執行。</td>
           </tr>
           <tr>
-            <td><strong>Appendix A & B</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Practical Cheatsheet (Minimal SKILL.md, Skill Smells, Checklists) & Vertical Case Study</span></td>
+            <td><a href="#pdf-ch-7" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">9. Appendix A & B — Cheatsheet & Vertical Case Study</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Minimal SKILL.md / Skill Smells / Checklists / Read-Draft-Act Ladder</span></td>
             <td><span class="outline-page-pill">p.43–56</span></td>
-            <td>以機丙二垂直領域示範「Read / Draft / Act」三階權限階梯與部署檢查清單。</td>
+            <td>套用 Appendix A 的 Skill 健檢清單與 Appendix B 的 Read / Draft / Act 三階權限階梯。</td>
           </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-1">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 01 • p.4–11</span> 1–2. Introduction & What is an Agent Skill</div>
+            <div class="sec-sub">Skill Anatomy & Progressive Disclosure / Path A & B / Skill vs. MCP vs. AGENTS.md</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Skill Anatomy &amp; Progressive Disclosure (p.7)</strong>：YAML Frontmatter（極簡觸發條件）→ Markdown Body（SOP 指引）→ Resources（腳本與範本）三層漸進載入。</li>
+              <li><strong>Path A &amp; Path B (p.8–9)</strong>：Path A 把團隊既有機電手冊轉為 Skill；Path B 把 Agent 剛成功除錯的流程結晶為 Skill。</li>
+              <li><strong>Skill vs. MCP vs. AGENTS.md (p.11)</strong>：<code>AGENTS.md</code> 是全域專案憲章、<code>MCP</code> 是外部工具插槽、<code>Skill</code> 是按需載入的程序性記憶（SOP）。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong><code>CLAUDE.md</code> 憲章</strong>：永久載入 <code>dotnet build/test</code> 指令、四層架構紅線、<code>X17(NC)</code> 與 FX3U 位元序踩坑記憶。</li>
+              <li><strong><code>c2-safety-rules/SKILL.md</code></strong>：僅在修改控制與復歸邏輯時觸發載入「急停保壓不掉料」與「復歸先 A+ 上升再翻轉」SOP。</li>
+              <li><strong>Path B 結晶實例</strong>：把首次解開 FX3U <code>5584</code> 四位元組順序的解碼流程直接結晶成團隊可複用的 FX3U Skill。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 02 • p.12–14</span> 3. Why Agent Skills became popular</div>
+            <div class="sec-sub">Chatbots vs. Coding Agents vs. Multi-Agent Enterprise Use Cases</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Why so fast (p.12)</strong>：純文字 Markdown + 資料夾結構零門檻、可版控、跨 IDE/CLI 工具通用。</li>
+              <li><strong>Three Use Cases (p.13)</strong>：從個人聊天助手、單人 Coding Agent 到企業多代理共享技能庫。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>跨平台可攜性</strong>：同一份 <code>c2-safety-rules/SKILL.md</code> 可同時在 Visual Studio 2026、Antigravity 與 CI 評測腳本中載入。</li>
+              <li><strong>團隊傳承</strong>：新進工程師或學員不需背誦 32 點位與復歸細節，只要掛載技能包即可讓 Agent 依勞動部檢定規範產碼。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-3">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 03 • p.15–24</span> 4. Evaluating Skills</div>
+            <div class="sec-sub">Evaluation Toolkit / Trigger Gate / Tool Trajectory / Evaluation Illusion / Token Budget / Eval Coverage</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>The trigger is the first gate (p.18)</strong>：若 description 寫太模糊導致該觸發沒觸發，再好的 Body 也形同虛設。</li>
+              <li><strong>Output quality &amp; tool trajectory (p.19)</strong>：不只看最終答案，更檢查 Agent 是否依正確步驟呼叫建置與測試工具。</li>
+              <li><strong>System vs. Skill: Evaluation Illusion &amp; Token Budget (p.21–22)</strong>：單獨測一個 Skill 過關不代表在多 Skill 並存下不會誤觸發或爆 Token。</li>
+              <li><strong>What eval coverage means (p.24)</strong>：覆蓋正向觸發、負向不誤觸、邊界條件與失敗恢復。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>精準 Trigger Description</strong>：在 <code>SKILL.md</code> 明確標註關鍵字（FX3U、EMS、C2StepSequenceFsm、復歸、3D STEP），確保一碰控制碼即觸發。</li>
+              <li><strong>自訂斜線指令 <code>/verify-c2</code></strong>：封裝 4 道檢查（Release 編譯、Safety/FX3U 測試、靜態掃描禁用 <code>DispatcherTimer</code>、核對 Step 1~27）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-4">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 04 • p.25–31</span> 5. From Prototype to Production</div>
+            <div class="sec-sub">Inside Agent Runtime / Unit of Improvement / Context Overflow / Token Budget</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Inside an agent runtime (p.27)</strong>：理解系統提示詞、工具定義、對話歷史與技能資源如何瓜分有限的 Context Window。</li>
+              <li><strong>Skills as the unit of improvement (p.28)</strong>：發現缺陷時直接修補對應 Skill，比微調模型更快、更可控。</li>
+              <li><strong>Context overflow &amp; Token budget (p.29–31)</strong>：把所有文件一次塞進上下文會稀釋注意力，導致忽略關鍵工安規則。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>避免 Context 稀釋工安紅線</strong>：不在每次對話塞入 554KB 的 STEP 原始內容或整份 PDF，只保留簡明 5 軸關節摘要與按需載入的 Skill。</li>
+              <li><strong>技能版本化迭代</strong>：每次修正機丙二邊界 Bug，只需更新 <code>SKILL.md</code> 對應條文並重跑 CI 驗證即可生效全隊。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-5">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 05 • p.32–35</span> 6. On Meta-Skills and Self-Improving Skills</div>
+            <div class="sec-sub">Where this falls apart / Where this is going</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Meta-Skills &amp; Self-Improving (p.32)</strong>：讓 Agent 能協助撰寫、重構與評測其他 Skill。</li>
+              <li><strong>Where this falls apart (p.34)</strong>：若無客觀測試與人類審查，自我改進可能產生規則漂移或刪掉關鍵安全限制。</li>
+              <li><strong>Where this is going (p.35)</strong>：結合 5-Whys 覆盤與回歸評測門禁，實現有根據的技能演進。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>受控進化實例</strong>：Step 5 卡機覆盤後，由 Agent 自動草擬「翻轉前必讀 <code>e0/e1</code>」規則與第 31 題 Eval，但必須經教師 PR 核准才合併。</li>
+              <li><strong>Hook 硬門禁防作弊</strong>：<code>fx3u-guard.ps1</code> 掛載於 <code>PreToolUse</code>，嚴禁 AI 在修 Bug 時偷改 <code>Tests/**</code> 考卷。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-6">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 06 • p.36–41</span> 7–8. Composing, Packaging & Selecting Skills</div>
+            <div class="sec-sub">DAG Orchestration / Capability Profiles / Canonical Taxonomy / Context Debt / Shifting Left</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Execution Routing: DAG Orchestration (p.36)</strong>：用有向無環圖明確定義技能執行的先後相依與並行分支。</li>
+              <li><strong>Environment Packaging: Capability Profiles (p.37)</strong>：依角色打包所需技能與權限（開發環境 vs. 唯讀診斷環境）。</li>
+              <li><strong>Context Debt &amp; Shifting Intelligence Left (p.38)</strong>：將複雜判斷左移至設計與靜態腳本，降低執行期推理負擔。</li>
+              <li><strong>Deciding Among Hundreds of Skills (p.39–41)</strong>：透過標準分類法與清晰描述避免技能重疊衝突。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>機丙二開發 DAG</strong>：<code>解析 32 點 I/O</code> → <code>實作 FX3U &amp; FSM</code> → (並行) <code>建置 FreeCAD 5 軸 3D</code> &amp; <code>撰寫 xUnit 測試</code> → <code>/verify-c2 總驗收</code>。</li>
+              <li><strong>雙重角色 Capability Profile</strong>：開發期掛載「沙盒讀寫 + 編譯」，實習工場值班期僅掛載「唯讀 FX3U 遙測 + 3D 快照」。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-7">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 07 • p.43–56</span> 9. Appendix A & B — Cheatsheet & Vertical Case Study</div>
+            <div class="sec-sub">Minimal SKILL.md / Skill Smells / Checklists / Read-Draft-Act Ladder</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Appendix A: Practical Cheatsheet (p.43–49)</strong>：最小 <code>SKILL.md</code> 範本、命名規範、5 大原則、Skill Smells（過長/模糊/重複）與部署清單。</li>
+              <li><strong>Appendix B: Domain Expertise as Code (p.50–56)</strong>：垂直領域技能庫架構、歸屬權責與 <strong>Read → Draft → Act</strong> 漸進授權階梯。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>機丙二 Read / Draft / Act 階梯</strong>：<strong>Read</strong>（唯讀 FX3U Log 與 32 燈）→ <strong>Draft</strong>（產出 C# PR 與 3D 沙盒驗證）→ <strong>Act</strong>（須教師+工程師雙人簽核才部署實機）。</li>
+              <li><strong>消除 Skill Smells</strong>：將 <code>c2-safety-rules</code> 保持精煉條列，並將確定性檢查（如禁止修改測試檔）抽離至 <code>fx3u-guard.ps1</code> 腳本。</li>
+            </ul>
+          </div>
         </div>
       </section>
 

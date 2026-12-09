@@ -358,7 +358,6 @@
     color: #ffffff;
     border-color: var(--color-primary, #2563eb);
   }
-  .outline-table th { white-space: nowrap; }
   .outline-page-pill {
     display: inline-block;
     padding: 2px 8px;
@@ -369,6 +368,47 @@
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
     white-space: nowrap;
+  }
+  .detail-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .detail-box {
+    background: var(--bg-item, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .detail-box.c2-box {
+    border-left: 4px solid #059669;
+  }
+  .detail-box.pdf-box {
+    border-left: 4px solid #2563eb;
+  }
+  .detail-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main, #0f172a);
+  }
+  .detail-box ul {
+    padding-left: 18px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-sub, #475569);
+  }
+  .detail-box li {
+    margin-bottom: 6px;
+  }
+  .detail-box li strong {
+    color: var(--text-main, #0f172a);
+  }
+  .toc-sub-link {
+    padding-left: 18px !important;
+    font-size: 11.8px !important;
   }
 </style>
 
@@ -403,14 +443,22 @@
       <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
       <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
 
-      <div class="toc-group">本頁章節快速跳轉</div>
-      <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
-      <a class="toc-link" href="#pdf-outline">📖 官方 PDF 章節大綱 (Outline)</a>
-      <a class="toc-link" href="#real-photos">實體圖與 3D 模型 機電整合丙級第二題：官方機構圖、實體照、流程圖與…</a>
-      <a class="toc-link" href="#hardware-spec">動作說明與 I/O 機丙二完整動作規範、控制面板與三菱 FX3U I/…</a>
-      <a class="toc-link" href="#map-01">對應 01 • Day 1 (新世代 SDLC) PLC 邏輯轉 C#…</a>
-      <a class="toc-link" href="#map-04">對應 04 • Day 1 + Day 5 (意圖捕獲 intent.…</a>
-      <a class="toc-link" href="#map-12">對應 12 • Day 1 + Day 5 (70/30 與 4 階段…</a>
+      <div class="toc-group">📖 官方 PDF 章節與細項</div>
+      <a class="toc-link" href="#pdf-outline">📋 官方章節總表 (51 頁)</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-1">1. Introduction</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-2">2. The shift from syntax to i…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-3">3. The new software developme…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-4">4. Harness Engineering: What …</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-5">5. The developer's evolving r…</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-6">6. Coding agents in practice …</a>
+      <a class="toc-link toc-sub-link" href="#pdf-ch-7">7. Where to start & Conclusion</a>
+
+      <div class="toc-group">⚙️ 機丙二實作圖表與程式</div>
+      <a class="toc-link" href="#real-photos">實體圖與 3D 模型 機電整合丙級第二題：官方機構圖、實體照、流程…</a>
+      <a class="toc-link" href="#hardware-spec">動作說明與 I/O 機丙二完整動作規範、控制面板與三菱 FX3U …</a>
+      <a class="toc-link" href="#map-01">對應 01 • Day 1 (新世代 SDLC) PLC 邏輯轉 …</a>
+      <a class="toc-link" href="#map-04">對應 04 • Day 1 + Day 5 (意圖捕獲 inten…</a>
+      <a class="toc-link" href="#map-12">對應 12 • Day 1 + Day 5 (70/30 與 4 …</a>
     </aside>
 
     <main class="main-content">
@@ -425,9 +473,9 @@
   </div>
 
       <section class="hero" id="day-hero">
-        <div class="hero-badge">Day 01 專屬實戰頁 · 官方 PDF (51 頁) ⇄ 機丙二數位孿生</div>
+        <div class="hero-badge">Day 01 專屬實戰頁 · 官方 PDF (51 頁) 全章節細項 ⇄ 機丙二數位孿生</div>
         <h2>Day 01：新世代 SDLC（The New SDLC With Vibe Coding）</h2>
-        <p>完整對應 Day 1 白皮書 (51 頁)：從語法轉向意圖、Context Engineering、Factory Model 與 Harness Engineering，並將其落地至機丙二 IIoAdapter 虛實雙模架構、intent.md 與 4 階段安全乾跑驗收。</p>
+        <p>完整展開 Day 1 白皮書 (51 頁) 全部 7 大章節細項，逐條對應至機丙二 IIoAdapter 虛實雙模架構、intent.md 與 4 階段安全乾跑驗收。</p>
         <div class="grid-2" style="margin-top:16px;">
           <div class="card" style="margin:0;">
             <h4>🎯 本日核心重點與機丙二落地</h4>
@@ -436,7 +484,7 @@
           <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <h4>📖 對應官方課程教材與 PDF</h4>
-              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整對齊 <code>The New SDLC With Vibe Coding.pdf</code>（共 51 頁）官方章節大綱，並將每章核心落實到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制與 FreeCAD 3D 數位孿生。</p>
+              <p style="font-size:13px;color:var(--text-sub,#475569);margin-top:6px;">本頁完整展開 <code>The New SDLC With Vibe Coding.pdf</code>（共 51 頁）的<strong>每一個官方章節與子節細項</strong>，逐一對應到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、FX3U 通訊與 FreeCAD 3D 數位孿生。</p>
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <a class="sub-day-pill active" href="./Day_01_The New SDLC With Vibe Coding/slides.html" target="_blank" rel="noopener">↗ 開啟 Day 1 原始詳細投影片</a>
@@ -449,58 +497,258 @@
       <section class="section" id="pdf-outline">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 51 頁</span> The New SDLC With Vibe Coding.pdf 官方章節大綱 ⇄ 機丙二實作對照</div>
-            <div class="sec-sub">直接萃取自 <code>Doc/The New SDLC With Vibe Coding.pdf</code> 官方 Table of Contents，逐章對應到 Visual Studio 2026 (C#) 機丙二數位孿生與 FX3U 落地實作</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#0f172a;">📖 官方 PDF Outline • 共 51 頁</span> The New SDLC With Vibe Coding.pdf 官方章節總表（點擊章節直達下方細項）</div>
+            <div class="sec-sub">直接萃取自 <code>Doc/The New SDLC With Vibe Coding.pdf</code> 官方 Table of Contents，下方已將每一章完整展開為逐條子節與機丙二實作細項</div>
           </div>
           <a class="sub-day-pill active" href="./Day_01_The New SDLC With Vibe Coding/Doc/The New SDLC With Vibe Coding.pdf" target="_blank" rel="noopener">📄 開啟原始 PDF (51 頁) ↗</a>
         </div>
         <div class="table-wrap">
-          <table class="outline-table">
+          <table>
             <thead>
               <tr>
-                <th style="width:38%;">PDF 官方章節與子節 (Outline)</th>
+                <th style="width:38%;">PDF 官方章節與子節 (點擊跳轉細項)</th>
                 <th style="width:10%;">頁碼</th>
-                <th style="width:52%;">⚙️ 機電整合丙級第二題 → 數位孿生實作對應</th>
+                <th style="width:52%;">⚙️ 機丙二 → 數位孿生核心對應</th>
               </tr>
             </thead>
             <tbody>
           <tr>
-            <td><strong>1. Introduction</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why this paper, why now / Who this paper is for</span></td>
+            <td><a href="#pdf-ch-1" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">1. Introduction</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Why this paper, why now / Who this paper is for</span></td>
             <td><span class="outline-page-pill">p.6–9</span></td>
-            <td>確立為何用 C# + AI Agent 開發 PC-based 機丙二與數位孿生，解決實體機台不足與除錯困難。</td>
+            <td>確立以 AI Agent + C# 開發 PC-based 機丙二與 3D 數位孿生之動機與受眾。</td>
           </tr>
           <tr>
-            <td><strong>2. The shift from syntax to intent</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Vibe Coding → Agentic Engineering / Context Engineering</span></td>
+            <td><a href="#pdf-ch-2" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">2. The shift from syntax to intent</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">AI Agents / Vibe Coding → Agentic Engineering / Context Engineering</span></td>
             <td><span class="outline-page-pill">p.10–18</span></td>
-            <td>將機丙二口語需求（Step1 3D + Step2 FX3U）透過教師詰問結構化為 <code>intent.md</code>，避免隨性寫法。</td>
+            <td>將機丙二口語需求（Step1 3D + Step2 FX3U）轉化為結構化 intent.md 與上下文工程。</td>
           </tr>
           <tr>
-            <td><strong>3. The new software development life cycle</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">AI transforms 6 SDLC phases / The Factory Model</span></td>
+            <td><a href="#pdf-ch-3" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">3. The new software development life cycle</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Traditional SDLC under pressure / 6 Phases transformed / The Factory Model</span></td>
             <td><span class="outline-page-pill">p.19–25</span></td>
-            <td>以 Visual Studio 2026 <code>MechatronicsC2.slnx</code> 四層解耦打造可重複產出控制碼與測試的軟體工廠。</td>
+            <td>重構機丙二六大開發階段，以 .slnx 四層分層打造可重複產出的軟體工廠。</td>
           </tr>
           <tr>
-            <td><strong>4. Harness Engineering: What surrounds the model</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Configuring / Running / Feedback Loop / Observing</span></td>
+            <td><a href="#pdf-ch-4" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">4. Harness Engineering: What surrounds the model</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">What's in the harness / Configuring, Running, Feedback Loop, Observing</span></td>
             <td><span class="outline-page-pill">p.26–30</span></td>
-            <td>圍繞模型建置 <code>IIoAdapter</code> 虛擬沙箱、xUnit 測試治具與 32 點 I/O 觀測儀表板。</td>
+            <td>圍繞模型建置 IIoAdapter 虛擬治具、自動化回饋迴圈與 32 點觀測面板。</td>
           </tr>
           <tr>
-            <td><strong>5. The developer's evolving role</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Conductors vs. Orchestrators / The 80% problem</span></td>
+            <td><a href="#pdf-ch-5" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">5. The developer's evolving role</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Conductors vs. Orchestrators / The 80% problem</span></td>
             <td><span class="outline-page-pill">p.31–34</span></td>
-            <td>落實人機 70/30 分工：AI 負責 70% 通訊/FSM/測試，工程師攻克最後 20~30% 工安與實體調校。</td>
+            <td>定義人機 70/30 黃金分工：AI 攻克 70% 樣板與測試，工程師把關最後 30% 工安與實機調校。</td>
           </tr>
           <tr>
-            <td><strong>6. Coding agents in practice & Economics</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Hidden Debt vs. Agentic Investment / Dynamic Context & Routing</span></td>
+            <td><a href="#pdf-ch-6" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">6. Coding agents in practice & Economics</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">Where coding agents fit / Production-ready / Hidden Debt (CapEx vs OpEx) / Model Routing</span></td>
             <td><span class="outline-page-pill">p.35–42</span></td>
-            <td>前期投資 <code>IIoAdapter</code> 與規格（高 CapEx），換取後續零撞機、低維護成本（低 OpEx）。</td>
+            <td>以高前期規格投資（CapEx）消滅隨性寫法的隱藏債務（OpEx），並善用動態上下文。</td>
           </tr>
           <tr>
-            <td><strong>7. Where to start & Conclusion</strong><br><span style="font-size:12px;color:var(--text-sub,#475569);">Individual / Leaders / Organizations / Intent as the new Interface</span></td>
+            <td><a href="#pdf-ch-7" style="color:var(--color-primary,#2563eb);font-weight:700;text-decoration:none;">7. Where to start & Conclusion</a><br><span style="font-size:12px;color:var(--text-sub,#475569);">For individual developers / engineering leaders / organizations / Intent as the new Interface</span></td>
             <td><span class="outline-page-pill">p.43–51</span></td>
-            <td>以 4 階段安全乾跑驗收 SOP（3D 全測 → 斷氣 32 燈 → 低壓 16 鈕 → 實機全自動）穩健落地。</td>
+            <td>從 4 階段安全乾跑驗收 SOP 起步，建立以「意圖與規格」為核心的永續教學資產。</td>
           </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-1">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 01 • p.6–9</span> 1. Introduction</div>
+            <div class="sec-sub">Why this paper, why now / Who this paper is for</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Introduction (p.6)</strong>：軟體開發正經歷從手寫程式碼到由 AI Coding Agent 協作執行的結構性轉型。</li>
+              <li><strong>Why this paper, why now (p.9)</strong>：當生成速度大幅提升，瓶頸已從「寫得快不快」轉移至「意圖、驗證與系統設計」。</li>
+              <li><strong>Who this paper is for (p.9)</strong>：面向一線開發者、技術領導者與導入代理工程的組織團隊。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>教學與工場痛點</strong>：機丙二實體機台數量有限，且現場除錯難以直觀檢視 32 點 I/O (<code>X0~X17 / Y0~Y17</code>) 與急停保壓時序。</li>
+              <li><strong>雙軌解決目標</strong>：以 Visual Studio 2026 (C# 14 / .NET 10) 同時打造「FreeCAD 3D 數位孿生模擬器」與「三菱 FX3U 真實連線主控」。</li>
+              <li><strong>受眾對應</strong>：實習指導教師（PO / 驗收者）、自動化控制工程師（架構師）與檢定學員（終端操作員）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 02 • p.10–18</span> 2. The shift from syntax to intent</div>
+            <div class="sec-sub">AI Agents / Vibe Coding → Agentic Engineering / Context Engineering</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>AI Agents: A Quick Refresher (p.10)</strong>：具備規劃、工具調用與回饋修正迴圈的自主執行單元。</li>
+              <li><strong>What is vibe coding? (p.11)</strong>：透過自然語言快速探索與產出原型，但缺乏嚴謹約束易產生技術債。</li>
+              <li><strong>The spectrum: vibe coding to agentic engineering (p.12)</strong>：由隨性對話演進至具備規格、測試與安全護欄的代理工程。</li>
+              <li><strong>Context engineering: the real skill (p.15)</strong>：精準提供領域文件、限制與介面契約，比單純調整措辭更決定品質。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>彙整雙原始需求</strong>：將 <code>Step1.機丙二_3D.txt</code> 與 <code>Step2.機丙二_FX3U.txt</code> 合併結構化為 <code>intent.md</code>。</li>
+              <li><strong>釐清三大隱藏邊界</strong>：急停 <code>EMS(X17 NC)</code> 必須保壓不掉料、連續循環 10 秒無料自動回待機、16 顆 Y 鈕採狀態反向 Toggle。</li>
+              <li><strong>上下文精準餵入</strong>：將 32 點八進位 I/O 表與官方 <code>04.流程圖.png</code> 步驟 1~27 納入 Context，避免 AI 自行臆測動作順序。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-3">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 03 • p.19–25</span> 3. The new software development life cycle</div>
+            <div class="sec-sub">Traditional SDLC under pressure / 6 Phases transformed / The Factory Model</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>The traditional SDLC under pressure (p.19)</strong>：AI 秒級產碼讓傳統人工設計、測試與審查流程全面塞車。</li>
+              <li><strong>How AI transforms each phase (p.21–24)</strong>：依序重塑 Requirements & Planning (p.21)、Design & Architecture (p.21)、Implementation (p.22)、Testing & QA (p.22)、Code Review & Deployment (p.23)、Maintenance & Evolution (p.24)。</li>
+              <li><strong>The factory model (p.24)</strong>：重點不再是手工打造單一零件，而是「建構能穩定生產高品質軟體的系統（工廠）」。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>Visual Studio 2026 四層工廠架構 (<code>MechatronicsC2.slnx</code>)</strong>：拆分 <code>Core</code>（純 FSM/安全）、<code>IoAdapters</code>（FX3U/虛擬）、<code>DigitalTwin</code>（WPF 3D）、<code>Tests</code>（xUnit）。</li>
+              <li><strong>六階段端到端映射</strong>：意圖 (<code>intent.md</code>) → 規格 (<code>spec.md</code>) → 實作 (<code>20ms FSM + FX3U</code>) → 驗證 (30 題 Evals) → 雙人審查 → <code>bands.yaml</code> 維運。</li>
+              <li><strong>零耦合設計</strong>：確保 <code>Core</code> 零 UI、零序列埠依賴，讓 AI 可在數秒內重跑整套機丙二測試而不需接硬體。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-4">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 04 • p.26–30</span> 4. Harness Engineering: What surrounds the model</div>
+            <div class="sec-sub">What's in the harness / Configuring, Running, Feedback Loop, Observing</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>What's in the harness (p.28)</strong>：包含工具、沙箱、測試治具、Linter、安全門禁與遙測日誌等環繞模型的工程基礎設施。</li>
+              <li><strong>1. Configuring the Harness (p.29)</strong>：在需求與架構階段先設定好建置指令、介面邊界與防護規則。</li>
+              <li><strong>2. Running the Harness (p.29)</strong>：實作階段讓 Agent 在受控環境中執行編譯、模擬與重構。</li>
+              <li><strong>3. The Feedback Loop (p.30)</strong>：透過單一非零退出碼的自動化測試，驅動 Agent 自主修錯至全綠。</li>
+              <li><strong>4. Observing the Harness (p.30)</strong>：在審查、部署與維運期持續觀測系統表現與異常遙測。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>統一介面 <code>IIoAdapter</code></strong>：以 <code>VirtualTwinIoAdapter</code> 作為 AI 的無頭模擬治具，<code>IsRealHardware</code> 旗標隔離實體 PLC。</li>
+              <li><strong>單一驗證指令</strong>：配置 <code>dotnet build MechatronicsC2.slnx -c Release</code> 與 <code>dotnet test</code> 讓 Agent 即時取得回饋。</li>
+              <li><strong>32 點即時觀測</strong>：WPF 介面提供 16 顆 X + 16 顆 Y 綠燈與 FreeCAD 5 軸 3D 狀態快照，完整可視化每一步動作。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-5">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 05 • p.31–34</span> 5. The developer's evolving role</div>
+            <div class="sec-sub">Conductors vs. Orchestrators / The 80% problem</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>The conductor (p.32)</strong>：即時、近距離引導單一 Coding Agent 進行精準設計與關鍵演算法實作。</li>
+              <li><strong>The orchestrator (p.33)</strong>：非同步委派多個子代理並行處理通訊封包、單元測試、UML 文件與獨立審查。</li>
+              <li><strong>The 80% problem (p.34)</strong>：AI 能極快完成前 80% 功能，但最後 20% 的邊界條件、工安互鎖與現場整合決定系統成敗。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>指揮家模式 (Conductor)</strong>：工程師親自把關 <code>C2SafetyInterlockGuard</code> 急停保壓邏輯與 <code>PeriodicTimer(20ms)</code> 掃描架構。</li>
+              <li><strong>編排者模式 (Orchestrator)</strong>：同步派工產出 <code>MitsubishiFx3uSerialClient</code>、30 題 xUnit 測試與 10 大 UML 圖表。</li>
+              <li><strong>攻克機丙二最後 20%</strong>：實體空壓調壓、磁簧開關 (<code>a0/a1/b0/b1/c0/e0/e1</code>) 機構微調與防撞驗收由人類工程師主導。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-6">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 06 • p.35–42</span> 6. Coding agents in practice & Economics</div>
+            <div class="sec-sub">Where coding agents fit / Production-ready / Hidden Debt (CapEx vs OpEx) / Model Routing</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>Where coding agents fit & Production-ready Agents (p.35–38)</strong>：將代理無縫嵌入日常開發、重構、測試與文件維護。</li>
+              <li><strong>Hidden Debt of Vibe Coding (p.40)</strong>：低 CapEx、高 OpEx——看似寫得快，但後續修撞機 Bug 與重工成本極高。</li>
+              <li><strong>Investment of Agentic Engineering (p.41)</strong>：高 CapEx、低 OpEx——前期投資規格、Harness 與測試，長期維護成本趨近於零。</li>
+              <li><strong>Context Engineering & Intelligent Model Routing (p.41–42)</strong>：以動態技能載入與分級模型路由降低 Token 成本並維持精準度。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>避免機電隱藏債務</strong>：先花 1 小時寫清 <code>X17(NC)</code>、FX3U Nibble 序與 4 種圓料真值表，省下數天現場抓鬼與撞機損耗。</li>
+              <li><strong>動態上下文載入</strong>：編輯通訊層時只載入 FX3U 協定表，編輯 3D 時只載入 FreeCAD 5 軸規格，維持精簡高效。</li>
+              <li><strong>資產複用效益</strong>：完成的 <code>IIoAdapter</code> 與 3D 數位孿生框架可直接複製到機電整合丙級第一、三、四題。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pdf-ch-7">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">章節細項 07 • p.43–51</span> 7. Where to start & Conclusion</div>
+            <div class="sec-sub">For individual developers / engineering leaders / organizations / Intent as the new Interface</div>
+          </div>
+          <a class="sub-day-pill" href="#pdf-outline">↑ 回章節總表</a>
+        </div>
+        <div class="detail-chapter-grid">
+          <div class="detail-box pdf-box">
+            <h4>📖 官方 PDF 本章所有子節細項</h4>
+            <ul>
+              <li><strong>For individual developers (p.43)</strong>：從單一專案建立規格檔、測試治具與踩坑紀錄開始。</li>
+              <li><strong>For engineering leaders (p.44)</strong>：建立審查標準、評測指標與人機權責邊界。</li>
+              <li><strong>For organizations (p.45)</strong>：將成功實踐沉澱為團隊共享的 Skills 與自動化安全門禁。</li>
+              <li><strong>Conclusion: Intent as the new Interface (p.47)</strong>：清晰可驗證的「意圖」成為人類與軟體工廠之間的新介面。</li>
+            </ul>
+          </div>
+          <div class="detail-box c2-box">
+            <h4>⚙️ 機電整合丙級第二題 → FX3U + 3D 數位孿生實作細項</h4>
+            <ul>
+              <li><strong>Stage A → B → C → D 漸進上線</strong>：3D 數位孿生全測 → 斷氣 32 燈點檢 → 低壓 16 鈕單動 → 紅黑料實機全自動驗收。</li>
+              <li><strong>實習工場永續資產</strong>：本專案的 <code>intent.md</code>、<code>spec.md</code>、30 題 Evals 與 10 大 UML 成為全校可重複使用的檢定教材。</li>
+            </ul>
+          </div>
         </div>
       </section>
 
