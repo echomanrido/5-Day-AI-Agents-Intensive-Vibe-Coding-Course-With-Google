@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全系統架構圖 - 5-Day AI Agents Intensive Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+            --border: #e2e8f0;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-light: #1e293b;
+            --primary-border: #334155;
+            --success-bg: #064e3b;
+            --success-border: #047857;
+            --success-text: #a7f3d0;
+            --border: #1e293b;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: var(--transition);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            height: 64px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .logo-title {
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-color);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 7px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover { color: var(--text-main); background-color: var(--card-bg); }
+        .nav-link.active { background-color: var(--primary); color: #ffffff; font-weight: 600; }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 36px 24px 80px;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 920px;
+        }
+
+        .toc-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .toc-pill {
+            padding: 6px 14px;
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .toc-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .arch-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 84px;
+        }
+
+        .arch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .arch-title {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .num-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1.5px solid var(--primary-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .arch-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .diagram-wrapper {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .zoom-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .zoom-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .zoom-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .diagram-inner {
+            transform-origin: top left;
+            transition: transform 0.2s ease;
+            display: flex;
+            justify-content: center;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .note-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
+        .note-card strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .note-card span {
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background-color: var(--card-bg);
+        }
+
+        @media (max-width: 820px) {
+            header { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+            .arch-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="./index.html" class="logo-section">
+            <div class="logo-icon">G</div>
+            <div class="logo-title">5-Day AI Agents Course</div>
+        </a>
+        <nav class="site-nav">
+            <a href="./index.html" class="nav-link">互動投影片與心智圖</a>
+            <a href="./summary.html" class="nav-link">全課程總結</a>
+            <a href="./architecture.html" class="nav-link active">全系統架構圖</a>
+            <a href="./mechatronics_digital_twin.html" class="nav-link">機電整合丙級二→數位孿生 &amp; UML</a>
+        </nav>
+        <button class="icon-btn" id="btn-theme" title="切換深色/淺色模式">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a7 7 0 1 1-7.64-7.64c.44.06.9.1 1.36.1z"/></svg>
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="hero-card">
+            <div class="badge">System Architecture Blueprint · 網站與技術全架構</div>
+            <h1>5-Day AI Agents 網站與代理工程全架構圖</h1>
+            <p class="hero-desc">
+                本頁以圖表完整繪製本課程網站的資訊導覽拓撲，以及 Day 1 至 Day 5 所構成的<strong>五層代理工程技術堆疊（5-Layer Agentic Stack）</strong>、MCP 互通架構、外部安全包絡與 Spec-Driven 自動化交付管線。每張圖表皆支援縮放檢視。
+            </p>
+            <div class="toc-bar">
+                <a class="toc-pill" href="#arch-1">01. 網站資訊架構圖</a>
+                <a class="toc-pill" href="#arch-2">02. 五層代理工程技術堆疊</a>
+                <a class="toc-pill" href="#arch-3">03. MCP &amp; A2A/A2UI 互通架構</a>
+                <a class="toc-pill" href="#arch-4">04. 外部安全包絡與雙軸評估</a>
+                <a class="toc-pill" href="#arch-5">05. Spec-Driven 端到端交付管線</a>
+            </div>
+        </section>
+
+        <!-- 01. 網站資訊架構圖 -->
+        <section class="arch-section" id="arch-1">
+            <div class="arch-header">
+                <h2 class="arch-title"><span class="num-circle">1</span>網站全景資訊與檔案對應架構圖 (Site Map)</h2>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomDiagram('d1', 0.15)">放大 +</button>
+                    <button class="zoom-btn" onclick="zoomDiagram('d1', -0.15)">縮小 -</button>
+                    <button class="zoom-btn" onclick="resetDiagram('d1')">重設 ↺</button>
+                </div>
+            </div>
+            <p class="arch-desc">呈現根目錄入口網頁 <code>index.html</code>、總結頁、架構頁、機電整合數位孿生實戰頁，以及五個日期子目錄詳細簡報的完整連結關係。</p>
+            <div class="diagram-wrapper">
+                <div class="diagram-inner" id="d1" data-scale="1">
+                    <div class="mermaid">
+flowchart TD
+    Root["🌐 index.html<br/>互動簡報主入口 & 心智圖"]
+
+    subgraph CorePages["核心衍生專題網頁"]
+        Sum["📄 summary.html<br/>全課程內容總結"]
+        Arch["🏗️ architecture.html<br/>全系統架構圖"]
+        Mech["🤖 mechatronics_digital_twin.html<br/>機電整合丙級二→數位孿生 & 10大UML"]
+    end
+
+    subgraph SubDays["五日原始詳細投影片子目錄"]
+        D1["Day 1: Day_01_.../slides.html<br/>新世代 SDLC 與 Vibe Coding"]
+        D2["Day 2: Day_02_.../index.html<br/>MCP 與工具互操作性"]
+        D3["Day 3: Day_03_.../Agent_Skills_Day_3.html<br/>Agent Skills 與程序性記憶"]
+        D4["Day 4: Day_04_.../_Day_4_Slides.html<br/>安全包絡與意圖評估"]
+        D5["Day 5: Day_05_.../presentation.html<br/>規格驅動開發 SDD"]
+    end
+
+    Root <--> Sum
+    Root <--> Arch
+    Root <--> Mech
+    Sum <--> Arch
+    Arch <--> Mech
+
+    Root --> D1
+    Root --> D2
+    Root --> D3
+    Root --> D4
+    Root --> D5
+
+    Sum -.-> D1
+    Sum -.-> D5
+    Mech -.->|"完整套用 Day 1~5"| SubDays
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. 五層代理工程技術堆疊 -->
+        <section class="arch-section" id="arch-2">
+            <div class="arch-header">
+                <h2 class="arch-title"><span class="num-circle">2</span>5-Day AI Agents 五層技術分層架構 (5-Layer Stack)</h2>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomDiagram('d2', 0.15)">放大 +</button>
+                    <button class="zoom-btn" onclick="zoomDiagram('d2', -0.15)">縮小 -</button>
+                    <button class="zoom-btn" onclick="resetDiagram('d2')">重設 ↺</button>
+                </div>
+            </div>
+            <p class="arch-desc">由上而下整合五天課程的工程層次：從人類意圖與規格治理，經過技能記憶與開放協定，最終落實於沙箱安全執行與雙軸評估。</p>
+            <div class="diagram-wrapper">
+                <div class="diagram-inner" id="d2" data-scale="1">
+                    <div class="mermaid">
+flowchart TB
+    L1["Layer 5 · 人機協作與新世代 SDLC (Day 1)<br/>人類定義意圖與約束 · Warp Speed 開發 · 混合團隊指揮"]
+    L2["Layer 4 · 規格驅動治理層 (Day 5)<br/>Spec-First (specs/) · Gherkin BDD · 4層指令階層 · 審查代理"]
+    L3["Layer 3 · 程序性記憶與技能層 (Day 3)<br/>SKILL.md (YAML + Body + Resources) · DAG 工作流編排"]
+    L4["Layer 2 · 開放工具與互操作協定層 (Day 2)<br/>MCP (N+M 連接) · A2A 跨代理通訊 · A2UI 動態介面 · AP2/UCP"]
+    L5["Layer 1 · 安全包絡與評估基礎層 (Day 4)<br/>gVisor 沙箱 · Zero Ambient Authority · JIT憑證 · LLM-as-a-Judge"]
+
+    L1 --> L2 --> L3 --> L4 --> L5
+    L5 -.->|"評估回饋與審計訊號"| L1
+                    </div>
+                </div>
+            </div>
+            <div class="notes-grid">
+                <div class="note-card"><strong>Layer 5 (Day 1)</strong><span>確立開發範式：人類掌管意圖與架構，AI 承擔語法與重複實作。</span></div>
+                <div class="note-card"><strong>Layer 4 (Day 5)</strong><span>以可測試的規格與階層規則約束 Agent，徹底杜絕 YOLO 寫法。</span></div>
+                <div class="note-card"><strong>Layer 3 (Day 3)</strong><span>將企業 SOP 模組化為按需載入的技能套件，防止 Context 腐爛。</span></div>
+                <div class="note-card"><strong>Layer 2 (Day 2)</strong><span>用統一協定打通模型、IDE、資料庫、硬體裝置與前端介面。</span></div>
+                <div class="note-card"><strong>Layer 1 (Day 4)</strong><span>為非決定性代理套上外部防護罩與自動化意圖品質量測。</span></div>
+            </div>
+        </section>
+
+        <!-- 03. MCP & A2A/A2UI 互通架構 -->
+        <section class="arch-section" id="arch-3">
+            <div class="arch-header">
+                <h2 class="arch-title"><span class="num-circle">3</span>MCP 與多代理互操作性通訊架構 (Day 2)</h2>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomDiagram('d3', 0.15)">放大 +</button>
+                    <button class="zoom-btn" onclick="zoomDiagram('d3', -0.15)">縮小 -</button>
+                    <button class="zoom-btn" onclick="resetDiagram('d3')">重設 ↺</button>
+                </div>
+            </div>
+            <p class="arch-desc">透過 Model Context Protocol (MCP) 將 N×M 整合複雜度降維至 N+M，並結合 A2A 與 A2UI 打造完整互動生態。</p>
+            <div class="diagram-wrapper">
+                <div class="diagram-inner" id="d3" data-scale="1">
+                    <div class="mermaid">
+flowchart LR
+    subgraph Hosts["AI Host / IDE (N 種代理客戶端)"]
+        H1["VS 2026 / Antigravity"]
+        H2["CLI Coding Agent"]
+        H3["Review Agent"]
+    end
+
+    subgraph Bus["標準協定匯流排"]
+        MCP["MCP JSON-RPC 2.0<br/>(Tools / Resources / Prompts)"]
+        A2A["A2A Protocol<br/>(Agent-to-Agent 任務委派)"]
+        A2UI["A2UI Protocol<br/>(動態互動介面渲染)"]
+    end
+
+    subgraph Servers["外部系統與 MCP Servers (M 種工具)"]
+        S1["資料庫 / BigQuery"]
+        S2["Git / CI-CD / Build"]
+        S3["硬體 IO / 數位孿生模擬器"]
+    end
+
+    UI["👤 使用者即時儀表板"]
+
+    H1 <--> MCP
+    H2 <--> MCP
+    H1 <--> A2A <--> H3
+    H1 --> A2UI --> UI
+    MCP <--> S1
+    MCP <--> S2
+    MCP <--> S3
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. 外部安全包絡與雙軸評估 -->
+        <section class="arch-section" id="arch-4">
+            <div class="arch-header">
+                <h2 class="arch-title"><span class="num-circle">4</span>外部安全包絡與意圖雙軸評估架構 (Day 4)</h2>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomDiagram('d4', 0.15)">放大 +</button>
+                    <button class="zoom-btn" onclick="zoomDiagram('d4', -0.15)">縮小 -</button>
+                    <button class="zoom-btn" onclick="resetDiagram('d4')">重設 ↺</button>
+                </div>
+            </div>
+            <p class="arch-desc">所有 AI Agent 產出與動作皆受限於外部安全包絡（Zero Ambient Authority），並同時通過功能測試與意圖品質評估。</p>
+            <div class="diagram-wrapper">
+                <div class="diagram-inner" id="d4" data-scale="1">
+                    <div class="mermaid">
+flowchart LR
+    Prompt["使用者意圖 / 規格輸入"] --> Armor["🛡️ Model Armor<br/>提示詞注入與敏感資訊過濾"]
+    Armor --> Agent["🤖 Coding Agent<br/>(無長期靜態金鑰)"]
+
+    subgraph Envelope["外部安全包絡 (7 Pillars)"]
+        JIT["🔑 JIT 短期憑證<br/>最小權限授權"]
+        Sandbox["📦 gVisor 隔離沙箱<br/>網路與檔案系統隔離"]
+        Supply["🔍 供應鏈守衛<br/>防 Slopsquatting 幻覺套件"]
+    end
+
+    Agent --> JIT --> Sandbox
+    Sandbox --> Supply
+
+    subgraph Eval["意圖與品質雙軸評估"]
+        Det["⚙️ 決定性測試<br/>Unit / BDD / 編譯檢查"]
+        Judge["⚖️ LLM-as-a-Judge<br/>意圖達成度與架構評分"]
+    end
+
+    Supply --> Det
+    Supply --> Judge
+    Det --> Gate{"✅ 雙軸通過?"}
+    Judge --> Gate
+    Gate -->|"Pass"| Prod["🚀 進入審查與部署"]
+    Gate -->|"Fail"| Feedback["🔁 回傳錯誤與修補建議"] --> Agent
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Spec-Driven 端到端交付管線 -->
+        <section class="arch-section" id="arch-5">
+            <div class="arch-header">
+                <h2 class="arch-title"><span class="num-circle">5</span>Spec-Driven 生產級端到端交付管線 (Day 5)</h2>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomDiagram('d5', 0.15)">放大 +</button>
+                    <button class="zoom-btn" onclick="zoomDiagram('d5', -0.15)">縮小 -</button>
+                    <button class="zoom-btn" onclick="resetDiagram('d5')">重設 ↺</button>
+                </div>
+            </div>
+            <p class="arch-desc">結合四層指令治理、Gherkin BDD 規格與獨立審查代理，實現可重現、可稽核的企業級軟體交付流程。</p>
+            <div class="diagram-wrapper">
+                <div class="diagram-inner" id="d5" data-scale="1">
+                    <div class="mermaid">
+flowchart LR
+    T1["4 層指令載入<br/>Global → Project → Skill → Prompt"] --> Spec["📐 Spec-First 規格撰寫<br/>YAML + Gherkin Feature"]
+    Spec --> Plan["🧭 架構師模式<br/>產出實作計畫與 UML"]
+    Plan --> Impl["⚡ 實作代理 (Coding Agent)<br/>載入 SKILL.md 生成程式碼"]
+    Impl --> Test["🧪 自動化 BDD 測試守門<br/>Given / When / Then"]
+    Test -->|"失敗"| Impl
+    Test -->|"通過"| Review["🔎 獨立審查代理 (Review Agent)<br/>安全、效能與規格一致性檢查"]
+    Review -->|"退回修改"| Impl
+    Review -->|"核准"| Release["🏁 生產環境發布 / 數位孿生上線"]
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        5-Day AI Agents Intensive Vibe Coding Course · 全系統架構頁 | <a href="./mechatronics_digital_twin.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">下一步：進入機電整合丙級二→數位孿生實戰 &amp; 10 大 UML →</a>
+    </footer>
+
+    <script>
+        function initMermaid(themeMode) {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: themeMode === 'dark' ? 'dark' : 'default',
+                securityLevel: 'loose',
+                flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+            });
+        }
+
+        const isDarkInit = localStorage.getItem('theme') === 'dark';
+        if (isDarkInit) document.body.setAttribute('data-theme', 'dark');
+
+        // 保存原始 mermaid 語法以便切換主題時重新渲染
+        document.querySelectorAll('.mermaid').forEach(el => {
+            el.setAttribute('data-raw', el.textContent.trim());
+        });
+
+        async function renderAllMermaid(themeMode) {
+            initMermaid(themeMode);
+            const nodes = document.querySelectorAll('.mermaid');
+            nodes.forEach(el => {
+                el.removeAttribute('data-processed');
+                el.innerHTML = el.getAttribute('data-raw');
+            });
+            await mermaid.run({ nodes });
+        }
+
+        renderAllMermaid(isDarkInit ? 'dark' : 'light');
+
+        document.getElementById('btn-theme').addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                renderAllMermaid('light');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                renderAllMermaid('dark');
+            }
+        });
+
+        function zoomDiagram(id, delta) {
+            const el = document.getElementById(id);
+            let scale = parseFloat(el.getAttribute('data-scale') || '1');
+            scale = Math.min(Math.max(0.5, scale + delta), 2.5);
+            el.setAttribute('data-scale', scale.toFixed(2));
+            el.style.transform = `scale(${scale})`;
+        }
+
+        function resetDiagram(id) {
+            const el = document.getElementById(id);
+            el.setAttribute('data-scale', '1');
+            el.style.transform = 'scale(1)';
+        }
+    </script>
+</body>
+</html>

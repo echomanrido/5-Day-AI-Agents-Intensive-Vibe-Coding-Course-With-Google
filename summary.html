@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全課程內容總結 - 5-Day AI Agents Intensive Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+            --purple-bg: #f5f3ff;
+            --purple-border: #ddd6fe;
+            --purple-text: #5b21b6;
+            --border: #e2e8f0;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-light: #1e293b;
+            --primary-border: #334155;
+            --success-bg: #064e3b;
+            --success-border: #047857;
+            --success-text: #a7f3d0;
+            --warn-bg: #451a03;
+            --warn-border: #92400e;
+            --warn-text: #fde68a;
+            --purple-bg: #2e1065;
+            --purple-border: #5b21b6;
+            --purple-text: #ddd6fe;
+            --border: #1e293b;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: var(--transition);
+        }
+
+        /* 頂部共用導覽列 */
+        header {
+            position: sticky;
+            top: 0;
+            height: 64px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+        }
+
+        .logo-title {
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-color);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 7px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+            background-color: var(--card-bg);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* 主內容區 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 36px 24px 80px;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 900px;
+            margin-bottom: 28px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+
+        .stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 40px 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1.5px solid var(--primary-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* 典範轉移比較表 */
+        .table-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .highlight-col {
+            background-color: var(--primary-light);
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* 每日總結卡片 */
+        .day-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .day-card:hover {
+            border-color: var(--primary-border);
+            transform: translateY(-2px);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .day-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .day-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .day-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--primary-border);
+            background-color: var(--primary-light);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .sub-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .sub-box h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .sub-box ul {
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .sub-box li { margin-bottom: 5px; }
+
+        .metaphor-strip {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-text);
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        /* 檢查清單與跨日脈絡 */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h3 {
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .check-icon {
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .pill {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: var(--purple-bg);
+            border: 1px solid var(--purple-border);
+            color: var(--purple-text);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background-color: var(--card-bg);
+        }
+
+        @media (max-width: 820px) {
+            header { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+            .hero-card { padding: 24px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="./index.html" class="logo-section">
+            <div class="logo-icon">G</div>
+            <div class="logo-title">5-Day AI Agents Course</div>
+        </a>
+        <nav class="site-nav">
+            <a href="./index.html" class="nav-link">互動投影片與心智圖</a>
+            <a href="./summary.html" class="nav-link active">全課程總結</a>
+            <a href="./architecture.html" class="nav-link">全系統架構圖</a>
+            <a href="./mechatronics_digital_twin.html" class="nav-link">機電整合丙級二→數位孿生 &amp; UML</a>
+        </nav>
+        <button class="icon-btn" id="btn-theme" title="切換深色/淺色模式">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a7 7 0 1 1-7.64-7.64c.44.06.9.1 1.36.1z"/></svg>
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="hero-card">
+            <div class="badge">Executive Summary · 全五日課程精華總覽</div>
+            <h1>5-Day AI Agents Intensive Vibe Coding Course 全景總結</h1>
+            <p class="hero-desc">
+                本頁完整濃縮 Google 專家團隊五天密集課程的核心精髓：如何從隨性對話式的 <strong>Ad-hoc Vibe Coding</strong>，演進為具備開放工具協定、程序性記憶技能、外部安全包絡與規格驅動治理的<strong>企業生產級代理工程（Spec-Driven Agentic Engineering）</strong>。
+            </p>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value">5 Days</div>
+                    <div class="stat-label">完整涵蓋 SDLC → 工具 → 技能 → 安全 → 規格</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">N + M</div>
+                    <div class="stat-label">MCP 開放協定終結 NxM 客製整合危機</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">7 Pillars</div>
+                    <div class="stat-label">外部安全包絡與 Zero Ambient Authority</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">4 Tiers / 5 Modes</div>
+                    <div class="stat-label">企業級指令治理階層與防 YOLO 執行模式</div>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title"><span class="section-num">1</span>軟體工程典範轉移總覽</h2>
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>比較面向</th>
+                        <th>傳統手寫開發 (Code-First)</th>
+                        <th>隨性 Vibe Coding (Ad-hoc)</th>
+                        <th class="highlight-col">規格驅動代理工程 (Spec-Driven Agentic)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>工程師核心角色</strong></td>
+                        <td>語法撰寫者與手動除錯者</td>
+                        <td>隨機聊天提示者 (YOLO 模式)</td>
+                        <td class="highlight-col">意圖定義者、系統架構師、工廠廠長</td>
+                    </tr>
+                    <tr>
+                        <td><strong>唯一真實來源 (SSOT)</strong></td>
+                        <td>分散的程式碼與過期文件</td>
+                        <td>零散的對話紀錄 (Context 腐爛)</td>
+                        <td class="highlight-col">版本化的 Specs 資料夾 + Gherkin BDD 規格</td>
+                    </tr>
+                    <tr>
+                        <td><strong>外部工具與資料整合</strong></td>
+                        <td>客製化 SDK / N×M 適配器</td>
+                        <td>手動複製貼上 Log 與程式碼</td>
+                        <td class="highlight-col">MCP 萬用插槽 + A2A / A2UI 標準協定</td>
+                    </tr>
+                    <tr>
+                        <td><strong>團隊經驗與 SOP 複用</strong></td>
+                        <td>Wiki 文件與口耳相傳</td>
+                        <td>每次重寫冗長 System Prompt</td>
+                        <td class="highlight-col">模組化 Agent Skills (SKILL.md) 與 DAG 編排</td>
+                    </tr>
+                    <tr>
+                        <td><strong>安全防禦與品質保證</strong></td>
+                        <td>靜態掃描與人工 Code Review</td>
+                        <td>幾乎無防護，高幻覺與資安風險</td>
+                        <td class="highlight-col">gVisor 沙箱、7 大安全支柱、LLM-as-a-Judge 評估</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title"><span class="section-num">2</span>Day 1 至 Day 5 核心重點逐日總結</h2>
+        <div class="day-cards">
+            <!-- Day 1 -->
+            <article class="day-card">
+                <div class="day-header">
+                    <div>
+                        <span class="day-tag">Day 1</span>
+                        <h3>新世代 SDLC 與 Vibe Coding</h3>
+                        <div class="day-subtitle">From Ad-hoc Prompting to Agentic Engineering</div>
+                    </div>
+                    <a class="btn-outline" href="./Day_01_The New SDLC With Vibe Coding/slides.html" target="_blank">開啟 Day 1 原始簡報 ↗</a>
+                </div>
+                <div class="day-grid">
+                    <div class="sub-box">
+                        <h4>核心痛點</h4>
+                        <ul>
+                            <li>隨性 Prompting 無法應對大型生產系統的複雜度與長期維護。</li>
+                            <li>Warp Speed 代碼生成使傳統人工測試與審查成為最大瓶頸。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵解方</h4>
+                        <ul>
+                            <li><strong>意圖與約束驅動</strong>：人類定義 Intent 與 Constraints，AI 執行實作與自動除錯。</li>
+                            <li><strong>混合團隊範式</strong>：人類擔任指揮與審查官，Coding Agents 組成高效執行軍團。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵字</h4>
+                        <div class="pill-list">
+                            <span class="pill">New SDLC</span>
+                            <span class="pill">Warp Speed</span>
+                            <span class="pill">Intent &amp; Constraints</span>
+                            <span class="pill">Agentic Engineering</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metaphor-strip">💡 核心類比：軟體開發從「手工木匠逐一雕琢」，全面升級為「自動化智慧工廠的總指揮官」。</div>
+            </article>
+
+            <!-- Day 2 -->
+            <article class="day-card">
+                <div class="day-header">
+                    <div>
+                        <span class="day-tag">Day 2</span>
+                        <h3>智能體工具與互操作性 (Agent Tools &amp; Interoperability)</h3>
+                        <div class="day-subtitle">Model Context Protocol (MCP), A2A, A2UI &amp; Open Standards</div>
+                    </div>
+                    <a class="btn-outline" href="./Day_02_Agent Tools & Interoperability/index.html" target="_blank">開啟 Day 2 原始簡報 ↗</a>
+                </div>
+                <div class="day-grid">
+                    <div class="sub-box">
+                        <h4>核心痛點</h4>
+                        <ul>
+                            <li><strong>N×M 整合危機</strong>：N 個大模型對接 M 個資料庫/API 需要開發 N×M 套客製連接器。</li>
+                            <li>智能體彼此孤立，無法跨網路協作或動態呈現互動介面。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵解方</h4>
+                        <ul>
+                            <li><strong>MCP (Model Context Protocol)</strong>：以 JSON-RPC 標準化工具與上下文介面，複雜度降為 N+M。</li>
+                            <li><strong>協議矩陣</strong>：A2A（代理跨網溝通）、A2UI（動態 UI 渲染）、AP2/UCP（自主商務交易）。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵字</h4>
+                        <div class="pill-list">
+                            <span class="pill">MCP</span>
+                            <span class="pill">N+M Integration</span>
+                            <span class="pill">A2A Protocol</span>
+                            <span class="pill">A2UI</span>
+                            <span class="pill">JSON-RPC 2.0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metaphor-strip">💡 核心類比：MCP 就是 AI 世界的「USB-C 萬用插槽」，讓任何模型都能隨插即用連接外部世界。</div>
+            </article>
+
+            <!-- Day 3 -->
+            <article class="day-card">
+                <div class="day-header">
+                    <div>
+                        <span class="day-tag">Day 3</span>
+                        <h3>智能體技能與程序性記憶 (Agent Skills)</h3>
+                        <div class="day-subtitle">SOP Encapsulation, SKILL.md Anatomy &amp; DAG Orchestration</div>
+                    </div>
+                    <a class="btn-outline" href="./Day_03_Agent Skills/Agent_Skills_Day_3.html" target="_blank">開啟 Day 3 原始簡報 ↗</a>
+                </div>
+                <div class="day-grid">
+                    <div class="sub-box">
+                        <h4>核心痛點</h4>
+                        <ul>
+                            <li>將所有團隊規範塞進 System Prompt 會導致 Token 爆炸與 Context 腐爛。</li>
+                            <li>多代理無序對話會產生嚴重延遲與資源浪費。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵解方</h4>
+                        <ul>
+                            <li><strong>程序性記憶 (Procedural Memory)</strong>：以資料夾封裝 SOP 與腳本，按需載入。</li>
+                            <li><strong>SKILL.md 漸進式結構</strong>：YAML Frontmatter（觸發路由）+ Body（步驟指引）+ Resources（腳本與範本）。</li>
+                            <li><strong>DAG 工作流編排</strong>：用有向無環圖控制多步驟相依性與執行預算。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵字</h4>
+                        <div class="pill-list">
+                            <span class="pill">Procedural Memory</span>
+                            <span class="pill">SKILL.md</span>
+                            <span class="pill">YAML Frontmatter</span>
+                            <span class="pill">DAG Workflow</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metaphor-strip">💡 核心類比：Skills 是 Agent 的「可攜式 SOP 劇本與工具箱」，不需重訓模型即可秒速具備領域專業能力。</div>
+            </article>
+
+            <!-- Day 4 -->
+            <article class="day-card">
+                <div class="day-header">
+                    <div>
+                        <span class="day-tag">Day 4</span>
+                        <h3>安全防禦與品質評估 (Security &amp; Evaluation)</h3>
+                        <div class="day-subtitle">Zero Ambient Authority, 7 Security Pillars &amp; Intent Evaluation</div>
+                    </div>
+                    <a class="btn-outline" href="./Day_04_Vibe Coding Agent Security and Evaluation/Vibe Coding Agent Security and Evaluation_Day_4_Slides.html" target="_blank">開啟 Day 4 原始簡報 ↗</a>
+                </div>
+                <div class="day-grid">
+                    <div class="sub-box">
+                        <h4>核心痛點</h4>
+                        <ul>
+                            <li>Agent 具非決定性（Non-deterministic），可能遭語意提示詞注入或意圖飄移而濫用合法 Token。</li>
+                            <li>自然語言需求存在 <strong>Underspecification Gap</strong>，傳統單元測試難以全面衡量意圖達成度。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵解方</h4>
+                        <ul>
+                            <li><strong>7 大安全支柱</strong>：gVisor 沙箱隔離、Zero Ambient Authority、JIT 短期憑證、安全網關、Model Armor、防 Slopsquatting 幻覺套件防禦、審計追蹤。</li>
+                            <li><strong>意圖品質評估軸</strong>：結合自動化測試與 LLM-as-a-Judge 量化評分矩陣。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵字</h4>
+                        <div class="pill-list">
+                            <span class="pill">gVisor Sandbox</span>
+                            <span class="pill">Zero Ambient Authority</span>
+                            <span class="pill">Slopsquatting</span>
+                            <span class="pill">LLM-as-a-Judge</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metaphor-strip">💡 核心類比：外部安全包絡就像是「太空艙」，讓高自主性的非人勞動力在嚴密防護內安全作業。</div>
+            </article>
+
+            <!-- Day 5 -->
+            <article class="day-card">
+                <div class="day-header">
+                    <div>
+                        <span class="day-tag">Day 5</span>
+                        <h3>規格驅動生產級開發 (Spec-Driven Development)</h3>
+                        <div class="day-subtitle">Spec-First Philosophy, BDD Gherkin, 4-Tier Governance &amp; Review Agents</div>
+                    </div>
+                    <a class="btn-outline" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html" target="_blank">開啟 Day 5 原始簡報 ↗</a>
+                </div>
+                <div class="day-grid">
+                    <div class="sub-box">
+                        <h4>核心痛點</h4>
+                        <ul>
+                            <li>Vibe Coding 容易滑向失控的 YOLO 程式碼，架構腐化且難以通過企業合規審查。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵解方</h4>
+                        <ul>
+                            <li><strong>Spec-First 哲學</strong>：程式碼是可拋棄並重生成的，<code>specs/</code> 才是北極星（Architectural North Star）。</li>
+                            <li><strong>BDD &amp; Gherkin</strong>：以 <code>Given / When / Then</code> 消除自然語言歧義，作為自動化驗收守門員。</li>
+                            <li><strong>4 層指令治理與 5 大模式</strong>：全域 → 專案 → 技能 → 提示詞階層，搭配架構師模式與自動審查代理。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>關鍵字</h4>
+                        <div class="pill-list">
+                            <span class="pill">Spec-First SDD</span>
+                            <span class="pill">BDD &amp; Gherkin</span>
+                            <span class="pill">4-Tier Instructions</span>
+                            <span class="pill">Review Agent</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metaphor-strip">💡 核心類比：Spec-First 是智慧工廠的「3D 精密藍圖」，藍圖正確，機械手臂（Agent）就能反覆產出零瑕疵成品。</div>
+            </article>
+        </div>
+
+        <h2 class="section-title"><span class="section-num">3</span>跨章節整合脈絡與生產落地檢查清單</h2>
+        <div class="two-col">
+            <div class="info-card">
+                <h3>五日課程端到端閉環邏輯</h3>
+                <ul class="checklist">
+                    <li><span class="check-icon">①</span><span><strong>確立思維 (Day 1)</strong>：從手寫語法轉為定義意圖、約束與驗收邊界。</span></li>
+                    <li><span class="check-icon">②</span><span><strong>標準連線 (Day 2)</strong>：用 MCP 賦予 Agent 讀取真實系統、建置工具與資料的能力。</span></li>
+                    <li><span class="check-icon">③</span><span><strong>固化專業 (Day 3)</strong>：將重複流程與領域知識封裝成 <code>SKILL.md</code> 與 DAG 工作流。</span></li>
+                    <li><span class="check-icon">④</span><span><strong>安全護欄 (Day 4)</strong>：在沙箱與最小權限包絡內運行，並用雙軸評估驗證品質。</span></li>
+                    <li><span class="check-icon">⑤</span><span><strong>規模交付 (Day 5)</strong>：以 Spec-First + Gherkin BDD + 審查代理實現企業生產級交付。</span></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>企業導入 Production Readiness 檢查清單</h3>
+                <ul class="checklist">
+                    <li><span class="check-icon">✓</span><span>專案根目錄是否已建立結構化 <code>specs/</code> 與 Gherkin 驗收情境？</span></li>
+                    <li><span class="check-icon">✓</span><span>外部資料與工具是否全面透過 MCP Server 存取，避免硬編碼金鑰？</span></li>
+                    <li><span class="check-icon">✓</span><span>團隊常見 SOP 是否已抽離為獨立可重用的 Agent Skills？</span></li>
+                    <li><span class="check-icon">✓</span><span>執行環境是否啟用沙箱隔離、JIT 短期憑證與依賴套件白名單？</span></li>
+                    <li><span class="check-icon">✓</span><span>CI/CD 是否整合自動化 BDD 測試與獨立審查代理（Review Agent）？</span></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        5-Day AI Agents Intensive Vibe Coding Course · 全課程總結頁 | <a href="./architecture.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">下一步：檢視全系統架構圖 →</a>
+    </footer>
+
+    <script>
+        const btnTheme = document.getElementById('btn-theme');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+        }
+        btnTheme.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
