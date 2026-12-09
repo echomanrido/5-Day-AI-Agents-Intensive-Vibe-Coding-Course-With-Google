@@ -406,7 +406,7 @@
 </style>
 
 </head>
-<body>
+<body data-theme="light">
   <svg width="0" height="0" style="position:absolute;">
   <defs>
     <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
@@ -415,44 +415,43 @@
     <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
   </defs>
 </svg>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">G</div>
-      <div>
-        <h1>5-Day AI Agents Course 實戰知識庫</h1>
-        <span>Day 02 · 智能體工具（MCP 模型上下文協定、N×M 整合危機與 A2A / A2UI 跨網路溝通）（機電整合丙級第二題 → FX3U + 3D 數位孿生）</span>
-      </div>
-    </div>
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo-icon">G</div>
+      <h1>5-Day AI Agents Intensive Course 知識庫</h1>
+    </a>
     <nav class="nav-links">
-      <a class="nav-btn" href="./index.html">互動投影片與心智圖</a>
-      <a class="nav-btn" href="./summary.html">全課程總結</a>
-      <a class="nav-btn" href="./architecture.html">全系統架構圖</a>
-      <a class="nav-btn active" href="./mechatronics_digital_twin.html">機電整合丙級二→數位孿生 &amp; UML</a>
+      <a class="nav-link" href="index.html">📊 互動簡報與心智圖</a>
+      <a class="nav-link" href="summary.html">📝 全課程總結</a>
+      <a class="nav-link" href="architecture.html">🏗️ 全系統架構圖</a>
+      <a class="nav-link active" href="mechatronics_digital_twin.html">⚙️ 機電整合丙級二數位孿生 + 10大UML</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 深淺主題</button>
     </nav>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-group">
-        <div class="side-title">機丙二 5-Day 系列專頁</div>
-        <a href="./mechatronics_digital_twin.html">📋 總結主頁 &amp; 10 大 UML</a>
-        <a href="./mechatronics_day01.html">Day 01 · 新世代 SDLC</a>
-        <a href="./mechatronics_day02.html" style='background:#eff6ff;color:#2563eb;font-weight:700;'>Day 02 · 智能體工具</a>
-        <a href="./mechatronics_day03.html">Day 03 · 智能體技能</a>
-        <a href="./mechatronics_day04.html">Day 04 · 安全與評估</a>
-        <a href="./mechatronics_day05.html">Day 05 · 規格驅動開發</a>
-      </div>
-      <div class="side-group">
-        <div class="side-title">本頁章節快速跳轉</div>
-        <a href="#day-hero">🎯 本日課程對應總覽</a>
-      <a href="#map-06">對應 06 • Day 2 + Day 3 (FX3U 與 20ms …</a>
-      <a href="#map-11">對應 11 • Day 2 + Day 4 (MCP 排錯與 5-Wh…</a>
-      <a href="#uml-03">03 產生路徑圖 (Control/Data Path)</a>
-      <a href="#uml-09">09 產生 UML 循序圖 (UML Sequence Diagram)</a>
-      </div>
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="放大檢視">
+  </div>
+
+  <div class="page-layout">
+    <aside class="toc-sidebar">
+      <div class="toc-group">機丙二 5-Day 獨立專頁</div>
+      <a class="toc-link" href="mechatronics_digital_twin.html">📋 總結主頁 &amp; 10 大 UML</a>
+      <a class="toc-link" href="mechatronics_day01.html">Day 01 · 新世代 SDLC</a>
+      <a class="toc-link" href="mechatronics_day02.html" style='background:var(--bg-item);color:var(--color-primary);font-weight:700;'>Day 02 · 智能體工具</a>
+      <a class="toc-link" href="mechatronics_day03.html">Day 03 · 智能體技能</a>
+      <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
+      <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
+
+      <div class="toc-group">本頁章節快速跳轉</div>
+      <a class="toc-link" href="#day-hero">🎯 本日課程對應總覽</a>
+      <a class="toc-link" href="#map-06">對應 06 • Day 2 + Day 3 (FX3U 與 20ms …</a>
+      <a class="toc-link" href="#map-11">對應 11 • Day 2 + Day 4 (MCP 排錯與 5-Wh…</a>
+      <a class="toc-link" href="#uml-03">03 產生路徑圖 (Control/Data Path)</a>
+      <a class="toc-link" href="#uml-09">09 產生 UML 循序圖 (UML Sequence Diagram)</a>
     </aside>
 
-    <main class="main">
+    <main class="main-content">
   <div class="sub-day-bar">
     <span class="sub-day-label">🤖 機丙二數位孿生實戰系列：</span>
     <a class="sub-day-pill" href="./mechatronics_digital_twin.html">📋 總結主頁 & 10大UML</a>

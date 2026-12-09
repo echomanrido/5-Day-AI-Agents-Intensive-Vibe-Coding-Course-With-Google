@@ -408,13 +408,13 @@
 <body data-theme="light">
   <header>
     <a class="brand" href="index.html">
-      <div class="logo-icon">C</div>
-      <h1>The AI-Native SDLC Playbook 知識庫</h1>
+      <div class="logo-icon">G</div>
+      <h1>5-Day AI Agents Intensive Course 知識庫</h1>
     </a>
     <nav class="nav-links">
-      <a class="nav-link" href="index.html">📊 互動簡報 (228頁)</a>
-      <a class="nav-link" href="summary.html">📝 全篇內容總結</a>
-      <a class="nav-link" href="architecture.html">🏗️ 全域架構圖</a>
+      <a class="nav-link" href="index.html">📊 互動簡報與心智圖</a>
+      <a class="nav-link" href="summary.html">📝 全課程總結</a>
+      <a class="nav-link" href="architecture.html">🏗️ 全系統架構圖</a>
       <a class="nav-link active" href="mechatronics_digital_twin.html">⚙️ 機電整合丙級二數位孿生 + 10大UML</a>
       <button class="theme-btn" onclick="toggleTheme()">🌓 深淺主題</button>
     </nav>
@@ -426,26 +426,34 @@
 
   <div class="page-layout">
     <aside class="toc-sidebar">
+      <div class="toc-group">機丙二 5-Day 獨立專頁</div>
+      <a class="toc-link" href="mechatronics_digital_twin.html" style="background:var(--bg-item);color:var(--color-primary);font-weight:700;">📋 總結主頁 &amp; 10 大 UML</a>
+      <a class="toc-link" href="mechatronics_day01.html">Day 01 · 新世代 SDLC</a>
+      <a class="toc-link" href="mechatronics_day02.html">Day 02 · 智能體工具</a>
+      <a class="toc-link" href="mechatronics_day03.html">Day 03 · 智能體技能</a>
+      <a class="toc-link" href="mechatronics_day04.html">Day 04 · 安全與評估</a>
+      <a class="toc-link" href="mechatronics_day05.html">Day 05 · 規格驅動開發</a>
+
       <div class="toc-group">總覽與起始流程</div>
       <a class="toc-link" href="#master-flow">🚀 開場總流程圖 (Master Flow)</a>
-      <a class="toc-link" href="#chapter-mapping">🗺️ Playbook 章節 ↔ 機丙二對應圖</a>
+      <a class="toc-link" href="#chapter-mapping">🗺️ 5-Day 課程 ↔ 機丙二對應圖</a>
       <a class="toc-link" href="#real-photos">📸 實體圖 / 機構圖 / 3D STEP</a>
       <a class="toc-link" href="#hardware-spec">🔧 機丙二動作說明與 I/O 配置表</a>
 
-      <div class="toc-group">如何套用到機丙 (12 步驟一一對應)</div>
+      <div class="toc-group">如何套用到機丙 (對齊 Day 01–05)</div>
       <a class="toc-link" href="#how-to-apply">🧭 4 階段導入實戰流程圖</a>
-      <a class="toc-link" href="#map-01">01. Ch 01–02 虛實雙模架構</a>
-      <a class="toc-link" href="#map-02">02. Ch 03–04 CLAUDE.md 憲章</a>
-      <a class="toc-link" href="#map-03">03. Ch 05–06 Skill + Hook 防護網</a>
-      <a class="toc-link" href="#map-04">04. Ch 07 Stage 1: intent.md</a>
-      <a class="toc-link" href="#map-05">05. Ch 08 Stage 2: spec.md 規格</a>
-      <a class="toc-link" href="#map-06">06. Ch 09–10 Stage 3: FX3U + FSM</a>
-      <a class="toc-link" href="#map-07">07. Ch 11 Stage 4: TDD 本地自檢</a>
-      <a class="toc-link" href="#map-08">08. Ch 12 Stage 4: CI 30 情境評測</a>
-      <a class="toc-link" href="#map-09">09. Ch 13–15 Stage 5: 審查與門禁</a>
-      <a class="toc-link" href="#map-10">10. Ch 16–17 Stage 6: bands.yaml</a>
-      <a class="toc-link" href="#map-11">11. Ch 18 Stage 6: @Claude 值班</a>
-      <a class="toc-link" href="#map-12">12. Ch 19–20 人機 70/30 與乾跑驗收</a>
+      <a class="toc-link" href="#map-01">01. Day 01 · 新世代 SDLC：虛實雙模架構</a>
+      <a class="toc-link" href="#map-02">02. Day 03 · 智能體技能：專案憲章與指令</a>
+      <a class="toc-link" href="#map-03">03. Day 03 · 智能體技能：SKILL.md + Hook</a>
+      <a class="toc-link" href="#map-04">04. Day 01 · 新世代 SDLC：意圖捕獲 intent.md</a>
+      <a class="toc-link" href="#map-05">05. Day 05 · 規格驅動開發：spec.md 規格</a>
+      <a class="toc-link" href="#map-06">06. Day 02 · 智能體工具：FX3U + 20ms FSM</a>
+      <a class="toc-link" href="#map-07">07. Day 04 · 安全與評估：TDD 本地自檢</a>
+      <a class="toc-link" href="#map-08">08. Day 04 · 安全與評估：CI 30 情境評測</a>
+      <a class="toc-link" href="#map-09">09. Day 05 · 規格驅動開發：審查與雙人門禁</a>
+      <a class="toc-link" href="#map-10">10. Day 04 · 安全與評估：bands.yaml 監控</a>
+      <a class="toc-link" href="#map-11">11. Day 02 · 智能體工具：MCP 線上值班排錯</a>
+      <a class="toc-link" href="#map-12">12. Day 01 · 新世代 SDLC：人機 70/30 與乾跑</a>
 
       <div class="toc-group">程式分析與 10 大 UML 建模</div>
       <a class="toc-link" href="#uml-01">01. 分析程式流程</a>
@@ -466,7 +474,7 @@
         <span class="hero-badge">真實檢定規格完整套用 • 機電整合丙級第二題 × 三菱 FX3U × FreeCAD 3D 數位孿生</span>
         <h2>將《5-Day AI Agents Intensive Vibe Coding Course》完整套用到：<br>開發 PC-Based 機電整合丙級第二題到數位孿生（C# / Visual Studio 2026）</h2>
         <p>
-          依據勞動部<strong>機電整合丙級第二題（姿勢判別與翻轉搬運機構）</strong>真實機構、控制面板、<code>X0–X17 / Y0–Y17</code> I/O 配置、FreeCAD 3D 模型（<code>Mechatronics_C2.step</code>）與<strong>三菱 PLC FX3U Serial Port (9600, 7, E, 1)</strong> 通訊規格，完整映射 Anthropic AI-Native SDLC 六大階段與 <strong>01–10 程式分析與 UML 全套圖表</strong>。
+          依據勞動部<strong>機電整合丙級第二題（姿勢判別與翻轉搬運機構）</strong>真實機構、控制面板、<code>X0–X17 / Y0–Y17</code> I/O 配置、FreeCAD 3D 模型（<code>Mechatronics_C2.step</code>）與<strong>三菱 PLC FX3U Serial Port (9600, 7, E, 1)</strong> 通訊規格，完整映射 <strong>5-Day AI Agents Intensive Course (Day 01 ~ Day 05)</strong> 與 <strong>01–10 程式分析與 UML 全套圖表</strong>。
         </p>
         <div class="tech-pills">
           <span class="pill">Visual Studio 2026 / C# 14 (.NET 10)</span>
