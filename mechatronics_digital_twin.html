@@ -65,7 +65,6 @@
             transition: var(--transition);
         }
 
-        /* 頂部共用導覽列 */
         header {
             position: sticky;
             top: 0;
@@ -100,11 +99,7 @@
             font-family: 'Outfit', sans-serif;
         }
 
-        .logo-title {
-            font-size: 15px;
-            font-weight: 600;
-            font-family: 'Outfit', sans-serif;
-        }
+        .logo-title { font-size: 15px; font-weight: 600; font-family: 'Outfit', sans-serif; }
 
         .site-nav {
             display: flex;
@@ -143,12 +138,11 @@
             justify-content: center;
         }
 
-        /* 雙欄佈局 */
         .page-layout {
             max-width: 1460px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 270px 1fr;
+            grid-template-columns: 275px 1fr;
             gap: 28px;
             padding: 28px 24px 80px;
         }
@@ -171,17 +165,17 @@
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--primary);
-            margin: 14px 0 8px;
+            margin: 14px 0 6px;
         }
 
         .sidebar-group-title:first-child { margin-top: 0; }
 
         .toc-link {
             display: block;
-            padding: 6px 10px;
+            padding: 5px 10px;
             border-radius: 7px;
             text-decoration: none;
-            font-size: 12.5px;
+            font-size: 12.2px;
             color: var(--text-muted);
             transition: var(--transition);
             margin-bottom: 2px;
@@ -218,30 +212,22 @@
 
         h1 {
             font-family: 'Outfit', 'Noto Sans TC', sans-serif;
-            font-size: 28px;
+            font-size: 27px;
             font-weight: 700;
             margin-bottom: 10px;
-            line-height: 1.3;
+            line-height: 1.32;
         }
 
-        .hero-desc {
-            font-size: 15px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
+        .hero-desc { font-size: 14.8px; color: var(--text-muted); margin-bottom: 18px; }
 
-        .tech-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
         .tech-pill {
             padding: 5px 12px;
             border-radius: 8px;
             background-color: var(--bg-color);
             border: 1px solid var(--border);
-            font-size: 12.5px;
+            font-size: 12.2px;
             font-weight: 600;
             color: var(--text-main);
         }
@@ -252,7 +238,7 @@
             border-radius: 18px;
             padding: 28px;
             box-shadow: var(--shadow);
-            margin-bottom: 28px;
+            margin-bottom: 26px;
             scroll-margin-top: 84px;
         }
 
@@ -267,7 +253,7 @@
 
         .card-title {
             font-family: 'Outfit', 'Noto Sans TC', sans-serif;
-            font-size: 20px;
+            font-size: 19.5px;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -277,7 +263,7 @@
         .num-badge {
             min-width: 30px;
             height: 30px;
-            padding: 0 8px;
+            padding: 0 9px;
             border-radius: 999px;
             background-color: var(--primary-light);
             color: var(--primary);
@@ -285,34 +271,22 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
         }
 
         .part-divider {
-            margin: 36px 0 20px;
+            margin: 34px 0 20px;
             padding: 16px 22px;
             border-radius: 14px;
             background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
             color: #ffffff;
         }
 
-        .part-divider h2 {
-            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
-            font-size: 20px;
-            margin-bottom: 4px;
-        }
+        .part-divider h2 { font-family: 'Outfit', 'Noto Sans TC', sans-serif; font-size: 19.5px; margin-bottom: 4px; }
+        .part-divider p { font-size: 13.5px; opacity: 0.92; }
 
-        .part-divider p {
-            font-size: 13.5px;
-            opacity: 0.92;
-        }
-
-        .card-desc {
-            font-size: 14.5px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
+        .card-desc { font-size: 14.3px; color: var(--text-muted); margin-bottom: 14px; }
 
         .zoom-controls { display: flex; gap: 6px; }
 
@@ -333,7 +307,7 @@
             background-color: var(--bg-color);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 20px;
+            padding: 18px;
             overflow-x: auto;
             margin: 14px 0;
         }
@@ -345,10 +319,9 @@
             justify-content: center;
         }
 
-        /* 圖片藝廊與燈箱 */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 16px;
             margin-top: 14px;
         }
@@ -363,36 +336,20 @@
             transition: var(--transition);
         }
 
-        .figure-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
+        .figure-card:hover { border-color: var(--primary); transform: translateY(-2px); }
 
         .figure-card img {
             width: 100%;
-            height: 220px;
+            height: 210px;
             object-fit: contain;
             background-color: #ffffff;
             padding: 8px;
             cursor: zoom-in;
         }
 
-        .figure-caption {
-            padding: 12px 14px;
-            font-size: 13px;
-            border-top: 1px solid var(--border);
-        }
-
-        .figure-caption strong {
-            display: block;
-            color: var(--primary);
-            margin-bottom: 2px;
-        }
-
-        .figure-caption span {
-            color: var(--text-muted);
-            font-size: 12px;
-        }
+        .figure-caption { padding: 12px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+        .figure-caption strong { display: block; color: var(--primary); margin-bottom: 2px; }
+        .figure-caption span { color: var(--text-muted); font-size: 12px; }
 
         .step-download-bar {
             margin-top: 16px;
@@ -420,9 +377,6 @@
             font-weight: 600;
         }
 
-        .btn-download:hover { opacity: 0.92; }
-
-        /* Lightbox */
         .lightbox {
             display: none;
             position: fixed;
@@ -453,15 +407,33 @@
             border-radius: 12px;
             overflow-x: auto;
             font-family: 'JetBrains Mono', Consolas, monospace;
-            font-size: 12.5px;
+            font-size: 12.2px;
             line-height: 1.55;
-            margin: 14px 0;
+            margin: 12px 0;
         }
+
+        code {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 12.5px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        pre code { background: none; color: inherit; padding: 0; }
 
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 16px;
+            margin-top: 12px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
             margin-top: 14px;
         }
 
@@ -472,20 +444,26 @@
             padding: 16px;
         }
 
-        .sub-panel h4 {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .sub-panel ul, .sub-panel ol {
-            padding-left: 18px;
-            font-size: 13.5px;
-            color: var(--text-muted);
-        }
-
+        .sub-panel h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .sub-panel ul, .sub-panel ol { padding-left: 18px; font-size: 13.3px; color: var(--text-muted); }
         .sub-panel li { margin-bottom: 5px; }
+
+        .stage-card {
+            background-color: var(--bg-color);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .stage-card.s1 { border-color: var(--primary-border); }
+        .stage-card.s2 { border-color: var(--success-border); }
+        .stage-card.s3 { border-color: var(--warn-border); }
+        .stage-card.s4 { border-color: var(--danger-border); }
+
+        .stage-tag { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+        .stage-card.s2 .stage-tag { color: var(--success-text); }
+        .stage-card.s3 .stage-tag { color: var(--warn-text); }
+        .stage-card.s4 .stage-tag { color: var(--danger-text); }
 
         .callout {
             padding: 13px 16px;
@@ -494,43 +472,37 @@
             margin-top: 12px;
         }
 
-        .callout-success {
-            background-color: var(--success-bg);
-            border: 1px solid var(--success-border);
-            color: var(--success-text);
-        }
+        .callout-success { background-color: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+        .callout-warn { background-color: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+        .callout-danger { background-color: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
 
-        .callout-warn {
-            background-color: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            color: var(--warn-text);
-        }
-
-        .callout-danger {
-            background-color: var(--danger-bg);
-            border: 1px solid var(--danger-border);
-            color: var(--danger-text);
-        }
+        .table-wrap { overflow-x: auto; margin-top: 12px; }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
-            margin-top: 14px;
+            font-size: 12.8px;
             border: 1px solid var(--border);
             border-radius: 10px;
             overflow: hidden;
         }
 
-        th, td {
-            padding: 9px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
+        th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background-color: var(--bg-color); font-weight: 600; }
+
+        details.collapsible {
+            margin-top: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
         }
 
-        th {
-            background-color: var(--bg-color);
-            font-weight: 600;
+        details.collapsible summary {
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
         }
 
         footer {
@@ -574,14 +546,15 @@
         <aside class="sidebar">
             <div class="sidebar-group-title">總覽與真實機台規格</div>
             <a class="toc-link" href="#master-flow">🚀 端到端完整開發總流程圖</a>
-            <a class="toc-link" href="#rig-gallery">🖼️ 機丙二實體圖、機構圖、SFC與3D模型</a>
+            <a class="toc-link" href="#rig-gallery">🖼️ 機丙二實圖、機構圖與 3D STEP</a>
+            <a class="toc-link" href="#modes-truth">⚙️ 四大動作模式、真值表與計時器</a>
 
             <div class="sidebar-group-title">5-Day 課程完整套用</div>
-            <a class="toc-link" href="#apply-day1">Day 1：新世代 SDLC 與機丙二意圖</a>
-            <a class="toc-link" href="#apply-day2">Day 2：MCP 工具與 FX3U 通訊協定</a>
-            <a class="toc-link" href="#apply-day3">Day 3：SKILL.md 與 FreeCAD/C# DAG</a>
-            <a class="toc-link" href="#apply-day4">Day 4：安全包絡 (EMS保料) 與雙軸評估</a>
-            <a class="toc-link" href="#apply-day5">Day 5：Spec-First 與機丙二 Gherkin BDD</a>
+            <a class="toc-link" href="#apply-day1">Day 1：新世代 SDLC、.slnx 分層與意圖</a>
+            <a class="toc-link" href="#apply-day2">Day 2：MCP 權限分級與 FX3U 16組HEX</a>
+            <a class="toc-link" href="#apply-day3">Day 3：軟約束 Skill + 硬門禁 Hook</a>
+            <a class="toc-link" href="#apply-day4">Day 4：30題 Evals、bands.yaml與5-Whys</a>
+            <a class="toc-link" href="#apply-day5">Day 5：Spec-First、BDD與4階段乾跑SOP</a>
 
             <div class="sidebar-group-title">10 大 UML 與程式分析</div>
             <a class="toc-link" href="#uml-01">01. 分析程式流程 &amp; 32點 IO 配置</a>
@@ -600,17 +573,18 @@
         <main class="main-content">
             <section class="hero-card">
                 <div class="badge">End-to-End Capstone · 機電整合丙級第二題真實規格落地</div>
-                <h1>將 5-Day AI Agents 完整套用到「開發 PC-based 機電整合丙級第二題到數位孿生（C#, Visual Studio 2026）」</h1>
+                <h1>將 5-Day AI Agents 完整套用到「開發 PC-based 機電整合丙級第二題到數位孿生（C# 14 / Visual Studio 2026）」</h1>
                 <p class="hero-desc">
-                    本實戰專頁依據勞動部<strong>機電整合丙級第二題（紅／黑圓料姿勢判別、垂直導桿滑台旋轉夾爪翻料、迴轉缸旋臂真空吸盤排料）</strong>的官方動作說明、32 點真實 I/O 配置、<strong>三菱 PLC FX3U Serial Port 通訊協定（9600, 7, E, 1）</strong>與 <strong>FreeCAD 3D STEP 模型</strong>，完整演示如何運用 5-Day AI Agents 工程方法在 <strong>Visual Studio 2026 (C#)</strong> 建構 PC-based 控制系統與數位孿生，並附上 <strong>01~10 項完整程式分析與 UML 視覺化建模</strong>。
+                    完整整合勞動部<strong>機電整合丙級第二題（紅／黑圓料姿勢判別、垂直導桿滑台旋轉夾爪翻料、迴轉缸旋臂真空吸盤排料）</strong>官方規格、<strong>FreeCAD 3D STEP 5 軸關節對映</strong>、<strong>三菱 PLC FX3U Serial Port (9600, 7, E, 1) 16 組 HEX 封包協定</strong>、<strong>30 題 Continuous Evals、bands.yaml 健康控制帶、5-Whys 事故閉環覆盤與 4 階段安全乾跑驗收 SOP</strong>，並附上 <strong>01~10 項完整程式分析與 UML 圖表</strong>。
                 </p>
                 <div class="tech-pills">
-                    <span class="tech-pill">💻 Visual Studio 2026 / C# (.NET 10)</span>
-                    <span class="tech-pill">⚙️ 機電整合丙級二 (紅黑圓料翻料 &amp; 真空吸盤)</span>
-                    <span class="tech-pill">🔌 三菱 PLC FX3U (Serial 9600,7,E,1)</span>
-                    <span class="tech-pill">🧊 FreeCAD 3D (Mechatronics_C2.step)</span>
-                    <span class="tech-pill">🎛️ 16 強制 Y 按鈕 + 32 X/Y 綠燈監控</span>
-                    <span class="tech-pill">📐 10 大 UML 與控制分析圖</span>
+                    <span class="tech-pill">💻 Visual Studio 2026 (.slnx) / C# 14 (.NET 10 WPF)</span>
+                    <span class="tech-pill">⚙️ 機丙二：紅黑圓料 × 翻料夾爪 × 真空吸盤</span>
+                    <span class="tech-pill">🔌 三菱 FX3U (Serial 9600,7,E,1)</span>
+                    <span class="tech-pill">🧊 FreeCAD 3D (Mechatronics_C2.step · 5軸)</span>
+                    <span class="tech-pill">🎛️ 16 強制 Y 按鈕 + 32 X/Y 綠燈</span>
+                    <span class="tech-pill">🛡️ 軟約束 Skill + Exit 2 硬門禁 Hook</span>
+                    <span class="tech-pill">🧪 30 題 Evals + 4 階段乾跑 SOP</span>
                 </div>
             </section>
 
@@ -625,66 +599,66 @@
                     </div>
                 </div>
                 <p class="card-desc">
-                    串聯「FreeCAD 3D 建構 → 5-Day AI Agents 規格驅動開發 → Visual Studio 2026 C# 控制核心與 FX3U 序列埠通訊 → 實體機丙二機台與 3D 數位孿生雙向同步」的端到端工程閉環。
+                    全景串聯「意圖與規格 (Day 1 + Day 5) → MCP 權限分級與雙層安全防護 (Day 2 + Day 3) → 30 題 Continuous Evals 與 bands.yaml 監控閉環 (Day 4) → 實體 FX3U 與 FreeCAD 3D 數位孿生 4 階段上線驗收」。
                 </p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-master" data-scale="1">
                         <div class="mermaid">
 flowchart LR
     subgraph P1["階段一：意圖、3D模型與規格 (Day 1 + Day 5)"]
-        A1["🧊 FreeCAD 3D 機構建構<br/>Mechatronics_C2.step"] --> A2["📐 Spec-First 規格<br/>機丙二 SFC + 32點 IO + Gherkin BDD"]
+        A1["🧊 FreeCAD 3D 5軸模型<br/>Mechatronics_C2.step"] --> A2["📐 intent.md + spec.md<br/>32點IO + 4種圓料真值表 + Gherkin"]
     end
 
-    subgraph P2["階段二：MCP 工具與技能編排 (Day 2 + Day 3)"]
-        B1["🔌 MCP Servers<br/>FX3U模擬器 / FreeCAD / VS 2026"]
-        B2["📚 Agent Skills<br/>SKILL.md (FX3U HEX解析 + C# FSM)"]
-        B1 --> B3["🤖 Coding Agent<br/>生成 C# 控制器、FX3U Driver 與 10大UML"]
+    subgraph P2["階段二：MCP 分級與雙層防護 (Day 2 + Day 3)"]
+        B1["🔐 分級 MCP Servers<br/>virtual-twin(沙盒) / fx3u(唯讀)"]
+        B2["🛡️ Skill 軟約束 + Hook Exit 2<br/>急停保壓 + 防偷改 Tests/**"]
+        B1 --> B3["🤖 Coding Agent (VS 2026)<br/>產出 .slnx 4層架構 + 10大UML"]
         B2 --> B3
     end
 
-    subgraph P3["階段三：機電安全包絡與評估 (Day 4)"]
-        C1["📦 SimulatedIoDriver 沙箱<br/>驗證翻料/吸盤/EMS急停不掉料"]
-        C2["⚖️ BDD + LLM-as-a-Judge<br/>檢核原點互鎖與復歸 ≥3s 閃爍"]
+    subgraph P3["階段三：30題 Evals 與雙人審查 (Day 4 + Day 5)"]
+        C1["🧪 30題黃金 Evals (≥95%)<br/>4維驗收 + LLM-as-a-Judge"]
+        C2["🔐 REVIEW.md + 雙人簽章門禁<br/>production-gate.sh"]
         C1 --> C2
     end
 
-    subgraph P4["階段四：實體 FX3U 與 3D 數位孿生 (VS 2026)"]
-        D1["💻 PC-based C# 主控與 HMI<br/>16強制Y按鈕 + 32 X/Y綠燈 + FSM"]
-        D2["⚙️ 真實三菱 PLC FX3U<br/>RS-232/422 (9600, 7, E, 1)"]
-        D3["🌐 C# 3D 數位孿生視景<br/>同步滑台A/旋臂B/夾爪C/吸盤D/馬達E"]
-        D1 <-->|"HEX 封包讀寫 X/Y"| D2
-        D1 -->|"20Hz 姿態廣播"| D3
+    subgraph P4["階段四：4階段乾跑與 bands.yaml 閉環"]
+        D1["💻 C# 14 WPF 主控與 3D 孿生<br/>PeriodicTimer(20ms) + 32綠燈 + 16強制Y"]
+        D2["⚙️ 真實三菱 FX3U (9600,7,E,1)<br/>Stage A→B→C→D 安全上機"]
+        D3["📊 bands.yaml 監控 + 5-Whys<br/>異常自動沉澱為第31題 Eval"]
+        D1 <-->|"HEX 封包讀寫"| D2
+        D2 -.->|"ps1耗時/Checksum遙測"| D3
     end
 
     A2 --> B1
     A2 --> B2
     B3 --> C1
-    C2 -->|"審查代理核准"| D1
-    C2 -.->|"失敗回溯修正"| B3
+    C2 -->|"教師+工程師簽核"| D1
+    D3 -.->|"閉環回流"| A2
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 真實機丙二實體圖、機構圖、官方流程圖與 3D STEP 模型 -->
+            <!-- 真實機台圖檔與 3D STEP 模型 -->
             <section class="card" id="rig-gallery">
                 <div class="card-header">
-                    <h2 class="card-title"><span class="num-badge">機台實圖</span>機電整合丙級第二題：實體圖、機構圖、面板說明、官方 SFC 與 3D STEP 模型</h2>
+                    <h2 class="card-title"><span class="num-badge">機台實圖</span>機電整合丙級第二題：實體圖、機構圖、面板說明、官方 SFC 與 FreeCAD 3D 模型</h2>
                 </div>
-                <p class="card-desc">以下為機電整合丙級第二題的真實機構與規格資料（點擊任意圖片可放大檢視細節）：</p>
+                <p class="card-desc">點擊任一圖片可放大檢視細節；下方附 FreeCAD 建構之 <code>Mechatronics_C2.step</code> 原始 3D 模型下載。</p>
                 <div class="gallery-grid">
                     <figure class="figure-card">
                         <img src="./assets/mechatronics/01_physical_rig.jpg" alt="機丙二實體機台圖" onclick="openLightbox(this.src)">
                         <figcaption class="figure-caption">
                             <strong>01. 機丙二實體機台圖</strong>
-                            <span>實拍真空吸盤組 (D)、氣壓旋轉夾爪 (C)、進料座與垂直導桿滑台 (A)。</span>
+                            <span>真空吸盤組 (D)、氣壓旋轉夾爪 (C)、進料座與垂直導桿滑台 (A)。</span>
                         </figcaption>
                     </figure>
                     <figure class="figure-card">
                         <img src="./assets/mechatronics/02_mechanism_diagram.png" alt="機丙二機構配置圖" onclick="openLightbox(this.src)">
                         <figcaption class="figure-caption">
                             <strong>02. 完整機構與感測器配置圖</strong>
-                            <span>標示 A 垂直雙桿滑台 (a0/a1)、B 迴轉缸 (b0/b1)、C 夾爪 (c0)、D 真空吸盤 (ps1)、E DC馬達 (e0/e1) 與 s0/s1/s2。</span>
+                            <span>A 垂直滑台(a0/a1)、B 迴轉缸(b0/b1)、C 夾爪(c0)、D 吸盤(ps1)、E DC馬達(e0/e1) 與 s0/s1/s2。</span>
                         </figcaption>
                     </figure>
                     <figure class="figure-card">
@@ -698,155 +672,289 @@ flowchart LR
                         <img src="./assets/mechatronics/04_official_sfc_flowchart.png" alt="官方工作模式與急停復歸流程圖" onclick="openLightbox(this.src)">
                         <figcaption class="figure-caption">
                             <strong>04. 官方 SFC 動作與急停復歸流程圖</strong>
-                            <span>完整定義 Step 1~12 工作循環、Step 3' 黑料閃燈、Step 3"~7" 翻料功能與 Step 22~27 急停復歸。</span>
+                            <span>Step 1~12 工作循環、Step 3' 黑料閃燈、Step 3"~7" 翻料功能與 Step 22~27 急停復歸。</span>
                         </figcaption>
                     </figure>
                 </div>
                 <div class="step-download-bar">
                     <div>
                         <strong>🧊 FreeCAD 3D 數位孿生原始模型：<code>Mechatronics_C2.step</code> (554 KB)</strong>
-                        <div style="font-size: 12.5px; color: var(--text-muted);">由 FreeCAD 建構之完整機丙二 3D CAD 機構，可匯出 glTF/OBJ 整合至 C# (WPF HelixToolkit / Unity / Three.js WebView2) 實現即時數位孿生模擬。</div>
+                        <div style="font-size: 12.5px; color: var(--text-muted);">5 大運動軸自由度完全對應真實機丙二：軸 A 滑台 (0~120mm)、軸 B 旋臂 (90°)、軸 C 夾爪開合、軸 E 馬達 (180°翻料)、吸盤 D (真空吸附綁定圓料)。</div>
                     </div>
                     <a class="btn-download" href="./assets/mechatronics/Mechatronics_C2.step" download>下載 3D STEP 模型 ↓</a>
+                </div>
+            </section>
+
+            <!-- 四大核心動作模式、4 種圓料決策真值表與 4 大計時器 -->
+            <section class="card" id="modes-truth">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="num-badge">核心規格</span>四大核心動作模式、4 種圓料決策真值表、4 大計時器與 FreeCAD 5 軸關節對映</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-panel">
+                        <h4>⚙️ 四大核心動作模式說明</h4>
+                        <ul>
+                            <li><strong>1. 待機狀態 (Step 1)</strong>：機械原點 <code>a0(X1) &amp; b0(X3) &amp; c0(X4)</code>（滑台在下位、迴轉缸在出料位、夾爪水平張開、馬達停止），<code>GL</code> 亮、<code>RL</code> 滅。</li>
+                            <li><strong>2. 單一／連續循環 (COS1右 + COS2中立/右)</strong>：放料後進料延遲 <code>T0 (3~5s)</code>，依紅/黑與開口朝上/下決定直接吸盤排料或先夾爪 180° 翻轉；黑料 <code>RL</code> 以 0.5s/0.5s 閃爍至排料完畢；連續循環回原點後 10 秒內無料則自動回待機。</li>
+                            <li><strong>3. 指定翻料功能 (COS1右 + COS2左)</strong>：每按 <code>ST/RST</code>，<code>RL</code> 閃爍、<code>GL</code> 滅，執行 Step 3"~7" 單次翻料（<code>C+→A+→R1/R2→A-→C-</code>）。</li>
+                            <li><strong>4. 緊急停止與自動復歸 (Step 22~27)</strong>：<code>EMS (X17, NC)</code> 按下斷電但<strong>維持吸盤/夾爪保壓不掉料</strong>；解除 EMS 後 <code>COS1</code> 左切按 <code>ST/RST</code>，<code>YL</code> 0.5s 閃爍 ≥3 秒，依 <code>c0</code> 分雙路徑無碰撞回原點。</li>
+                        </ul>
+                    </div>
+                    <div class="sub-panel">
+                        <h4>🧊 FreeCAD 3D STEP 5 大運動軸關節對映規格</h4>
+                        <ul>
+                            <li><strong>軸 A (Y0 A+ / Y1 A-)</strong>：垂直雙桿滑台 Z 軸線性位移 <code>0 ~ 120 mm</code>（下端點 <code>a0</code> ↔ 上端點 <code>a1</code>）。</li>
+                            <li><strong>軸 B (Y2 B)</strong>：迴轉缸旋臂（內含皮帶組）<code>90°</code> 擺動（出料端 <code>b0</code> ↔ 進料端 <code>b1</code>）。</li>
+                            <li><strong>軸 C (Y3 C+ / Y4 C-)</strong>：氣壓夾爪水平開合機構（開極限點 <code>c0</code>）。</li>
+                            <li><strong>軸 E (Y6 R1 / Y7 R2)</strong>：DC 迴轉馬達 <code>180°</code> 雙向翻料（反轉端 <code>e0</code> ↔ 正轉端 <code>e1</code>；<strong>Step 5 必須先讀 e0/e1 決定送 R1 或 R2</strong>）。</li>
+                            <li><strong>吸盤 D (Y5 D+ / Y10 D-)</strong>：真空吸盤吸附與釋放，依真空壓力開關 <code>ps1 (X5)</code> 動態綁定／解除 3D 圓料父子層級。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>料件顏色 (s2 / X12)</th><th>開口姿勢 (s1 / X11)</th><th>運轉紅燈 (RL / Y15)</th><th>執行路徑 (對應官方 04_flowchart.png)</th><th>最終出料姿勢</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>紅色</strong> (<code>s2 = 1</code>)</td><td><strong>開口朝上</strong> (<code>s1 = 1</code>)</td><td>恆亮</td><td>Step 1 → 2 → <strong>直跳 8 → 9 → 10 → 11</strong> → 12</td><td>開口朝上排料</td></tr>
+                            <tr><td><strong>紅色</strong> (<code>s2 = 1</code>)</td><td><strong>開口朝下</strong> (<code>s1 = 0</code>)</td><td>恆亮</td><td>Step 1 → 2 → <strong>3~7 (夾爪 180° 翻轉)</strong> → 8~11 → 12</td><td>翻轉後朝上排料</td></tr>
+                            <tr><td><strong>黑色</strong> (<code>s2 = 0</code>)</td><td><strong>開口朝上</strong> (<code>s1 = 1</code>)</td><td><strong>0.5s 亮 / 0.5s 滅閃爍</strong> (Step 3')</td><td>Step 1 → 2 → 3' → <strong>直跳 8 → 9 → 10 → 11</strong> → 12</td><td>開口朝上排料</td></tr>
+                            <tr><td><strong>黑色</strong> (<code>s2 = 0</code>)</td><td><strong>開口朝下</strong> (<code>s1 = 0</code>)</td><td><strong>0.5s 亮 / 0.5s 滅閃爍</strong> (Step 3')</td><td>Step 1 → 2 → 3' → <strong>3~7 (夾爪 180° 翻轉)</strong> → 8~11 → 12</td><td>翻轉後朝上排料</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>關鍵計時器</th><th>設定時間</th><th>觸發條件</th><th>逾時／達標動作</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>T0</code></td><td><strong>3 ~ 5 秒</strong></td><td>進料感測 <code>s0</code> 偵測到圓料</td><td>確認圓料放穩後鎖存 <code>s1 / s2</code> 並啟動後續程序</td></tr>
+                            <tr><td><code>T1</code></td><td><strong>0.5 ~ 1 秒</strong></td><td>Step 3 / 3" 氣壓夾爪 <code>C+</code> 夾料</td><td>確保夾爪完全夾緊圓料後再執行 <code>A+</code> 上升</td></tr>
+                            <tr><td><code>T2 / T3</code></td><td><strong>≥ 3 秒</strong></td><td>Step 23 / 23' 自動復歸啟動</td><td>黃燈 <code>YL</code> 0.5s 閃爍至少 3 秒且全軸回原點才停機</td></tr>
+                            <tr><td><code>T_Cont</code></td><td><strong>10 秒</strong></td><td>連續循環 Step 12 回原點待機</td><td>10 秒內 <code>s0</code> 無進料 → 滅 <code>RL</code>、亮 <code>GL</code> 結束連續循環回 Step 1</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
             <!-- PART A: 5-DAY 課程套用 -->
             <div class="part-divider">
                 <h2>Part A：5-Day AI Agents 課程章節完整套用實戰</h2>
-                <p>逐日將 Day 1 ~ Day 5 的工程方法論映射到 Visual Studio 2026 (C#) 機丙二控制、三菱 FX3U 通訊與 3D 數位孿生專案。</p>
+                <p>逐日將 Day 1 ~ Day 5 的工程方法論映射到 Visual Studio 2026 (C# 14 / .NET 10) 機丙二控制、三菱 FX3U 通訊與 FreeCAD 3D 數位孿生專案。</p>
             </div>
 
             <!-- Day 1 -->
             <section class="card" id="apply-day1">
                 <div class="card-header">
-                    <h2 class="card-title"><span class="num-badge">Day 1</span>新世代 SDLC：以意圖與約束定義機丙二與 FX3U 數位孿生</h2>
+                    <h2 class="card-title"><span class="num-badge">Day 1</span>新世代 SDLC：Visual Studio 2026 (<code>.slnx</code>) 四層分層、意圖釐清與踩坑記憶</h2>
                 </div>
-                <p class="card-desc">在 Visual Studio 2026 中，工程師先明確宣告機丙二的「系統意圖」與「硬體/通訊約束」，由 Coding Agent 自動產出結構化 C# 架構。</p>
+                <p class="card-desc">在開始寫程式前，先以「意圖與約束驅動」切分出零硬體耦合的 Visual Studio 2026 解決方案結構，並將機丙二最致命的三個工程陷阱寫入專案指令檔（憲章），杜絕 AI 重複犯錯。</p>
                 <div class="grid-2">
                     <div class="sub-panel">
-                        <h4>系統意圖 (Intent)</h4>
+                        <h4>📁 Visual Studio 2026 Solution 目錄分層 (<code>MechatronicsC2.slnx</code>)</h4>
                         <ul>
-                            <li>完整實作機丙二四大模式：<strong>單一循環</strong>、<strong>連續循環（進料延遲 3~5s、10s 無料自動待機）</strong>、<strong>指定翻料功能</strong>與<strong>自動復歸模式</strong>。</li>
-                            <li>依顏色感測器 <code>s2</code>（紅/黑）與姿勢感測器 <code>s1</code>（開口朝上/朝下）決定直接吸料或先夾爪翻轉 180°；黑色圓料時 <code>RL</code> 紅燈以 0.5s/0.5s 閃爍至排料為止。</li>
-                            <li>提供真實 <strong>FX3U PLC 監控面板</strong>：16 顆強制 Toggle <code>Y0~Y17</code> 按鈕 + 32 顆 <code>X0~X17 / Y0~Y17</code> 綠燈狀態燈號 + FreeCAD 3D 數位孿生同步。</li>
+                            <li><code>MechatronicsC2.Core/</code>：純領域模型（<code>C2StepSequenceFsm</code>、<code>C2SafetyInterlockGuard</code>、<code>IoInputs/IoOutputs</code>），<strong>零 UI、零序列埠依賴</strong>。</li>
+                            <li><code>MechatronicsC2.IoAdapters/</code>：包含獨立 <code>MitsubishiFx3uSerialClient</code>（9600,7,E,1）與 <code>VirtualTwinIoAdapter</code>，皆實作統一介面 <code>IIoAdapter</code>。</li>
+                            <li><code>MechatronicsC2.DigitalTwin/</code>：WPF (.NET 10) 主介面、32 顆 I/O 綠燈、16 顆 Y 強制鈕與 FreeCAD <code>Mechatronics_C2.step</code> 3D 渲染器。</li>
+                            <li><code>MechatronicsC2.Tests/</code>：xUnit 單元測試、FX3U 封包測試與 30 題 Continuous Evals。</li>
                         </ul>
                     </div>
                     <div class="sub-panel">
-                        <h4>硬體與通訊約束 (Constraints)</h4>
+                        <h4>⚠️ 機丙二血淚踩坑防錯記憶 (Things Agents Get Wrong)</h4>
                         <ul>
-                            <li>機械原點條件嚴格鎖定：<code>a0 (X1) &amp; b0 (X3) &amp; c0 (X4)</code>（垂直缸在下、迴轉缸在出料位、夾爪水平張開、馬達停止）。</li>
-                            <li>三菱 FX3U Serial Port 固定規格：<code>9600 bps, 7 Data Bits, Even Parity, 1 Stop Bit</code>，獨立封裝為 <code>Fx3uSerialDriver</code> 類別。</li>
-                            <li><strong>急停保料約束</strong>：按下 <code>EMS (X17, NC)</code> 時斷電停機，但若真空吸盤或夾爪正吸持/夾持圓料，必須維持保料不可掉落。</li>
+                            <li><strong>陷阱 1（FX3U 特殊位元序）</strong>：回傳 4 個 ASCII Nibble 順序為 <code>[4..7, 0..3, 14..17, 10..13]</code>，切勿用標準 Little-Endian 解析！</li>
+                            <li><strong>陷阱 2（EMS NC 反邏輯）</strong>：<code>X17 (EMS)</code> 是 NC 常閉接點，讀取為 <code>FALSE</code> 才代表按下急停！若誤判為 NO，開機就會無限觸發急停。</li>
+                            <li><strong>陷阱 3（禁止 DispatcherTimer）</strong>：嚴禁在 WPF <code>DispatcherTimer</code> 執行硬體 I/O 輪詢，UI 抖動會破壞週期，必用背景 <code>PeriodicTimer(20ms)</code>！</li>
+                            <li><strong>陷阱 4（Step 5 雙向翻轉）</strong>：翻轉前必先讀當前 <code>e0 / e1</code> 狀態——在 <code>e0</code> 送 <code>R1</code>、在 <code>e1</code> 送 <code>R2</code>，避免重複送同向卡死。</li>
                         </ul>
                     </div>
                 </div>
+<pre>// MechatronicsC2.Core/Abstractions/IIoAdapter.cs (統一硬體/數位孿生抽象介面)
+public interface IIoAdapter : IAsyncDisposable
+{
+    Task&lt;IoInputs&gt; ReadInputsAsync(CancellationToken ct = default);     // 讀取 X0~X17
+    Task&lt;IoOutputs&gt; ReadOutputsAsync(CancellationToken ct = default);   // 讀取 Y0~Y17
+    Task ForceOutputAsync(int yOctalAddress, bool isOn, CancellationToken ct = default);
+    Task WriteOutputsAsync(IoOutputs outputs, CancellationToken ct = default);
+    bool IsRealHardware { get; } // 供安全門禁判斷：目前為真實 FX3U 或 3D 數位孿生沙箱
+}</pre>
             </section>
 
             <!-- Day 2 -->
             <section class="card" id="apply-day2">
                 <div class="card-header">
-                    <h2 class="card-title"><span class="num-badge">Day 2</span>MCP 工具協定與三菱 FX3U 真實通訊封包</h2>
+                    <h2 class="card-title"><span class="num-badge">Day 2</span>MCP 權限分級表與三菱 FX3U Serial Port 完整 16 組 HEX 協定</h2>
                 </div>
-                <p class="card-desc">透過 MCP 標準化介面讓 Visual Studio 2026 Coding Agent 直接操控 FreeCAD 3D 建模、FX3U 序列埠模擬器與 xUnit 測試；實體連線則獨立封裝三菱 FX3U 電腦連結協議（STX/ETX + Checksum）。</p>
-                <div class="diagram-box">
-                    <div class="diagram-inner" id="z-day2" data-scale="1">
-                        <div class="mermaid">
-flowchart LR
-    VS["💻 Visual Studio 2026<br/>AI Coding Agent"] <-->|"MCP JSON-RPC"| M1["🧊 mcp-freecad-3d<br/>建構與匯出 Mechatronics_C2"]
-    VS <-->|"MCP JSON-RPC"| M2["🔌 mcp-fx3u-emulator<br/>模擬 9600,7,E,1 HEX 封包"]
-    VS <-->|"MCP JSON-RPC"| M3["🧪 mcp-vs2026-test<br/>自動執行 BDD 與編譯"]
-    VS -->|"A2UI 協定"| UI["🎛️ 32燈號監控 + 16強制Y按鈕 + 3D孿生"]
-                        </div>
-                    </div>
+                <p class="card-desc">透過最小權限分級的 MCP Server 連接模擬沙箱、唯讀遙測與 GitHub；實體控制層則獨立封裝三菱 FX3U Serial Port（<code>9600, 7, Even, 1</code>）全部 16 組強制 Y 接點與 X/Y 讀取 HEX 封包。</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>MCP Server</th><th>權限等級</th><th>允許操作</th><th>禁止操作（安全紅線）</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>virtual-twin-mcp</code></td><td>讀寫 (沙盒)</td><td>注入紅/黑圓料、模擬卡料、讀取 3D 5 軸座標</td><td>無法觸碰真實 COM Port</td></tr>
+                            <tr><td><code>fx3u-telemetry-mcp</code></td><td><strong>唯讀</strong></td><td>查詢歷史序列埠 Log、<code>ps1</code> 建立耗時、Checksum 錯誤率</td><td><strong>禁止發送 Force Y 指令</strong></td></tr>
+                            <tr><td><code>vs2026-build-mcp</code></td><td>受控執行</td><td>執行 <code>dotnet build</code>、<code>dotnet test</code>、<code>dotnet format</code></td><td>禁止修改生產環境簽章憑證</td></tr>
+                            <tr><td><code>github-mcp</code></td><td>受控寫入</td><td>建立草稿 PR、讀取 Actions CI 結果</td><td><strong>禁止自行 Approve / Merge</strong></td></tr>
+                        </tbody>
+                    </table>
                 </div>
-<pre>// 三菱 PLC FX3U Serial Port (9600, 7, E, 1) 真實 HEX 協定摘要 (Step2.機丙二_FX3U.txt)
+
+<pre>// 三菱 PLC FX3U Serial Port (Baud: 9600, DataBits: 7, Parity: Even, StopBits: 1)
 // 1. 讀取 Y0~Y17: 02 30 30 30 41 30 30 32 03 36 36
 //    回傳範例:    02 35 35 38 34 03 43 33 -> ASCII "5584"
 //    解析規則:    [0]='5' -> Y4~Y7 (Y4,Y6 ON) | [1]='5' -> Y0~Y3 (Y0,Y2 ON)
 //                 [2]='8' -> Y14~Y17 (Y17 ON) | [3]='4' -> Y10~Y13 (Y12 ON)
-//
 // 2. 讀取 X0~X17: 02 30 30 30 38 30 30 32 03 35 44
-//
-// 3. 強制 Y 接點 ON / OFF (範例):
-//    Y0  ON : 02 37 30 30 30 35 03 46 46  |  Y0  OFF: 02 38 30 30 30 35 03 30 30
-//    Y5  ON : 02 37 30 35 30 35 03 30 34  |  Y5  OFF: 02 38 30 35 30 35 03 30 35
-//    Y17 ON : 02 37 30 46 30 35 03 31 35  |  Y17 OFF: 02 38 30 46 30 35 03 31 36</pre>
+//    畫面 16 顆 Y 強制鈕行為：若目前讀回 Y 為 OFF 則送 ON 封包，反之送 OFF 封包；32 顆 X/Y 燈號 ON 亮綠燈、OFF 滅。</pre>
+
+                <details class="collapsible">
+                    <summary>📡 點擊展開：三菱 FX3U 強制 Y0 ~ Y17 全部 16 組 ON / OFF 完整 HEX 封包對照表</summary>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>接點</th><th>強制 ON HEX 封包</th><th>強制 OFF HEX 封包</th><th>機丙二對應機構</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>Y0</code></td><td><code>02 37 30 30 30 35 03 46 46</code></td><td><code>02 38 30 30 30 35 03 30 30</code></td><td>A+ 垂直缸上升</td></tr>
+                                <tr><td><code>Y1</code></td><td><code>02 37 30 31 30 35 03 30 30</code></td><td><code>02 38 30 31 30 35 03 30 31</code></td><td>A- 垂直缸下降</td></tr>
+                                <tr><td><code>Y2</code></td><td><code>02 37 30 32 30 35 03 30 31</code></td><td><code>02 38 30 32 30 35 03 30 32</code></td><td>B 迴轉缸轉至進料端</td></tr>
+                                <tr><td><code>Y3</code></td><td><code>02 37 30 33 30 35 03 30 32</code></td><td><code>02 38 30 33 30 35 03 30 33</code></td><td>C+ 氣壓夾爪夾料</td></tr>
+                                <tr><td><code>Y4</code></td><td><code>02 37 30 34 30 35 03 30 33</code></td><td><code>02 38 30 34 30 35 03 30 34</code></td><td>C- 氣壓夾爪放鬆</td></tr>
+                                <tr><td><code>Y5</code></td><td><code>02 37 30 35 30 35 03 30 34</code></td><td><code>02 38 30 35 30 35 03 30 35</code></td><td>D+ 真空吸盤吸</td></tr>
+                                <tr><td><code>Y6</code></td><td><code>02 37 30 36 30 35 03 30 35</code></td><td><code>02 38 30 36 30 35 03 30 36</code></td><td>R1 迴轉馬達正轉 (M+)</td></tr>
+                                <tr><td><code>Y7</code></td><td><code>02 37 30 37 30 35 03 30 36</code></td><td><code>02 38 30 37 30 35 03 30 37</code></td><td>R2 迴轉馬達反轉 (M-)</td></tr>
+                                <tr><td><code>Y10</code></td><td><code>02 37 30 38 30 35 03 30 37</code></td><td><code>02 38 30 38 30 35 03 30 38</code></td><td>D- 真空吸盤放</td></tr>
+                                <tr><td><code>Y11</code></td><td><code>02 37 30 39 30 35 03 30 38</code></td><td><code>02 38 30 39 30 35 03 30 39</code></td><td>預留輸出</td></tr>
+                                <tr><td><code>Y12</code></td><td><code>02 37 30 41 30 35 03 31 30</code></td><td><code>02 38 30 41 30 35 03 31 31</code></td><td>預留輸出</td></tr>
+                                <tr><td><code>Y13</code></td><td><code>02 37 30 42 30 35 03 31 31</code></td><td><code>02 38 30 42 30 35 03 31 32</code></td><td>預留輸出</td></tr>
+                                <tr><td><code>Y14</code></td><td><code>02 37 30 43 30 35 03 31 32</code></td><td><code>02 38 30 43 30 35 03 31 33</code></td><td>預留輸出</td></tr>
+                                <tr><td><code>Y15</code></td><td><code>02 37 30 44 30 35 03 31 33</code></td><td><code>02 38 30 44 30 35 03 31 34</code></td><td>RL 紅燈 (運轉／黑料閃爍)</td></tr>
+                                <tr><td><code>Y16</code></td><td><code>02 37 30 45 30 35 03 31 34</code></td><td><code>02 38 30 45 30 35 03 31 35</code></td><td>YL 黃燈 (復歸 0.5s 閃爍)</td></tr>
+                                <tr><td><code>Y17</code></td><td><code>02 37 30 46 30 35 03 31 35</code></td><td><code>02 38 30 46 30 35 03 31 36</code></td><td>GL 綠燈 (待機燈)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
             </section>
 
             <!-- Day 3 -->
             <section class="card" id="apply-day3">
                 <div class="card-header">
-                    <h2 class="card-title"><span class="num-badge">Day 3</span>Agent Skills 程序性記憶：封裝機丙二 C# + FX3U + FreeCAD SOP</h2>
+                    <h2 class="card-title"><span class="num-badge">Day 3</span>Agent Skills 軟約束 (<code>c2-safety-rules</code>) + PreToolUse Hook 硬門禁</h2>
                 </div>
-                <p class="card-desc">將 FX3U 序列埠編解碼規則、機丙二雙線圈防衝突邏輯與 FreeCAD 3D 數位孿生關節映射打包為 <code>SKILL.md</code>，讓 Coding Agent 按需載入、零 Context 腐爛。</p>
-<pre># .agent/skills/mechatronics-c2-fx3u-twin/SKILL.md
+                <p class="card-desc">結合 Day 3 的程序性記憶（Skills 讓違規極其罕見）與確定性門禁腳本（Hooks Exit 2 讓違規物理上不可能），並封裝 <code>/verify-c2</code> 自訂指令一鍵驗證方案。</p>
+<pre># =====================================================================
+# [第一層軟約束] .agent/skills/c2-safety-rules/SKILL.md
+# =====================================================================
 ---
-name: mechatronics-c2-fx3u-twin
-description: 開發機電整合丙級第二題 C# (VS 2026) 控制系統、三菱 FX3U 序列埠驅動與 FreeCAD 3D 數位孿生
+name: c2-safety-rules
+description: 機電整合丙級第二題工安鐵律、FX3U 協定解析與 3D 數位孿生開發 SOP
 ---
-## 標準作業程序 (SOP)
-1. 通訊層：獨立建立 `Fx3uSerialDriver` (9600, 7, Even, 1) 與 `Fx3uProtocolCodec`，嚴格依據八進位位址 Y0~Y7、Y10~Y17 對應 4-Nibble ASCII 解析規則。
-2. HMI 強制按鈕邏輯：讀取目前 Y 狀態，若當前為 OFF 則送出 Force ON 封包，反之送出 Force OFF 封包；32 個 X/Y 燈號為 ON 亮綠燈、OFF 熄滅。
-3. 機構互鎖：禁止同時激磁 (Y0 A+ &amp; Y1 A-)、(Y3 C+ &amp; Y4 C-)、(Y5 D+ &amp; Y10 D-)、(Y6 R1 &amp; Y7 R2)。
-4. 3D 數位孿生：將 `Mechatronics_C2.step` 轉檔後的 A 滑台高度、B 旋臂角度、C 夾爪開合、E 翻轉角度綁定至 `TelemetrySnapshot`。</pre>
+1. 急停保壓鐵律：EMS(X17=FALSE) 觸發時，馬達與移動閥立即斷電；
+   但若真空吸盤 ps1=ON 或夾爪閉合 (!c0)，嚴禁送出 C-(Y4) 或 D-(Y10)，確保圓料不掉落！
+2. 復歸防碰撞鐵律：復歸模式 (COS1 左切) 若夾爪閉合 (!c0)，
+   必先 A+(Y0) 升至上端點 a1 → 馬達翻正 (e1/e0) → A-(Y1) 降回 a0 → 再 C-(Y4) 放鬆。
+3. 雙線圈互鎖：嚴禁同時激磁 (Y0 &amp; Y1)、(Y3 &amp; Y4)、(Y5 &amp; Y10)、(Y6 &amp; Y7)。
+
+# =====================================================================
+# [第二層硬門禁] .agent/hooks/fx3u-guard.ps1 (掛載於 PreToolUse)
+# =====================================================================
+if ($ToolTarget -match "Tests" -and $env:BUGFIX_MODE -eq "1") {
+    Write-Error "BLOCKED: 修 Bug 模式禁止偷改 Tests/** 考卷，請只修正業務邏輯！"
+    exit 2   # Exit Code 2 物理阻斷工具執行
+}</pre>
             </section>
 
             <!-- Day 4 -->
             <section class="card" id="apply-day4">
                 <div class="card-header">
-                    <h2 class="card-title"><span class="num-badge">Day 4</span>機電安全包絡與雙軸評估：急停保料與防碰撞保護</h2>
+                    <h2 class="card-title"><span class="num-badge">Day 4</span>安全防禦與評估：30 題黃金 Evals、<code>bands.yaml</code> 健康控制帶與 5-Whys 覆盤閉環</h2>
                 </div>
-                <p class="card-desc">套用 Day 4 的外部安全包絡（Zero Ambient Authority）與雙軸評估，確保 AI 生成的控制程式在接上真實三菱 FX3U 與氣壓機台前，已於沙箱內通過所有高危情境驗證。</p>
+                <p class="card-desc">建立 30 題機丙二黃金評測集（強制 ≥95% 通過門檻）與四維客觀驗收標準；上線後以 <code>bands.yaml</code> 持續監控實機健康指標，一旦現場異常即觸發 RCA 與 5-Whys 覆盤並沉澱為第 31 題 Eval。</p>
                 <div class="grid-2">
                     <div class="sub-panel">
-                        <h4>🛡️ 機丙二專屬安全包絡</h4>
+                        <h4>🧪 30 個機丙二黃金評測任務分布 (CI ≥ 95%)</h4>
                         <ul>
-                            <li><strong>沙箱優先原則</strong>：AI Agent 僅能存取 <code>SimulatedIoDriver</code>，實體 <code>COM</code> 序列埠由人工於上線階段授權切換。</li>
-                            <li><strong>EMS 急停保料規則</strong>：急停時馬達與移動閥斷電，但保持夾爪 <code>C+</code> 或吸盤 <code>D+</code> 原持料狀態避免圓料墜落傷機；解除 EMS 前 <code>ST/RST</code> 完全無效。</li>
-                            <li><strong>防碰撞復歸檢查</strong>：復歸時必須先判斷 <code>c0</code>（夾爪是否張開），若未張開須先 <code>A+</code> 上升至 <code>a1</code> 再旋轉復位，避免夾爪撞擊進料座！</li>
+                            <li><strong>正常 4 組合 (8 題)</strong>：紅/黑 × 朝上/朝下、單一循環與連續 10 秒無料自動回待機。</li>
+                            <li><strong>指定翻料 (4 題)</strong>：<code>COS2</code> 左切 Step 3"~7" <code>RL</code> 閃爍與單次翻轉。</li>
+                            <li><strong>急停與防碰撞復歸 (10 題)</strong>：各步驟壓下 <code>EMS(X17=OFF)</code> 保壓、解除後 <code>COS1</code> 左切 <code>YL</code> 閃 ≥3s 與雙路徑復歸。</li>
+                            <li><strong>FX3U 通訊與異常 (8 題)</strong>：16 顆 Y 反向切換、Checksum 錯誤重試與 3D 同步延遲檢核。</li>
                         </ul>
                     </div>
                     <div class="sub-panel">
-                        <h4>⚖️ 雙軸品質評估矩陣</h4>
-                        <ul>
-                            <li><strong>決定性測試 (xUnit / BDD)</strong>：自動驗證 4 種料件組合（紅上、紅下、黑上、黑下）、連續 10 秒無料停機、以及 32 點 FX3U HEX 封包 Checksum 正確率 100%。</li>
-                            <li><strong>LLM-as-a-Judge</strong>：針對 C# 程式碼審查是否漏掉「雙線圈互鎖」、「黑料 RL 0.5s 閃爍」與「復歸 YL 閃爍 ≥3 秒」。</li>
-                        </ul>
+                        <h4>📊 Continuous Evals 四維客觀驗收標準</h4>
+                        <table>
+                            <thead><tr><th>維度</th><th>機器判定標準</th><th>權重</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>1. Tests Pass</strong></td><td><code>dotnet test</code> Exit Code == 0</td><td>必要 (Fail=0)</td></tr>
+                                <tr><td><strong>2. Lint Clean</strong></td><td><code>dotnet format</code> 零格式差異</td><td>必要</td></tr>
+                                <tr><td><strong>3. No Regression</strong></td><td>原有 29 題歷史機丙測試全綠</td><td>必要</td></tr>
+                                <tr><td><strong>4. Policy Met</strong></td><td>遵守 <code>c2-safety-rules</code> 無繞過互鎖</td><td>安全紅線</td></tr>
+                            </tbody>
+                        </table>
                     </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th><code>bands.yaml</code> 虛實整合監控指標</th><th>正常基線</th><th>越界門檻</th><th>自動閉環處置動作</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>fx3u_serial_checksum_error_rate</code></td><td>&lt; 0.1%</td><td>&gt; 1.0%</td><td>自動開立 <code>intent.md</code> 優化序列埠重試退避與濾波</td></tr>
+                            <tr><td><code>vacuum_ps1_establish_ms</code></td><td>350 ~ 600 ms</td><td>&gt; 1200 ms</td><td>即時預警真空產生器／吸盤老化漏氣，觸發值班診斷</td></tr>
+                            <tr><td><code>digital_twin_sync_drift_ms</code></td><td>&lt; 18 ms</td><td>&gt; 50 ms</td><td>自動開立效能剖析工單檢查 FreeCAD 3D 渲染管線</td></tr>
+                            <tr><td><code>cylinder_a_stroke_ms</code></td><td>600 ~ 900 ms</td><td>&gt; 2000 ms</td><td>預警垂直導桿滑台潤滑不足或空壓氣源低於 4 kg/cm²</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-danger">
+                    <strong>📝 實習工場事故 5-Whys 覆盤與閉環沉澱實例：</strong> 機台在連續循環第 3 顆黑料朝下時卡在 Step 5 → AI 透過唯讀 MCP 拉取 FX3U Log 與 3D 快照發現：前次翻轉停在 <code>e1</code>，程式未讀 <code>e0/e1</code> 仍送 <code>Y6(R1 正轉)</code> → 在 3D 沙盒重現驗證補丁後，將「<em>Step 5 翻轉必先讀 e0/e1：在 e0 送 R1、在 e1 送 R2</em>」永久回寫專案憲章並新增為<strong>第 31 題 Continuous Eval</strong>，永不再犯！
                 </div>
             </section>
 
             <!-- Day 5 -->
             <section class="card" id="apply-day5">
                 <div class="card-header">
-                    <h2 class="card-title"><span class="num-badge">Day 5</span>Spec-First 規格驅動開發：機丙二完整 Gherkin BDD 驗收腳本</h2>
+                    <h2 class="card-title"><span class="num-badge">Day 5</span>Spec-First 規格驅動開發：Gherkin BDD、雙人發佈門禁與 4 階段安全乾跑 SOP</h2>
                 </div>
-                <p class="card-desc">直接把官方動作說明轉化為可執行的 Gherkin BDD 規格，成為 Visual Studio 2026 自動測試與審查代理的唯一真理來源。</p>
-<pre># specs/mechatronics_c2_official.feature
+                <p class="card-desc">結合 <code>REVIEW.md</code> 三通道（Bugs / Safety / Compliance）審查、實機 MSIX 雙人簽章門禁（<code>production-gate.sh</code>）與 4 階段安全乾跑驗收 SOP，確保人機 70/30 黃金分工安全上機。</p>
+<pre># specs/mechatronics_c2_official.feature (Gherkin BDD 規格)
 Feature: 機電整合丙級第二題 - 紅黑圓料翻料排料與 FX3U 數位孿生控制
 
   Scenario: 黑色圓料開口朝下（單一循環：紅燈閃爍 + 翻料 + 真空吸盤排料）
-    Given 機台位於機械原點 (a0=ON, b0=ON, c0=ON) 且 EMS 未觸發
+    Given 機台位於機械原點 (a0=ON, b0=ON, c0=ON) 且 EMS(NC)=ON
     And COS1 切至「工作模式」，COS2 切至「單一循環」
     When 人工放入黑色圓料且開口朝下 (s0=ON, s1=OFF, s2=OFF) 並按下 ST/RST
     Then 運轉燈 RL 應以 0.5秒亮/0.5秒滅 閃爍直到排料完成
-    And 延遲 T0 (3~5秒) 後依序執行 C+ 夾料 -> A+ 上升(a1) -> R1/R2 翻轉 -> A- 下降(a0) -> C- 放鬆(c0)
-    And 接著由迴轉缸 B 轉至進料端(b1) -> D+ 吸取(ps1) -> 轉至出料端(b0) -> D- 放料(!ps1)
-    And 完成後 RL 滅、GL 待機燈亮，3D 數位孿生同步回機械原點
+    And 延遲 T0 (3~5秒) 後依序執行 C+(T1) -> A+(a1) -> R1/R2(依e0/e1) -> A-(a0) -> C-(c0)
+    And 接著由迴轉缸 B(b1) -> D+(ps1) -> 轉至出料端(b0) -> D-(!ps1) 排料
+    And 完成後 RL 滅、GL 亮，FreeCAD 3D 數位孿生於 &lt;30ms 內同步回原點</pre>
 
-  Scenario: 緊急停止 (EMS) 與自動復歸防碰撞流程
-    Given 機台正在夾持圓料並上升中，此時觸發 EMS (X17=OFF, NC斷開)
-    Then 馬達與移動電磁閥立即停止，夾爪維持夾持不可掉落，按 ST/RST 無效
-    When 解除 EMS 並將 COS1 切至「復歸模式」後按下 ST/RST
-    Then 黃燈 YL 應以 0.5秒亮/0.5秒滅 閃爍 3 秒以上
-    And 依序完成無碰撞回原點 (a1 -> e1/e0 -> a0 -> c0) 後停止，GL 亮、YL 滅</pre>
+                <div class="grid-4">
+                    <div class="stage-card s1">
+                        <div class="stage-tag">Stage A · 3D 數位孿生全測</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">免接實體 PLC，在 <code>VirtualTwinIoAdapter</code> 跑完 4 種料件、翻料與急停復歸 30 題全綠燈。</div>
+                    </div>
+                    <div class="stage-card s2">
+                        <div class="stage-tag">Stage B · 斷氣 32 燈點檢</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">關閉空壓氣源，連線真實 FX3U 確認 <code>X0~X17</code> 與 <code>Y0~Y17</code> 32 顆綠燈映射 100% 正確。</div>
+                    </div>
+                    <div class="stage-card s3">
+                        <div class="stage-tag">Stage C · 低壓 16 鈕單動</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">低壓供氣，逐一點擊 16 顆強制 Y 按鈕，確認無機構干涉與 EMS 斷電保壓正常。</div>
+                    </div>
+                    <div class="stage-card s4">
+                        <div class="stage-tag">Stage D · 紅黑料全自動驗收</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">雙人簽核 <code>production-gate.sh</code> 後實機投料，驗證全模式與 3D 孿生 &lt;30ms 即時同步。</div>
+                    </div>
+                </div>
             </section>
 
             <!-- PART B: 10 大 UML 與程式分析 -->
             <div class="part-divider">
                 <h2>Part B：完整 10 項程式分析與 UML 建模（01 ~ 10）</h2>
-                <p>100% 對應機丙二真實 32 點 I/O、官方 SFC 動作步驟 1~27、三菱 FX3U 通訊類別與 FreeCAD 3D 數位孿生架構。</p>
+                <p>100% 對應機丙二真實 32 點 I/O、官方 SFC 步驟 1~27、<code>MitsubishiFx3uSerialClient</code>、<code>PeriodicTimer(20ms)</code> 與 FreeCAD 5 軸 3D 數位孿生。</p>
             </div>
 
             <!-- 01. 分析程式流程 -->
@@ -859,16 +967,16 @@ Feature: 機電整合丙級第二題 - 紅黑圓料翻料排料與 FX3U 數位�
                         <button class="zoom-btn" onclick="resetDiagram('z-u1')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">PC-based C# 控制程式以固定週期透過 <code>Fx3uSerialDriver</code>（或 <code>SimulatedIoDriver</code>）輪詢 16 點輸入 <code>X0~X17</code> 與 16 點輸出 <code>Y0~Y17</code>，即時更新 32 燈號監視器、執行安全互鎖與 FSM 運算，並將機構姿態同步至 FreeCAD 3D 數位孿生。</p>
+                <p class="card-desc">主控核心於背景執行緒以 <code>PeriodicTimer(20ms)</code> 驅動確定性掃描週期（嚴禁使用 WPF <code>DispatcherTimer</code>），完成 FX3U 32 點輪詢、安全門禁、FSM 運算與 3D 數位孿生同步。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u1" data-scale="1">
                         <div class="mermaid">
 flowchart LR
-    S1["1. 初始化<br/>開啟 SerialPort(9600,7,E,1)<br/>載入 FreeCAD 3D 模型"] --> S2["2. 輪詢讀取 X0~X17 &amp; Y0~Y17<br/>解析 4-Nibble ASCII HEX<br/>更新 32 顆綠燈狀態"]
-    S2 --> S3["3. 安全與模式檢核<br/>檢查 EMS(NC) / 原點 a0,b0,c0<br/>判斷手動強制 Y 或自動 FSM"]
-    S3 --> S4["4. 執行機丙二 FSM 步驟<br/>判別 s0,s1,s2 → 翻料/吸盤<br/>急停保料 / 無碰撞復歸"]
-    S4 --> S5["5. 下發 Y 輸出與 3D 同步<br/>雙線圈互鎖驗證 → 寫入 FX3U<br/>推播 3D 滑台/旋臂/夾爪姿態"]
-    S5 -->|"週期輪詢"| S2
+    S1["1. 初始化<br/>載入 IIoAdapter (FX3U 或 3D 模擬)<br/>載入 Mechatronics_C2.step"] --> S2["2. 20ms PeriodicTimer 掃描<br/>讀取 X0~X17 &amp; Y0~Y17<br/>4-Nibble 解析更新 32 顆綠燈"]
+    S2 --> S3["3. 安全與手動強制檢核<br/>檢查 EMS(X17 NC=FALSE)<br/>處理 16 顆強制 Y Toggle"]
+    S3 --> S4["4. 執行 C2StepSequenceFsm<br/>Step 1~12 / 3&quot;~7&quot; / 22~27<br/>Step 5 先讀 e0/e1 選 R1/R2"]
+    S4 --> S5["5. 互鎖驗證與 3D 同步<br/>雙線圈檢查 → 寫入輸出<br/>推播 5 軸姿態至 WPF 3D"]
+    S5 -->|"每 20ms 重複"| S2
                         </div>
                     </div>
                 </div>
@@ -884,7 +992,7 @@ flowchart LR
                                 <tr><td><code>X6 / X7</code></td><td>e1 / e0</td><td>迴轉馬達正轉端點 / 反轉端點</td></tr>
                                 <tr><td><code>X10 / X11 / X12</code></td><td>s0 / s1 / s2</td><td>進料感測 / 姿勢感測 / 顏色感測</td></tr>
                                 <tr><td><code>X13 / X14 / X15</code></td><td>COS1 / COS2_L,R</td><td>復歸或工作 / 指定或單循環或連續</td></tr>
-                                <tr><td><code>X16 / X17</code></td><td>ST/RST / EMS</td><td>啟動或復歸鈕 / 緊急停止開關 (NC)</td></tr>
+                                <tr><td><code>X16 / X17</code></td><td>ST/RST / EMS</td><td>啟動或復歸鈕 / 緊急停止開關 (<strong>NC 常閉</strong>)</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -905,7 +1013,7 @@ flowchart LR
                 </div>
             </section>
 
-            <!-- 02. 產生虛擬碼 (Pseudo Code) 及流程圖 -->
+            <!-- 02. 虛擬碼與流程圖 -->
             <section class="card" id="uml-02">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">02</span>產生虛擬碼 (Pseudo Code) 及流程圖</h2>
@@ -915,63 +1023,61 @@ flowchart LR
                         <button class="zoom-btn" onclick="resetDiagram('z-u2')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">完整描繪機丙二 PC-based C# 主迴圈的虛擬碼：包含 FX3U 序列埠讀寫、16 顆強制 Y 按鈕處理、EMS 急停保料、紅黑料翻料/吸盤控制與 3D 數位孿生更新。</p>
-<pre>ALGORITHM MechatronicsC2_Fx3u_DigitalTwin:
-    INIT driver = useRealPlc ? new Fx3uSerialDriver("COM3", 9600, 7, Even, 1) : new SimulatedIoDriver()
-    INIT fsm = new FsmEngine(Step = STEP1_IDLE)
-    INIT twin3D = new DigitalTwin3DEngine("Mechatronics_C2.step")
+                <p class="card-desc">涵蓋 <code>PeriodicTimer(20ms)</code>、FX3U 特殊 Nibble 解碼、16 顆強制 Y Toggle、<code>X17(NC)</code> 急停保壓、Step 5 雙向 <code>e0/e1</code> 翻轉與 FreeCAD 5 軸同步的完整虛擬碼。</p>
+<pre>ALGORITHM MechatronicsC2_DigitalTwin_Controller:
+    INIT io = useRealPlc ? new MitsubishiFx3uSerialClient("COM3", 9600, 7, Even, 1)
+                         : new VirtualTwinIoAdapter()
+    INIT fsm = new C2StepSequenceFsm(initialStep = STEP1_IDLE)
+    INIT guard = new C2SafetyInterlockGuard()
+    INIT timer = new PeriodicTimer(20ms)
 
-    WHILE appRunning DO
-        // 1. 讀取 32 點真實狀態並更新 HMI 綠燈
-        X = driver.ReadX0ToX17()
-        Y_actual = driver.ReadY0ToY17()
-        HMI.Update32Leds(X, Y_actual)
+    WHILE await timer.WaitForNextTickAsync(ct) DO
+        X = await io.ReadInputsAsync()    // 特殊 Nibble 序 [4..7, 0..3, 14..17, 10..13]
+        Y_now = await io.ReadOutputsAsync()
+        HMI.Update32GreenLeds(X, Y_now)
 
-        // 2. 手動強制 Y0~Y17 測試模式（畫面按鈕切換 ON/OFF）
-        IF HMI.HasManualForceRequest(out yAddr) THEN
-            targetVal = !Y_actual[yAddr]   // 讀取目前為 OFF 則送 ON，反之送 OFF
-            driver.ForceY(yAddr, targetVal)
-            twin3D.SyncFromIo(X, driver.ReadY0ToY17())
+        // 手動 16 顆 Y 按鈕強制 Toggle（目前 OFF 送 ON，目前 ON 送 OFF）
+        IF HMI.TryDequeueManualForceY(out yOctalAddr) THEN
+            await io.ForceOutputAsync(yOctalAddr, !Y_now[yOctalAddr])
+            Twin3D.Sync5Axes(X, await io.ReadOutputsAsync())
             CONTINUE
         END IF
 
-        // 3. 最高優先權：EMS 緊急停止 (NC 接點斷開 = 觸發)
-        IF X.EMS_NC == FALSE THEN
-            // 停止馬達與移動閥，但維持夾爪 C+ 或吸盤 D+ 原狀態避免掉料
-            safeOut = SafetyInterlock.BuildEmergencyHoldOutput(Y_actual)
-            driver.WriteOutputs(safeOut)
-            fsm.ForceState(STEP22_EMS_HOLD)
-            twin3D.SyncFromIo(X, safeOut, alarm: "EMS_ACTIVE")
+        // 最高優先權：EMS (X17 NC 接點，FALSE 代表按下急停)
+        IF X.EMS_X17 == FALSE THEN
+            holdY = guard.BuildEmergencyHoldOutputs(Y_now) // 停馬達與移動閥，禁送 C-/D- 確保不掉料
+            await io.WriteOutputsAsync(holdY)
+            fsm.ForceTransition(STEP22_EMS_HOLD)
+            Twin3D.Sync5Axes(X, holdY, alarm = "EMS_HOLD")
             CONTINUE
         END IF
 
-        // 4. 執行自動模式 (COS1=工作 / 復歸) 與 FSM 單步
-        targetOut = fsm.Step(X)
-        verifiedOut = SafetyInterlock.VerifyNoDualCoilConflict(targetOut)
-        driver.WriteOutputs(verifiedOut)
-        twin3D.SyncFromIo(X, verifiedOut)
+        // 自動模式 FSM 單步運算（Step 5 必讀 e0/e1 切換 R1/R2）
+        nextY = fsm.Step(X, dt = 20ms)
+        safeY = guard.VerifyNoDualCoilConflict(nextY)
+        await io.WriteOutputsAsync(safeY)
+        Twin3D.Sync5Axes(X, safeY)
     END WHILE
 END ALGORITHM</pre>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u2" data-scale="1">
                         <div class="mermaid">
 flowchart TD
-    Start(["啟動 C# 主控程式與 3D 數位孿生"]) --> Poll["透過 FX3U Serial / 模擬器讀取 X0~X17 與 Y0~Y17"]
-    Poll --> Led["更新 HMI 32 顆狀態綠燈"]
-    Led --> Manual{"手動按下 Y0~Y17<br/>強制測試按鈕?"}
-    Manual -->|"是"| Toggle["依目前 Y 狀態反向發送 Force ON/OFF 封包"] --> Sync["同步更新 FreeCAD 3D 數位孿生姿態"]
-    Manual -->|"否"| EMS{"EMS (NC) 觸發?"}
-    EMS -->|"是"| Hold["切斷馬達與移動閥、維持 C+/D+ 保料<br/>鎖定 STEP22_EMS_HOLD"] --> Sync
-    EMS -->|"否"| Step["執行 FSM 狀態機 (工作三模式 / 自動復歸)"]
-    Step --> Interlock["雙線圈互鎖檢查 (A+/A-, C+/C-, D+/D-, R1/R2)"]
-    Interlock --> Write["寫入 Y 輸出至 FX3U / 模擬器"] --> Sync
-    Sync --> Poll
+    Start(["啟動 PeriodicTimer(20ms) 主迴圈"]) --> Read["讀取 X0~X17 與 Y0~Y17<br/>(4-Nibble 解碼更新 32 顆綠燈)"]
+    Read --> Manual{"收到 16 顆強制 Y 按鈕請求?"}
+    Manual -->|"是"| Force["依目前 Y 狀態反向送 Force ON/OFF 封包"] --> Sync["同步 FreeCAD 3D 5 軸數位孿生"]
+    Manual -->|"否"| EMS{"EMS (X17 NC) == FALSE?"}
+    EMS -->|"是"| Hold["切斷馬達與移動閥、維持 C+/D+ 保壓不掉料<br/>鎖定 Step 22"] --> Sync
+    EMS -->|"否"| Step["執行 C2StepSequenceFsm.Step(X, 20ms)"]
+    Step --> Guard["C2SafetyInterlockGuard 驗證無雙線圈衝突"]
+    Guard --> Write["寫入 Y 輸出至 FX3U 或 VirtualTwin"] --> Sync
+    Sync --> Read
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 03. 產生路徑圖 (Control/Data Path) -->
+            <!-- 03. 路徑圖 -->
             <section class="card" id="uml-03">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">03</span>產生路徑圖 (Control / Data Path)</h2>
@@ -981,43 +1087,44 @@ flowchart TD
                         <button class="zoom-btn" onclick="resetDiagram('z-u3')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">清楚劃分<strong>控制路徑（Control Path：按鈕/感測器 → 安全互鎖 → FSM → FX3U 電磁閥與馬達）</strong>與<strong>資料路徑（Data Path：FX3U HEX 回傳封包 → ASCII 4-Nibble 解碼 → 32 燈號監視器、計數紀錄與 FreeCAD 3D 數位孿生渲染）</strong>。</p>
+                <p class="card-desc">清晰分離<strong>控制路徑 (Control Path，20ms 決定性指令與互鎖)</strong> 與 <strong>資料路徑 (Data Path，FX3U ASCII 4-Nibble 解碼、32 綠燈 HMI、FreeCAD 5 軸 3D 渲染與 <code>bands.yaml</code> 遙測)</strong>。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u3" data-scale="1">
                         <div class="mermaid">
 flowchart LR
-    subgraph Hardware["現場面板與機丙二硬體"]
-        Panel["控制面板<br/>ST/RST, EMS, COS1, COS2"]
-        Sens["感測器<br/>a0/a1, b0/b1, c0, ps1, e0/e1, s0/s1/s2"]
-        Act["執行機構<br/>滑台A, 旋臂B, 夾爪C, 吸盤D, 馬達E, RL/YL/GL"]
+    subgraph Hardware["現場控制面板與機丙二機構"]
+        Panel["ST/RST, EMS(NC), COS1, COS2"]
+        Sens["a0/a1, b0/b1, c0, ps1, e0/e1, s0/s1/s2"]
+        Act["滑台A, 旋臂B, 夾爪C, 吸盤D, 馬達E, RL/YL/GL"]
     end
 
-    subgraph ControlPath["🔴 Control Path (即時控制與安全互鎖通道)"]
-        Safety["SafetyInterlock<br/>EMS保料 + 雙線圈互鎖 + 原點檢核"]
-        FSM["FsmEngine<br/>Step 1~12 工作 / Step 3&quot;~7&quot; 翻料 / Step 22~27 復歸"]
-        CmdEnc["Fx3uProtocolCodec<br/>組裝 Force Y ON/OFF HEX 封包"]
+    subgraph ControlPath["🔴 Control Path (20ms 決定性控制通道)"]
+        Guard["C2SafetyInterlockGuard<br/>EMS保壓 + 雙線圈互鎖 + 原點檢核"]
+        FSM["C2StepSequenceFsm<br/>Step 1~12 / 3&quot;~7&quot; / 22~27"]
+        Enc["FX3U Force Y HEX 編碼器"]
     end
 
-    subgraph DataPath["🔵 Data Path (通訊解碼、32燈號與 3D 數位孿生通道)"]
-        Codec["Fx3uProtocolCodec<br/>02 35 35 38 34 03 → ASCII 4-Nibble 解析"]
-        HMI32["HMI 監控介面<br/>32 顆 X/Y 綠燈 + 16 強制 Y 按鈕"]
-        Twin3D["3D 數位孿生引擎<br/>FreeCAD Mechatronics_C2 即時運動學"]
+    subgraph DataPath["🔵 Data Path (解碼、32燈號、3D孿生與 bands.yaml)"]
+        Dec["FX3U 4-Nibble ASCII 解碼器<br/>[4..7, 0..3, 14..17, 10..13]"]
+        HMI["WPF HMI: 32綠燈 + 16強制Y鈕"]
+        Twin["FreeCAD 3D 5軸即時渲染 (&lt;30ms)"]
+        Bands["bands.yaml 健康監控 (ps1/Checksum)"]
     end
 
-    Panel --> Safety
-    Sens --> Safety
-    Safety --> FSM --> CmdEnc -->|"RS-232/422 (9600,7,E,1)"| Act
+    Panel --> Guard
+    Sens --> Guard
+    Guard --> FSM --> Enc -->|"RS-232/422 (9600,7,E,1)"| Act
 
-    Sens -.->|"FX3U 讀取回傳 HEX"| Codec
-    Codec -.-> HMI32
-    Codec -.-> Twin3D
-    FSM -.->|"狀態與閃燈遙測"| Twin3D
+    Sens -.->|"FX3U HEX 回傳"| Dec
+    Dec -.-> HMI
+    Dec -.-> Twin
+    Dec -.-> Bands
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 04. 產生 Call Graph（函式呼叫圖） -->
+            <!-- 04. Call Graph -->
             <section class="card" id="uml-04">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">04</span>產生 Call Graph（函式呼叫圖）</h2>
@@ -1027,41 +1134,40 @@ flowchart LR
                         <button class="zoom-btn" onclick="resetDiagram('z-u4')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">Visual Studio 2026 C# 專案從 <code>Program.Main()</code> 開始的完整方法呼叫圖，清楚呈現獨立通訊類別 <code>Fx3uSerialDriver</code>、協定編解碼器、FSM 引擎與 3D 數位孿生渲染器的呼叫關係。</p>
+                <p class="card-desc">Visual Studio 2026 C# 14 (.NET 10) 四層專案從 <code>App.OnStartup()</code> 至 <code>MitsubishiFx3uSerialClient</code>、<code>C2StepSequenceFsm</code> 與 3D 數位孿生渲染器的完整呼叫樹。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u4" data-scale="1">
                         <div class="mermaid">
 flowchart TD
-    Main["Program.Main()"] --> InitUI["MainWindow.InitializeComponent()"]
-    Main --> StartLoop["MechatronicsController.RunLoopAsync()"]
+    Main["App.OnStartup()"] --> InitWPF["MainWindow.InitializeComponent()"]
+    Main --> StartCtrl["MechatronicsHost.RunPeriodicLoopAsync()"]
 
-    InitUI --> BtnY["MainWindow.OnForceYButtonClick(yIndex)"]
-    BtnY --> ToggleY["MechatronicsController.ToggleManualYAsync(yIndex)"]
-    ToggleY --> FxForce["Fx3uSerialDriver.ForceYAsync(yIndex, isOn)"]
+    InitWPF --> ClickY["MainWindow.OnForceYButtonClick(yOctal)"]
+    ClickY --> ToggleY["MechatronicsHost.ToggleManualYAsync(yOctal)"]
+    ToggleY --> ForceIO["IIoAdapter.ForceOutputAsync(yOctal, !cur)"]
 
-    StartLoop --> ReadX["Fx3uSerialDriver.ReadX0ToX17Async()"]
-    StartLoop --> ReadY["Fx3uSerialDriver.ReadY0ToY17Async()"]
-    StartLoop --> CheckEMS["SafetyInterlock.IsEmsTriggered(X)"]
-    StartLoop --> StepFSM["FsmEngine.Step(X, dt)"]
-    StartLoop --> Verify["SafetyInterlock.VerifyOutputs(Y)"]
-    StartLoop --> WriteY["Fx3uSerialDriver.WriteOutputsAsync(Y)"]
-    StartLoop --> UpdateUI["HmiViewModel.Update32Leds(X, Y)"]
-    StartLoop --> Sync3D["DigitalTwin3DEngine.UpdateKinematics(X, Y)"]
+    StartCtrl --> ReadIn["IIoAdapter.ReadInputsAsync()"]
+    StartCtrl --> ReadOut["IIoAdapter.ReadOutputsAsync()"]
+    StartCtrl --> EmsChk["C2SafetyInterlockGuard.IsEmsTriggered(X)"]
+    StartCtrl --> StepFSM["C2StepSequenceFsm.Step(X, 20ms)"]
+    StartCtrl --> Verify["C2SafetyInterlockGuard.VerifyNoDualCoilConflict(Y)"]
+    StartCtrl --> WriteOut["IIoAdapter.WriteOutputsAsync(Y)"]
+    StartCtrl --> UpdateUI["HmiViewModel.Update32GreenLeds(X, Y)"]
+    StartCtrl --> Sync3D["FreeCadTwinRenderer.Update5Axes(X, Y)"]
 
-    ReadX --> ParseHex["Fx3uProtocolCodec.Decode4Nibbles(rxBytes)"]
-    ReadY --> ParseHex
-    FxForce --> BuildCmd["Fx3uProtocolCodec.BuildForceYFrame(yIndex, isOn)"]
+    ReadIn --> ValidateCrc["Fx3uProtocolCodec.TryValidateChecksum(rx)"]
+    ValidateCrc --> Decode4["Fx3uProtocolCodec.DecodeFx3uBits(rx)"]
+    ForceIO --> BuildFrm["Fx3uProtocolCodec.BuildForceYFrame(yOctal, isOn)"]
 
-    StepFSM --> DetectPart["WorkpieceAnalyzer.Inspect(s0, s1, s2)"]
-    StepFSM --> RunFlip["FsmEngine.ExecuteFlipSequence()"]
-    StepFSM --> RunPick["FsmEngine.ExecuteVacuumTransfer()"]
-    StepFSM --> RunHome["FsmEngine.ExecuteAutoHoming()"]
+    StepFSM --> FlipSeq["C2StepSequenceFsm.RunFlipStep3To7()"]
+    StepFSM --> VacSeq["C2StepSequenceFsm.RunVacuumStep8To12()"]
+    StepFSM --> HomeSeq["C2StepSequenceFsm.RunAutoHomingStep23To27()"]
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 05. 產生有限狀態機（Finite-State Machine, FSM） -->
+            <!-- 05. FSM -->
             <section class="card" id="uml-05">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">05</span>產生有限狀態機（Finite-State Machine, FSM）</h2>
@@ -1071,12 +1177,12 @@ flowchart TD
                         <button class="zoom-btn" onclick="resetDiagram('z-u5')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">精準對應官方 SFC 步驟 1~27 的有限狀態機：包含<strong>紅黑料判別 (Step 2 / 3')</strong>、<strong>翻料五步 (Step 3~7)</strong>、<strong>迴轉吸盤排料五步 (Step 8~12)</strong>、<strong>指定翻料 (Step 3"~7")</strong>與<strong>急停保料/雙路徑復歸 (Step 22~27)</strong>。</p>
+                <p class="card-desc">嚴格對齊官方 SFC 步驟 1~12、3'、3"~7" 與 22~27 的有限狀態機轉換圖與轉換真值表。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u5" data-scale="1">
                         <div class="mermaid">
 flowchart LR
-    S1(("Step 1<br/>IDLE 待機")) -->|"COS1右 &amp; 原點 &amp; s0 &amp; ST"| S2(("Step 2<br/>判色/姿勢 + T0"))
+    S1(("Step 1<br/>IDLE 待機")) -->|"COS1右 &amp; 原點 &amp; s0 &amp; ST"| S2(("Step 2 / 3'<br/>判色姿勢 + T0"))
     S1 -->|"COS1右 &amp; COS2左 &amp; ST"| SF(("Step 3&quot;~7&quot;<br/>指定單次翻料"))
     SF -->|"c0 完成"| S1
 
@@ -1085,35 +1191,20 @@ flowchart LR
     S3 -->|"c0 放鬆完成"| S8
 
     S8 -->|"¬ps1 放料完成"| S12(("Step 12<br/>模式判別"))
-    S12 -->|"單一循環 / 連續10s無料"| S1
-    S12 -->|"連續循環 10s內 s0=ON"| S2
+    S12 -->|"單一循環 / 10s無料"| S1
+    S12 -->|"連續 10s內 s0=ON"| S2
 
-    S2 -.->|"EMS 斷開"| S22(("Step 22<br/>E_STOP 保料"))
-    S3 -.->|"EMS 斷開"| S22
-    S8 -.->|"EMS 斷開"| S22
-    S22 -->|"解除EMS + COS1左 + RST"| S23(("Step 23~27<br/>自動復歸 YL閃≥3s"))
-    S23 -->|"回機械原點"| S1
+    S2 -.->|"EMS (X17=0)"| S22(("Step 22<br/>EMS 保壓鎖定"))
+    S3 -.->|"EMS (X17=0)"| S22
+    S8 -.->|"EMS (X17=0)"| S22
+    S22 -->|"解除EMS + COS1左 + RST"| S23(("Step 23~27<br/>雙路徑復歸 YL閃≥3s"))
+    S23 -->|"回原點 + T2/T3"| S1
                         </div>
                     </div>
                 </div>
-                <table>
-                    <thead>
-                        <tr><th>官方步驟</th><th>FSM 狀態名稱</th><th>關鍵動作與指示燈</th><th>轉換條件</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>Step 1</code></td><td>IDLE</td><td>GL 待機燈亮、RL 滅</td><td>原點 <code>a0&amp;b0&amp;c0</code> + <code>ST/RST</code></td></tr>
-                        <tr><td><code>Step 2 / 3'</code></td><td>DETECT_DELAY</td><td>記憶顏色 <code>s2</code> 與姿勢 <code>s1</code>，黑料觸發 RL 0.5s 閃爍，延遲 <code>T0 (3~5s)</code></td><td><code>¬s1</code> → Step 3；<code>s1</code> → Step 8</td></tr>
-                        <tr><td><code>Step 3~7</code></td><td>FLIP_SEQUENCE</td><td><code>C+(T1) → A+(a1) → R1/R2(e1/e0) → A-(a0) → C-(c0)</code></td><td>夾爪開極限 <code>c0</code> ON → Step 8</td></tr>
-                        <tr><td><code>Step 8~11</code></td><td>VACUUM_TRANSFER</td><td><code>B(b1) → D+(ps1) → B出(b0) → D-(¬ps1)</code></td><td>真空壓力消失 <code>¬ps1</code> → Step 12</td></tr>
-                        <tr><td><code>Step 12</code></td><td>CYCLE_CHECK</td><td>清除記憶；單循環回待機，連續模式監控 10s 進料</td><td>10s 內 <code>s0</code> → Step 2；逾時 → Step 1</td></tr>
-                        <tr><td><code>Step 3"~7"</code></td><td>DESIGNATED_FLIP</td><td><code>COS2</code> 左切：RL 閃爍、執行一次完整翻料動作</td><td><code>c0</code> ON → Step 1</td></tr>
-                        <tr><td><code>Step 22</code></td><td>E_STOP_HOLD</td><td>斷電停機，但維持吸盤/夾爪持料不可掉落</td><td>解除 EMS + <code>COS1</code> 左切 + <code>ST/RST</code></td></tr>
-                        <tr><td><code>Step 23~27</code></td><td>AUTO_HOMING</td><td>YL 0.5s 閃爍 ≥3s；<code>¬c0</code> 先上升復位再放爪，<code>c0</code> 回出料放吸盤</td><td>全軸回原點 + 計時 T2/T3 到達 → Step 1</td></tr>
-                    </tbody>
-                </table>
             </section>
 
-            <!-- 06. 產生流程圖 (Flowchart) -->
+            <!-- 06. Flowchart -->
             <section class="card" id="uml-06">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">06</span>產生流程圖 (Flowchart)</h2>
@@ -1123,42 +1214,42 @@ flowchart LR
                         <button class="zoom-btn" onclick="resetDiagram('z-u6')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">完整數位化呈現官方 <code>04.流程圖.png</code> 的雙大主軸（工作模式動作流程與急停復歸流程），清晰呈現所有條件分支與計時器。</p>
+                <p class="card-desc">完整數位化對照官方 <code>04.流程圖.png</code>，涵蓋工作模式三分支、Step 5 雙向 <code>e0/e1</code> 判斷與急停雙路徑無碰撞復歸。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u6" data-scale="1">
                         <div class="mermaid">
 flowchart TD
     Start(["Step 1: 系統初始 / GL亮 / RL滅"]) --> ModeSel{"COS1 選擇模式?"}
-    ModeSel -->|"左切: 復歸模式"| RstBtn{"已解除EMS 且按 ST/RST?"}
+    ModeSel -->|"左切: 復歸模式"| RstBtn{"解除EMS 且按 ST/RST?"}
     RstBtn -->|"是"| CheckC0{"夾爪已張開 (c0)?"}
-    CheckC0 -->|"否 (¬c0)"| HomeA["YL閃爍≥3s(T2): A+→a1→R1/R2→A-→a0→C-→c0"] --> DoneHome["Step 27: 機械停止 / GL亮 / YL滅"] --> Start
-    CheckC0 -->|"是 (c0)"| HomeB["YL閃爍≥3s(T3): 迴轉缸回b0 → D-真空放料(¬ps1)"] --> DoneHome
+    CheckC0 -->|"否 (¬c0)"| HomeA["YL閃≥3s(T2): A+(a1)→R1/R2→A-(a0)→C-(c0)"] --> DoneHome["Step 27: 機械停止 / GL亮 / YL滅"] --> Start
+    CheckC0 -->|"是 (c0)"| HomeB["YL閃≥3s(T3): 迴轉缸回b0 → D-放料(¬ps1)"] --> DoneHome
 
     ModeSel -->|"右切: 工作模式"| WorkReady{"原點(a0,b0,c0) &amp; ST/RST?"}
     WorkReady -->|"否"| Start
     WorkReady -->|"是"| COS2{"COS2 選擇功能?"}
-    COS2 -->|"左切: 指定翻料"| FlipOnly["Step 3&quot;~7&quot;: RL閃爍<br/>C+→A+→R1/R2→A-→C-"] --> Start
+    COS2 -->|"左切: 指定翻料"| FlipOnly["Step 3&quot;~7&quot;: RL閃爍<br/>C+(T1)→A+(a1)→讀e0/e1送R1/R2→A-(a0)→C-(c0)"] --> Start
 
     COS2 -->|"中立:單循環 / 右切:連續"| HasPart{"s0 進料感測 = ON?"}
-    HasPart -->|"是"| DelayT0["Step 2: 判別顏色(s2)與姿勢(s1)<br/>GL滅、延遲 T0 (3~5秒)"]
-    DelayT0 --> Color{"是否為黑色圓料 (¬s2)?"}
-    Color -->|"是"| BlinkRL["Step 3': RL 變更為 0.5s/0.5s 閃爍"] --> Pose{"開口朝下 (¬s1)?"}
+    HasPart -->|"是"| DelayT0["Step 2: 鎖存 s2(色) 與 s1(姿)<br/>GL滅、進料延遲 T0 (3~5s)"]
+    DelayT0 --> Color{"黑色圓料 (¬s2)?"}
+    Color -->|"是"| BlinkRL["Step 3': RL 0.5s/0.5s 閃爍"] --> Pose{"開口朝下 (¬s1)?"}
     Color -->|"否 (紅色)"| SolidRL["RL 恆亮"] --> Pose
 
-    Pose -->|"是 (朝下)"| DoFlip["Step 3~7: C+(T1)→A+(a1)→R1/R2→A-(a0)→C-(c0)"] --> Vacuum
-    Pose -->|"否 (朝上)"| Vacuum["Step 8~11: 迴轉缸B進(b1)→D+吸(ps1)→回b0→D-放(¬ps1)"]
+    Pose -->|"是 (朝下)"| DoFlip["Step 3~7: C+(T1)→A+(a1)→讀e0/e1翻180°→A-(a0)→C-(c0)"] --> Vacuum
+    Pose -->|"否 (朝上)"| Vacuum["Step 8~11: B進(b1)→D+吸(ps1)→B出(b0)→D-放(¬ps1)"]
 
-    Vacuum --> NextCheck{"Step 12: 是否為連續循環?"}
-    NextCheck -->|"否 (單一循環)"| Start
-    NextCheck -->|"是 (連續循環)"| Wait10s{"10 秒內 s0 再次進料?"}
+    Vacuum --> NextCheck{"Step 12: 連續循環?"}
+    NextCheck -->|"否"| Start
+    NextCheck -->|"是"| Wait10s{"10 秒內 s0 再次進料?"}
     Wait10s -->|"是"| DelayT0
-    Wait10s -->|"否 (逾10秒無料)"| Start
+    Wait10s -->|"否 (逾10s無料)"| Start
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 07. 產生 UML 狀態圖（UML State Diagram） -->
+            <!-- 07. UML State Diagram -->
             <section class="card" id="uml-07">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">07</span>產生 UML 狀態圖（UML State Diagram）</h2>
@@ -1168,7 +1259,7 @@ flowchart TD
                         <button class="zoom-btn" onclick="resetDiagram('z-u7')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">符合 UML 2.5 標準的複合狀態圖，清楚標示 <code>WorkingMode</code> 內的翻料與吸盤子狀態、<code>EmergencyStopHold</code> 保料機制，以及 <code>AutoHoming</code> 依 <code>c0</code> 狀態分流的安全復歸行為。</p>
+                <p class="card-desc">UML 2.5 複合狀態圖：呈現 <code>WorkingMode</code>、<code>DesignatedFlip</code>、<code>EmergencyStopHold</code> 保壓狀態與 <code>AutoHoming</code> 依 <code>c0</code> 分流之安全復歸。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u7" data-scale="1">
                         <div class="mermaid">
@@ -1182,7 +1273,7 @@ stateDiagram-v2
     state DesignatedFlip {
         [*] --> FlipRun
         FlipRun : entry / RL = Blink
-        FlipRun : do / C+ -> A+ -> R1/R2 -> A- -> C-
+        FlipRun : do / C+(T1) -> A+(a1) -> R1/R2(e0/e1) -> A-(a0) -> C-(c0)
         FlipRun --> [*] : c0_On
     }
     DesignatedFlip --> Idle : FlipCompleted
@@ -1195,22 +1286,22 @@ stateDiagram-v2
         InspectAndDelay --> Flipping : T0_Done [!M_s1]
         InspectAndDelay --> VacuumTransfer : T0_Done [M_s1]
 
-        Flipping : do / C+ -> A+(a1) -> R1/R2 -> A-(a0) -> C-(c0)
+        Flipping : do / C+(T1) -> A+(a1) -> R1/R2(e0/e1) -> A-(a0) -> C-(c0)
         Flipping --> VacuumTransfer : c0_On
 
         VacuumTransfer : do / B(b1) -> D+(ps1) -> B(b0) -> D-(!ps1)
         VacuumTransfer --> ModeCheck : VacuumReleased
 
-        ModeCheck --> InspectAndDelay : s0_DetectedWithin10s [COS2==Continuous]
+        ModeCheck --> InspectAndDelay : s0_Within10s [COS2==Continuous]
         ModeCheck --> [*] : SingleDoneOr10sTimeout
     }
 
     WorkingMode --> Idle : CycleFinished
-    WorkingMode --> EmergencyStopHold : EMS_Triggered / CutMotionKeepHold()
-    DesignatedFlip --> EmergencyStopHold : EMS_Triggered / CutMotionKeepHold()
+    WorkingMode --> EmergencyStopHold : EMS_NC_Open / CutMotionKeepHold()
+    DesignatedFlip --> EmergencyStopHold : EMS_NC_Open / CutMotionKeepHold()
 
-    EmergencyStopHold : entry / StopMotorsAndValves(), Keep(C+, D+)
-    EmergencyStopHold --> AutoHoming : RST_Pressed [!EMS && COS1==Home]
+    EmergencyStopHold : entry / StopMotion(), Keep(C+, D+)
+    EmergencyStopHold --> AutoHoming : RST_Pressed [EMS_NC_Closed && COS1==Home]
 
     state AutoHoming {
         [*] --> CheckGripper
@@ -1228,7 +1319,7 @@ stateDiagram-v2
                 </div>
             </section>
 
-            <!-- 08. 產生 UML 活動圖 (UML Activity Diagram) -->
+            <!-- 08. UML Activity Diagram -->
             <section class="card" id="uml-08">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">08</span>產生 UML 活動圖 (UML Activity Diagram)</h2>
@@ -1238,36 +1329,36 @@ stateDiagram-v2
                         <button class="zoom-btn" onclick="resetDiagram('z-u8')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">四角色泳道（操作員與實體面板 / Visual Studio 2026 C# 控制核心 / 三菱 PLC FX3U 與機丙二硬體 / FreeCAD 3D 數位孿生與 32 燈號監視器）的並行協同活動圖。</p>
+                <p class="card-desc">四泳道（操作員與實體面板 / VS 2026 C# 控制核心 / 三菱 PLC FX3U 與機丙二 / FreeCAD 3D 數位孿生與 32 綠燈 HMI）並行協同活動圖。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u8" data-scale="1">
                         <div class="mermaid">
 flowchart TB
     subgraph L1["👤 操作員 &amp; 控制面板"]
         A1(["放入紅/黑圓料至進料座"]) --> A2["切 COS1/COS2 並按 ST/RST"]
-        A9["觀察 32 燈號與 3D 排料完成"] --> A10(["結束循環"])
+        A9["檢視 32 綠燈與 3D 排料完成"] --> A10(["週期結束"])
     end
 
-    subgraph L2["💻 VS 2026 C# 控制核心"]
-        B1["確認原點 (a0,b0,c0) 與 EMS(NC)"]
-        B2["記憶 s1 姿勢與 s2 顏色並延遲 T0"]
-        B3{"是否開口朝下 (¬s1)?"}
-        B4["編排翻料指令序列 (C+→A+→R1/R2→A-→C-)"]
-        B5["編排吸盤排料序列 (B→D+→b0→D-)"]
+    subgraph L2["💻 VS 2026 C# 控制核心 (PeriodicTimer 20ms)"]
+        B1["檢核原點 (a0,b0,c0) 與 EMS(NC)"]
+        B2["鎖存 s1/s2 並延遲 T0 (3~5s)"]
+        B3{"開口朝下 (¬s1)?"}
+        B4["編排翻料 (C+→A+→讀e0/e1送R1/R2→A-→C-)"]
+        B5["編排吸盤排料 (B→D+→b0→D-)"]
         Fork{{"═══ Fork (並行分叉) ═══"}}
         Join{{"═══ Join (狀態匯合) ═══"}}
     end
 
-    subgraph L3["⚙️ 三菱 FX3U PLC &amp; 機丙二機構"]
+    subgraph L3["⚙️ 三菱 FX3U PLC &amp; 機丙二硬體"]
         C1["Serial 9600,7,E,1 接收 HEX 輸出指令"]
-        C2["驅動滑台A / 夾爪C / 馬達E / 旋臂B / 吸盤D"]
+        C2["驅動 A滑台 / C夾爪 / E馬達 / B旋臂 / D吸盤"]
         C3["回傳極限開關與 ps1 壓力狀態"]
     end
 
-    subgraph L4["🧊 FreeCAD 3D 數位孿生 &amp; 32燈號 HMI"]
-        D1["即時解析 4-Nibble 更新 32 顆綠燈"]
-        D2["同步驅動 3D 垂直滑台、夾爪翻轉與旋臂吸盤動畫"]
-        D3["同步呈現 RL/YL/GL 紅黃綠指示燈閃爍"]
+    subgraph L4["🧊 FreeCAD 3D 5軸數位孿生 &amp; 32燈號"]
+        D1["4-Nibble 解碼即時更新 32 顆綠燈"]
+        D2["同步驅動 3D 5 軸關節與圓料父子層級"]
+        D3["紀錄 bands.yaml (ps1 耗時 / 3D 偏差)"]
     end
 
     A2 --> B1 --> B2 --> B3
@@ -1281,7 +1372,7 @@ flowchart TB
                 </div>
             </section>
 
-            <!-- 09. 產生 UML 循序圖 (UML Sequence Diagram) -->
+            <!-- 09. UML Sequence Diagram -->
             <section class="card" id="uml-09">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">09</span>產生 UML 循序圖 (UML Sequence Diagram)</h2>
@@ -1291,38 +1382,38 @@ flowchart TB
                         <button class="zoom-btn" onclick="resetDiagram('z-u9')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">完整呈現「黑色圓料開口朝下」進入進料座時，從操作員啟動、C# 控制器透過 <code>Fx3uSerialDriver</code> 送出真實 HEX 封包與 FX3U 交握、執行翻料與吸盤排料、到 FreeCAD 3D 數位孿生即時渲染的時序互動。</p>
+                <p class="card-desc">完整描繪「黑色圓料開口朝下」進入進料座時，C# 控制核心與 <code>MitsubishiFx3uSerialClient</code>、真實 FX3U PLC、以及 FreeCAD 3D 數位孿生的即時交握時序。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u9" data-scale="1">
                         <div class="mermaid">
 sequenceDiagram
     autonumber
     actor Op as 操作員
-    participant HMI as C# HMI (32燈/16Y鈕)
-    participant Ctrl as MechatronicsController
-    participant FX as Fx3uSerialDriver (9600,7,E,1)
+    participant HMI as WPF HMI (32燈/16Y鈕)
+    participant Host as MechatronicsHost (20ms)
+    participant FX as MitsubishiFx3uSerialClient
     participant PLC as 三菱 PLC FX3U &amp; 機丙二
     participant Twin as FreeCAD 3D 數位孿生
 
-    Op->>HMI: 放入黑色圓料(開口朝下)並按 ST/RST
-    loop 週期輪詢 (50ms)
-        Ctrl->>FX: ReadX0ToX17Async() [02 30 30 30 38 30 30 32 03 35 44]
-        FX->>PLC: RS-232/422 HEX 讀取命令
-        PLC-->>FX: 回傳 4-Nibble ASCII HEX
-        FX-->>Ctrl: IoInputs (s0=1, s1=0, s2=0, EMS=1)
-        Ctrl-->>HMI: 更新 32 顆 X/Y 綠燈狀態
+    Op->>HMI: 放入黑料(朝下)並按 ST/RST
+    loop 每 20ms PeriodicTimer 掃描
+        Host->>FX: ReadInputsAsync() [02 30 30 30 38 30 30 32 03 35 44]
+        FX->>PLC: RS-232/422 (9600,7,E,1) HEX 命令
+        PLC-->>FX: 回傳 4-Nibble ASCII HEX + Checksum
+        FX-->>Host: IoInputs (s0=1, s1=0, s2=0, EMS_NC=1)
+        Host-->>HMI: 更新 32 顆 X/Y 綠燈狀態
 
-        alt EMS 觸發 (X17 == false)
-            Ctrl->>FX: WriteEmergencyHoldAsync(keep C+/D+)
-            FX->>PLC: 停止馬達與移動閥、維持保料
-            Ctrl-->>Twin: 鎖定 3D 姿態並顯示 EMS 警報
+        alt EMS_NC == FALSE (觸發急停)
+            Host->>FX: WriteOutputsAsync(EmergencyHold: 維持 C+/D+)
+            FX->>PLC: 停止馬達與移動閥、保壓不掉料
+            Host-->>Twin: 鎖定 3D 5 軸並顯示 EMS 警報
         else 正常運轉 (黑料朝下)
-            Ctrl->>Ctrl: Step 3': 設定 RL 0.5s 閃爍, 延遲 T0(3~5s)
-            Ctrl->>FX: 依序執行翻料 (C+ → A+ → R1/R2 → A- → C-)
-            FX->>PLC: 發送 Y3/Y0/Y6/Y1/Y4 HEX 封包
-            Ctrl->>FX: 依序執行排料 (B進 → D+吸 → B出 → D-放)
-            FX->>PLC: 發送 Y2/Y5/Y10 HEX 封包
-            Ctrl-->>Twin: UpdateKinematics(A高度, B角度, C開合, D真空, E轉角)
+            Host->>Host: Step 3': RL 0.5s 閃爍, 延遲 T0(3~5s)
+            Host->>FX: 翻料 (C+ → A+ → 讀e0/e1送R1/R2 → A- → C-)
+            FX->>PLC: 下發 Y3/Y0/Y6或Y7/Y1/Y4 HEX 封包
+            Host->>FX: 排料 (B進 → D+吸 → B出 → D-放)
+            FX->>PLC: 下發 Y2/Y5/Y10 HEX 封包
+            Host-->>Twin: Update5Axes(A:0~120mm, B:90°, C, D:ps1, E:180°)
         end
     end
                         </div>
@@ -1330,7 +1421,7 @@ sequenceDiagram
                 </div>
             </section>
 
-            <!-- 10. 產生 UML 類別圖 (UML Class Diagram) -->
+            <!-- 10. UML Class Diagram -->
             <section class="card" id="uml-10">
                 <div class="card-header">
                     <h2 class="card-title"><span class="num-badge">10</span>產生 UML 類別圖 (UML Class Diagram)</h2>
@@ -1340,97 +1431,99 @@ sequenceDiagram
                         <button class="zoom-btn" onclick="resetDiagram('z-u10')">重設 ↺</button>
                     </div>
                 </div>
-                <p class="card-desc">Visual Studio 2026 C# 完整物件導向設計：獨立封裝 <code>Fx3uSerialDriver</code> 與 <code>Fx3uProtocolCodec</code> 實作 <code>IIoDriver</code>，搭配 <code>SimulatedIoDriver</code>、<code>FsmEngine</code>、<code>SafetyInterlock</code>、<code>HmiPanelViewModel</code>（32 燈 + 16 強制 Y 按鈕）與 <code>DigitalTwin3DEngine</code>（載入 FreeCAD STEP 模型）。</p>
+                <p class="card-desc">Visual Studio 2026 (<code>MechatronicsC2.slnx</code>) 完整四層物件導向類別圖：精準對應 <code>IIoAdapter</code>、<code>MitsubishiFx3uSerialClient</code>、<code>Fx3uProtocolCodec</code>、<code>VirtualTwinIoAdapter</code>、<code>C2StepSequenceFsm</code>、<code>C2SafetyInterlockGuard</code> 與 <code>FreeCadTwinRenderer</code>。</p>
                 <div class="diagram-box">
                     <div class="diagram-inner" id="z-u10" data-scale="1">
                         <div class="mermaid">
 classDiagram
-    class IIoDriver {
+    class IIoAdapter {
         &lt;&lt;interface&gt;&gt;
-        +ReadX0ToX17Async() Task~IoInputs~
-        +ReadY0ToY17Async() Task~IoOutputs~
-        +ForceYAsync(yOctalAddr: int, isOn: bool) Task
-        +WriteOutputsAsync(outputs: IoOutputs) Task
+        +IsRealHardware bool
+        +ReadInputsAsync(ct) Task~IoInputs~
+        +ReadOutputsAsync(ct) Task~IoOutputs~
+        +ForceOutputAsync(yOctal, isOn, ct) Task
+        +WriteOutputsAsync(outputs, ct) Task
     }
 
-    class Fx3uSerialDriver {
+    class MitsubishiFx3uSerialClient {
         -SerialPort _port
         -Fx3uProtocolCodec _codec
-        +Fx3uSerialDriver(portName: string)
-        +ReadX0ToX17Async() Task~IoInputs~
-        +ReadY0ToY17Async() Task~IoOutputs~
-        +ForceYAsync(yOctalAddr: int, isOn: bool) Task
-        +WriteOutputsAsync(outputs: IoOutputs) Task
+        +IsRealHardware bool
+        +MitsubishiFx3uSerialClient(portName: string)
+        +ReadInputsAsync(ct) Task~IoInputs~
+        +ReadOutputsAsync(ct) Task~IoOutputs~
+        +ForceOutputAsync(yOctal, isOn, ct) Task
+        +WriteOutputsAsync(outputs, ct) Task
     }
 
     class Fx3uProtocolCodec {
         +BuildReadXFrame() byte[]
         +BuildReadYFrame() byte[]
-        +BuildForceYFrame(yOctalAddr: int, isOn: bool) byte[]
-        +Decode4Nibbles(rxFrame: byte[]) bool[]
+        +BuildForceYFrame(yOctal: int, isOn: bool) byte[]
+        +TryValidateChecksum(rx: byte[]) bool
+        +DecodeFx3uBits(rx: byte[]) bool[]
     }
 
-    class SimulatedIoDriver {
-        -double _slideAHeight
-        -double _armBAngle
-        -double _motorEAngle
+    class VirtualTwinIoAdapter {
+        -double _axisAMm
+        -double _axisBDeg
+        -double _axisEDeg
+        +IsRealHardware bool
         +InjectWorkpiece(isRed: bool, isOpenUp: bool) void
-        +ReadX0ToX17Async() Task~IoInputs~
-        +ReadY0ToY17Async() Task~IoOutputs~
-        +ForceYAsync(yOctalAddr: int, isOn: bool) Task
-        +WriteOutputsAsync(outputs: IoOutputs) Task
+        +ReadInputsAsync(ct) Task~IoInputs~
+        +ReadOutputsAsync(ct) Task~IoOutputs~
+        +ForceOutputAsync(yOctal, isOn, ct) Task
+        +WriteOutputsAsync(outputs, ct) Task
     }
 
-    class MechatronicsController {
-        -IIoDriver _driver
-        -FsmEngine _fsm
-        -SafetyInterlock _safety
-        -DigitalTwin3DEngine _twin3D
-        +RunLoopAsync(ct: CancellationToken) Task
-        +ToggleManualYAsync(yOctalAddr: int) Task
+    class MechatronicsHost {
+        -IIoAdapter _io
+        -C2StepSequenceFsm _fsm
+        -C2SafetyInterlockGuard _guard
+        -FreeCadTwinRenderer _twin3D
+        -PeriodicTimer _scanTimer
+        +RunPeriodicLoopAsync(ct) Task
+        +ToggleManualYAsync(yOctal: int) Task
     }
 
-    class FsmEngine {
+    class C2StepSequenceFsm {
         +C2Step CurrentStep
-        +bool IsBlackPartLatched
+        +bool IsBlackLatched
         +bool IsOpenUpLatched
         +Step(inputs: IoInputs, dt: TimeSpan) IoOutputs
-        +ForceState(step: C2Step) void
+        +ForceTransition(step: C2Step) void
     }
 
-    class SafetyInterlock {
+    class C2SafetyInterlockGuard {
         +IsEmsTriggered(inputs: IoInputs) bool
         +IsAtMechanicalOrigin(inputs: IoInputs) bool
-        +BuildEmergencyHoldOutput(currentY: IoOutputs) IoOutputs
+        +BuildEmergencyHoldOutputs(currentY: IoOutputs) IoOutputs
         +VerifyNoDualCoilConflict(targetY: IoOutputs) IoOutputs
     }
 
     class HmiPanelViewModel {
         +bool[] LedXStates
         +bool[] LedYStates
-        +ToggleYCommand(yOctalAddr: int) void
-        +Update32Leds(x: IoInputs, y: IoOutputs) void
+        +ToggleYCommand(yOctal: int) void
+        +Update32GreenLeds(x: IoInputs, y: IoOutputs) void
     }
 
-    class DigitalTwin3DEngine {
+    class FreeCadTwinRenderer {
         +string StepModelPath
-        +LoadModel(path: string) void
-        +UpdateKinematics(x: IoInputs, y: IoOutputs) void
+        +LoadStepModel(path: string) void
+        +Update5Axes(x: IoInputs, y: IoOutputs) void
     }
 
-    IIoDriver <|.. Fx3uSerialDriver : implements
-    IIoDriver <|.. SimulatedIoDriver : implements
-    Fx3uSerialDriver *-- Fx3uProtocolCodec : uses
-    MechatronicsController o-- IIoDriver : controls
-    MechatronicsController *-- FsmEngine : owns
-    MechatronicsController *-- SafetyInterlock : enforces
-    MechatronicsController o-- DigitalTwin3DEngine : syncs 3D
-    HmiPanelViewModel --> MechatronicsController : binds
+    IIoAdapter <|.. MitsubishiFx3uSerialClient : implements
+    IIoAdapter <|.. VirtualTwinIoAdapter : implements
+    MitsubishiFx3uSerialClient *-- Fx3uProtocolCodec : uses
+    MechatronicsHost o-- IIoAdapter : controls
+    MechatronicsHost *-- C2StepSequenceFsm : owns
+    MechatronicsHost *-- C2SafetyInterlockGuard : enforces
+    MechatronicsHost o-- FreeCadTwinRenderer : syncs 5-axis 3D
+    HmiPanelViewModel --> MechatronicsHost : binds
                         </div>
                     </div>
-                </div>
-                <div class="callout callout-success">
-                    <strong>完整銜接 FreeCAD + FX3U + VS 2026：</strong> 本頁的 32 點 I/O、FX3U Serial HEX 通訊協定、官方 SFC 步驟 1~27 與 10 大 UML 均已 100% 對齊 <code>D:\00000.知識\0.機丙\機丙二</code> 原始工程需求，可直接作為 Visual Studio 2026 AI Coding Agent 的 <code>specs/</code> 藍圖自動生成可執行專案！
                 </div>
             </section>
         </main>
@@ -1499,7 +1592,7 @@ classDiagram
         function resetDiagram(id) {
             const el = document.getElementById(id);
             el.setAttribute('data-scale', '1');
-            el.style.transform = 'scale(1)';
+            el.style.transform = `scale(1)`;
         }
 
         function openLightbox(src) {
