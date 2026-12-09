@@ -494,6 +494,9 @@
       <a class="toc-link" href="#map-03">對應 03 • Day 3 + Day 4 (Skill + Ho…</a>
       <a class="toc-link" href="#uml-04">04 產生 Call Graph（函式呼叫圖）</a>
       <a class="toc-link" href="#uml-08">08 產生 UML 活動圖 (UML Activity Diagr…</a>
+    
+      <div class="toc-group">跨領域遷移應用</div>
+      <a class="toc-link" href="#apply-elsewhere">🌍 套用到其他領域與專案</a>
     </aside>
 
     <main class="main-content">
@@ -1429,6 +1432,98 @@ if ($ToolTarget -match "Tests" -and $env:BUGFIX_MODE -eq "1") {
               <circle cx="1024" cy="82" r="7" fill="#0f172a"/>
             </svg>
           </div>
+        </div>
+      </section>
+
+
+      <!-- 跨領域遷移與其他專案套用實戰指南 -->
+      <section class="section" id="apply-elsewhere" style="border-top:4px solid #059669;">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">🌍 Day 03 跨領域遷移</span> 如何把 Day 3（Agent Skills / Progressive Disclosure / DAG）套用到別的專案？</div>
+            <div class="sec-sub">將團隊多年累積的領域 SOP、踩坑經驗與工作流，打包成跨專案可攜的 SKILL.md 技能庫與 DAG 管線。</div>
+          </div>
+          <a class="sub-day-pill" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到頂部</a>
+        </div>
+
+        <div class="svg-box" data-zoom="transfer-day03">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('transfer-day03',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('transfer-day03',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('transfer-day03')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1100 225" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1100" height="225" fill="#f8fafc"/>
+              <text x="550" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🌍 跨領域遷移實戰流程：如何把 Day 3（Agent Skills / Progressive Disclosure / DAG）套用到別的專案？</text>
+              <path d="M 955 74 L 955 44 L 145 44 L 145 69" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="270" y="33" width="560" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="550" y="47" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">🔄 每次團隊遇到重複性失誤，就用 Path B 結晶成 1 條 Skill 規則 + 1 題 Trigger 評測，團隊能力持續複利</text>
+              <g>
+                <rect x="24" y="74" width="242" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="74" width="242" height="24" rx="8" fill="#2563eb"/>
+                <text x="145" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. 盤點重複 SOP</text>
+                <text x="145" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Path A + Path B</text>
+                <text x="145" y="144" text-anchor="middle" font-size="10" fill="#334155">舊手冊 + 除錯結晶</text>
+                <text x="145" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563eb">抽離成獨立資料夾</text>
+              </g>
+              <line x1="266" y1="128" x2="290" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="294" y="74" width="242" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="294" y="74" width="242" height="24" rx="8" fill="#7c3aed"/>
+                <text x="415" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. 漸進式封裝</text>
+                <text x="415" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">YAML→Body→Scripts</text>
+                <text x="415" y="144" text-anchor="middle" font-size="10" fill="#334155">精準 Trigger 描述</text>
+                <text x="415" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">按需載入省 Token</text>
+              </g>
+              <line x1="536" y1="128" x2="560" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="564" y="74" width="242" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="564" y="74" width="242" height="24" rx="8" fill="#059669"/>
+                <text x="685" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. 軟硬雙防護</text>
+                <text x="685" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Skill 軟 + Hook 硬</text>
+                <text x="685" y="144" text-anchor="middle" font-size="10" fill="#334155">紅線交給 PreToolUse</text>
+                <text x="685" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#059669">Exit 2 物理阻斷</text>
+              </g>
+              <line x1="806" y1="128" x2="830" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="834" y="74" width="242" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="834" y="74" width="242" height="24" rx="8" fill="#d97706"/>
+                <text x="955" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4. DAG 組合</text>
+                <text x="955" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">串聯多技能工作流</text>
+                <text x="955" y="144" text-anchor="middle" font-size="10" fill="#334155">依角色打包 Profile</text>
+                <text x="955" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#d97706">Read→Draft→Act</text>
+              </g>
+              <rect x="24" y="192" width="1052" height="24" rx="8" fill="#0f172a"/>
+              <text x="550" y="208" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4ade80">💡 核心心法：只替換「領域介面、規格表與沙箱」，整套 5-Day AI Agents 工程骨架 100% 跨專案複用！</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;border-top:3px solid #059669;">
+            <h4 style="color:#059669;">📊 資料工程與雲端 ETL 團隊</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">將資料清洗規範、BigQuery 分區規則與命名標準封裝成技能庫。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>漸進式載入</strong>：只在編輯 SQL/Dataform 時載入 <code>bigquery-cost-guard/SKILL.md</code>，避免塞爆 Context。</li><li><strong>Hook 硬門禁</strong>：攔截未加 <code>WHERE</code> 條件的 <code>DELETE</code> 或 <code>DROP TABLE</code> 指令。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #d97706;">
+            <h4 style="color:#d97706;">🏥 醫療 / 法律 / 資安合規審查</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">把資深專家的審查清單轉化為可版本控管的垂直領域技能。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>Read → Draft → Act</strong>：先唯讀病歷/合約 → 產出結構化審查草稿 → 由醫師/律師最終簽署生效。</li><li><strong>消除 Skill Smells</strong>：定期精簡過長條文，把確定性格式檢查外包給腳本。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;background:var(--bg-item,#f8fafc);border-left:4px solid #2563eb;">
+          <h4>✅ 5 分鐘快速遷移到你下一個專案的行動清單</h4>
+          <ul style="font-size:13px;line-height:1.7;">
+            <li><strong>挑 1 個團隊每週重複做 3 次以上的流程</strong>（例如建立新 API、部署檢查、資料庫遷移），花 30 分鐘寫成第一個 <code>SKILL.md</code>。</li>
+            <li><strong>測正向與負向觸發</strong>：確認該觸發時 100% 載入、無關任務時 0% 誤載入。</li>
+            <li><strong>把絕對不能違反的紅線寫成 Hook</strong>：例如禁止修改遷移檔、禁止提交金鑰、禁止改測試考卷。</li>
+          </ul>
         </div>
       </section>
 

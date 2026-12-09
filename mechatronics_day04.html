@@ -494,6 +494,9 @@
       <a class="toc-link" href="#map-08">對應 08 • Day 4 (30 題 Continuous Ev…</a>
       <a class="toc-link" href="#map-10">對應 10 • Day 4 (bands.yaml 監控閉環) b…</a>
       <a class="toc-link" href="#uml-05">05 產生有限狀態機（Finite-State Machine, …</a>
+    
+      <div class="toc-group">跨領域遷移應用</div>
+      <a class="toc-link" href="#apply-elsewhere">🌍 套用到其他領域與專案</a>
     </aside>
 
     <main class="main-content">
@@ -1394,6 +1397,98 @@ monitors:
               <text x="430" y="294" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">S27 回原點完成 → GL 亮、YL 滅，回 S1_IDLE</text>
             </svg>
           </div>
+        </div>
+      </section>
+
+
+      <!-- 跨領域遷移與其他專案套用實戰指南 -->
+      <section class="section" id="apply-elsewhere" style="border-top:4px solid #059669;">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">🌍 Day 04 跨領域遷移</span> 如何把 Day 4（7-Pillar Security / Sandbox / Evals / bands.yaml）套用到別的專案？</div>
+            <div class="sec-sub">無論開發金融、醫療、雲端維運或任何高風險 AI 應用，都能直接複製這套「沙箱 + 最小權限 + 30 題 Evals + 健康斷路器」安全架構。</div>
+          </div>
+          <a class="sub-day-pill" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到頂部</a>
+        </div>
+
+        <div class="svg-box" data-zoom="transfer-day04">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('transfer-day04',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('transfer-day04',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('transfer-day04')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1100 225" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1100" height="225" fill="#f8fafc"/>
+              <text x="550" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🌍 跨領域遷移實戰流程：如何把 Day 4（7-Pillar Security / Sandbox / Evals / bands.yaml）套用到別的專案？</text>
+              <path d="M 955 74 L 955 44 L 145 44 L 145 69" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="270" y="33" width="560" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="550" y="47" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">🔄 把每一次線上事故永久轉化為新的 Eval 題目與斷路器門檻，讓系統具備「越打越強」的免疫機制</text>
+              <g>
+                <rect x="24" y="74" width="242" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="74" width="242" height="24" rx="8" fill="#2563eb"/>
+                <text x="145" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. 隔離沙箱</text>
+                <text x="145" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">用後即毀測試環境</text>
+                <text x="145" y="144" text-anchor="middle" font-size="10" fill="#334155">gVisor / Docker / Mock</text>
+                <text x="145" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563eb">鎖定套件白名單</text>
+              </g>
+              <line x1="266" y1="128" x2="290" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="294" y="74" width="242" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="294" y="74" width="242" height="24" rx="8" fill="#7c3aed"/>
+                <text x="415" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. 最小權限</text>
+                <text x="415" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">Zero Ambient Authority</text>
+                <text x="415" y="144" text-anchor="middle" font-size="10" fill="#334155">JIT 短期憑證</text>
+                <text x="415" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">高危動作必經人類確認</text>
+              </g>
+              <line x1="536" y1="128" x2="560" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="564" y="74" width="242" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="564" y="74" width="242" height="24" rx="8" fill="#059669"/>
+                <text x="685" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. 紅藍綠演練</text>
+                <text x="685" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">主動故障與攻擊注入</text>
+                <text x="685" y="144" text-anchor="middle" font-size="10" fill="#334155">互鎖攔截 + 小批修補</text>
+                <text x="685" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#059669">驗證極端邊界不崩潰</text>
+              </g>
+              <line x1="806" y1="128" x2="830" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="834" y="74" width="242" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="834" y="74" width="242" height="24" rx="8" fill="#d97706"/>
+                <text x="955" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4. 評測與斷路</text>
+                <text x="955" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">30 題 CI Evals ≥95%</text>
+                <text x="955" y="144" text-anchor="middle" font-size="10" fill="#334155">bands.yaml 實時觀測</text>
+                <text x="955" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#d97706">越界熔斷 + 5-Whys</text>
+              </g>
+              <rect x="24" y="192" width="1052" height="24" rx="8" fill="#0f172a"/>
+              <text x="550" y="208" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4ade80">💡 核心心法：只替換「領域介面、規格表與沙箱」，整套 5-Day AI Agents 工程骨架 100% 跨專案複用！</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;border-top:3px solid #e11d48;">
+            <h4 style="color:#e11d48;">💳 金融支付與交易風控系統</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">把「EMS 急停不掉料」轉化為「交易異常絕不重複扣款或資金蒸發」。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>沙箱與紅隊</strong>：在隔離環境主動注入網路超時、重複回調與畸形封包，驗證冪等鎖 100% 攔截。</li><li><strong>bands.yaml 斷路器</strong>：監測失敗率與異常大額筆數，越界秒級熔斷並通知風控團隊。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #2563eb;">
+            <h4 style="color:#2563eb;">☁️ 雲端維運與 AIOps 自動排錯</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">讓 AI 協助排查 Kubernetes / GCP 故障，但絕不允許未授權刪除叢集或資料庫。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>JIT 權限降級</strong>：排錯期只給唯讀 Logging/Metrics 權限；執行重啟或回滾前必須由 SRE 確認 Vibe Diff。</li><li><strong>30 題歷史事故庫</strong>：把過去一年真實線上故障打包成 Eval 題庫，驗證 Agent 診斷準確率 ≥95%。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;background:var(--bg-item,#f8fafc);border-left:4px solid #2563eb;">
+          <h4>✅ 5 分鐘快速遷移到你下一個專案的行動清單</h4>
+          <ul style="font-size:13px;line-height:1.7;">
+            <li><strong>盤點專案的 3 個「絕對不能發生」災難</strong>（如刪庫、扣錯款、撞機、洩密），為每一個寫出對應的自動化測試與硬性門禁。</li>
+            <li><strong>建立 <code>bands.yaml</code></strong>：挑出 3~4 個最能反映系統健康的關鍵延遲/錯誤率指標，設定越界警報。</li>
+            <li><strong>落實事故轉 Eval 文化</strong>：每次修完嚴重 Bug 後，強制補上對應回歸測試才算結案。</li>
+          </ul>
         </div>
       </section>
 

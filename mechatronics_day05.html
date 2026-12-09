@@ -494,6 +494,9 @@
       <a class="toc-link" href="#uml-06">06 產生流程圖 (Detailed Decision Flowc…</a>
       <a class="toc-link" href="#uml-07">07 產生 UML 狀態圖（UML State Diagram）</a>
       <a class="toc-link" href="#uml-10">10 產生 UML 類別圖 (UML Class Diagram)</a>
+    
+      <div class="toc-group">跨領域遷移應用</div>
+      <a class="toc-link" href="#apply-elsewhere">🌍 套用到其他領域與專案</a>
     </aside>
 
     <main class="main-content">
@@ -1426,6 +1429,98 @@ echo "APPROVED by Instructor=$INSTRUCTOR_APPROVAL_ID, Engineer=$ENGINEER_APPROVA
               <line x1="1014" y1="315" x2="1014" y2="348" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ma)"/>
             </svg>
           </div>
+        </div>
+      </section>
+
+
+      <!-- 跨領域遷移與其他專案套用實戰指南 -->
+      <section class="section" id="apply-elsewhere" style="border-top:4px solid #059669;">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">🌍 Day 05 跨領域遷移</span> 如何把 Day 5（Spec-First SDD / BDD / REVIEW.md / Zero-Trust）套用到別的專案？</div>
+            <div class="sec-sub">將「規格先行 + Gherkin 驗收 + 三通道審查 + 零信任發佈鎖」全面應用於任何企業生產級軟體開發。</div>
+          </div>
+          <a class="sub-day-pill" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到頂部</a>
+        </div>
+
+        <div class="svg-box" data-zoom="transfer-day05">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('transfer-day05',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('transfer-day05',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('transfer-day05')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1100 225" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1100" height="225" fill="#f8fafc"/>
+              <text x="550" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🌍 跨領域遷移實戰流程：如何把 Day 5（Spec-First SDD / BDD / REVIEW.md / Zero-Trust）套用到別的專案？</text>
+              <path d="M 955 74 L 955 44 L 145 44 L 145 69" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="270" y="33" width="560" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="550" y="47" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">🔄 需求變更時「只改 specs/ → 跑 BDD 紅燈 → AI 更新實作 → 三通道審查 → 雙人放行」，實現永續演進</text>
+              <g>
+                <rect x="24" y="74" width="242" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="74" width="242" height="24" rx="8" fill="#2563eb"/>
+                <text x="145" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. Spec-First</text>
+                <text x="145" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">先寫 spec.md 真值表</text>
+                <text x="145" y="144" text-anchor="middle" font-size="10" fill="#334155">程式碼可隨時重建</text>
+                <text x="145" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563eb">規格是唯一真理</text>
+              </g>
+              <line x1="266" y1="128" x2="290" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="294" y="74" width="242" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="294" y="74" width="242" height="24" rx="8" fill="#7c3aed"/>
+                <text x="415" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. BDD 守門</text>
+                <text x="415" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">Given / When / Then</text>
+                <text x="415" y="144" text-anchor="middle" font-size="10" fill="#334155">消除自然語言歧義</text>
+                <text x="415" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">規格直接變自動測試</text>
+              </g>
+              <line x1="536" y1="128" x2="560" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="564" y="74" width="242" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="564" y="74" width="242" height="24" rx="8" fill="#059669"/>
+                <text x="685" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. 三通道審查</text>
+                <text x="685" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">REVIEW.md 憲章</text>
+                <text x="685" y="144" text-anchor="middle" font-size="10" fill="#334155">Bugs/Safety/Compliance</text>
+                <text x="685" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#059669">限制最多 5 個 Nits</text>
+              </g>
+              <line x1="806" y1="128" x2="830" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="834" y="74" width="242" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="834" y="74" width="242" height="24" rx="8" fill="#d97706"/>
+                <text x="955" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4. 零信任發佈</text>
+                <text x="955" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">HITL + Policy Server</text>
+                <text x="955" y="144" text-anchor="middle" font-size="10" fill="#334155">雙人簽核上線鎖</text>
+                <text x="955" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#d97706">乾淨上下文獨立驗收</text>
+              </g>
+              <rect x="24" y="192" width="1052" height="24" rx="8" fill="#0f172a"/>
+              <text x="550" y="208" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4ade80">💡 核心心法：只替換「領域介面、規格表與沙箱」，整套 5-Day AI Agents 工程骨架 100% 跨專案複用！</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;border-top:3px solid #7c3aed;">
+            <h4 style="color:#7c3aed;">🏢 企業核心系統現代化 / 舊系統重構</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">面對數十萬行老舊 Cobol / Java / .NET 系統，以規格驅動安全翻新。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>規格逆向萃取</strong>：先讓 AI 讀取舊碼產出決策真值表、Gherkin BDD 與 10 大 UML，經領域專家簽核後再重寫新架構。</li><li><strong>零回歸保證</strong>：新舊系統並行跑同一套 BDD 驗收腳本，100% 一致才切換流量。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #059669;">
+            <h4 style="color:#059669;">🚀 跨團隊微服務與大型產品研發</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">統一前端、後端、QA 與維運團隊的協作語言，消除溝通落差。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>4 層指令治理</strong>：公司安全規範 → 團隊架構憲章 → 模組 Skill → 單一 Ticket 規格，全公司一致對齊。</li><li><strong>審查代理減負</strong>：<code>REVIEW.md</code> 先抓出 80% 邊界 Bug 與合規問題，資深工程師專注設計審查。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;background:var(--bg-item,#f8fafc);border-left:4px solid #2563eb;">
+          <h4>✅ 5 分鐘快速遷移到你下一個專案的行動清單</h4>
+          <ul style="font-size:13px;line-height:1.7;">
+            <li><strong>在專案根目錄建立 <code>specs/</code> 資料夾</strong>：下一個新功能先寫完真值表與 3 個 Gherkin <code>Scenario</code> 再請 AI 寫程式。</li>
+            <li><strong>新增 <code>REVIEW.md</code></strong>：明訂 3 個必查維度（Bugs / Security / Compliance）與最多 5 個排版建議上限。</li>
+            <li><strong>加上發佈前雙檢門禁</strong>：所有正式環境發佈必經自動化測試全綠 + 具名人類核准（HITL）。</li>
+          </ul>
         </div>
       </section>
 

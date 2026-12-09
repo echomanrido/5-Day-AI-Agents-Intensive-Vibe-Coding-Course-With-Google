@@ -495,6 +495,9 @@
       <a class="toc-link" href="#map-01">對應 01 • Day 1 (新世代 SDLC) PLC 邏輯轉 …</a>
       <a class="toc-link" href="#map-04">對應 04 • Day 1 + Day 5 (意圖捕獲 inten…</a>
       <a class="toc-link" href="#map-12">對應 12 • Day 1 + Day 5 (70/30 與 4 …</a>
+    
+      <div class="toc-group">跨領域遷移應用</div>
+      <a class="toc-link" href="#apply-elsewhere">🌍 套用到其他領域與專案</a>
     </aside>
 
     <main class="main-content">
@@ -1413,6 +1416,98 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+
+      <!-- 跨領域遷移與其他專案套用實戰指南 -->
+      <section class="section" id="apply-elsewhere" style="border-top:4px solid #059669;">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">🌍 Day 01 跨領域遷移</span> 如何把 Day 1（New SDLC / Intent / Harness / Factory Model）套用到別的專案？</div>
+            <div class="sec-sub">把機丙二的「虛實解耦 + intent.md + Harness 治具 + 70/30 乾跑」模式直接複製到任何軟體或硬體整合專案。</div>
+          </div>
+          <a class="sub-day-pill" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到頂部</a>
+        </div>
+
+        <div class="svg-box" data-zoom="transfer-day01">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('transfer-day01',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('transfer-day01',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('transfer-day01')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1100 225" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1100" height="225" fill="#f8fafc"/>
+              <text x="550" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🌍 跨領域遷移實戰流程：如何把 Day 1（New SDLC / Intent / Harness / Factory Model）套用到別的專案？</text>
+              <path d="M 955 74 L 955 44 L 145 44 L 145 69" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="270" y="33" width="560" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="550" y="47" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">🔄 任何領域只要先把「外部依賴抽離成介面 + 建置本地 Harness」，就能讓 AI 從隨性寫碼升級為穩定工廠</text>
+              <g>
+                <rect x="24" y="74" width="242" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="74" width="242" height="24" rx="8" fill="#2563eb"/>
+                <text x="145" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. 意圖結構化</text>
+                <text x="145" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">先寫 intent.md</text>
+                <text x="145" y="144" text-anchor="middle" font-size="10" fill="#334155">訪談真實使用者</text>
+                <text x="145" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563eb">釐清 3 大隱藏邊界</text>
+              </g>
+              <line x1="266" y1="128" x2="290" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="294" y="74" width="242" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="294" y="74" width="242" height="24" rx="8" fill="#7c3aed"/>
+                <text x="415" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. 四層工廠</text>
+                <text x="415" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">解耦 Core 與外部</text>
+                <text x="415" y="144" text-anchor="middle" font-size="10" fill="#334155">Core 零 UI 零外部</text>
+                <text x="415" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">讓 AI 秒級重跑驗證</text>
+              </g>
+              <line x1="536" y1="128" x2="560" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="564" y="74" width="242" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="564" y="74" width="242" height="24" rx="8" fill="#059669"/>
+                <text x="685" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. Harness 治具</text>
+                <text x="685" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">建置無頭模擬器</text>
+                <text x="685" y="144" text-anchor="middle" font-size="10" fill="#334155">單一 build/test 指令</text>
+                <text x="685" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#059669">提供確定性紅綠燈</text>
+              </g>
+              <line x1="806" y1="128" x2="830" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="834" y="74" width="242" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="834" y="74" width="242" height="24" rx="8" fill="#d97706"/>
+                <text x="955" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4. 70/30 分階段</text>
+                <text x="955" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">沙箱→預發→正式</text>
+                <text x="955" y="144" text-anchor="middle" font-size="10" fill="#334155">AI 寫 70% 樣板測試</text>
+                <text x="955" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#d97706">人類把關最後 30%</text>
+              </g>
+              <rect x="24" y="192" width="1052" height="24" rx="8" fill="#0f172a"/>
+              <text x="550" y="208" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4ade80">💡 核心心法：只替換「領域介面、規格表與沙箱」，整套 5-Day AI Agents 工程骨架 100% 跨專案複用！</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;border-top:3px solid #2563eb;">
+            <h4 style="color:#2563eb;">🔍 AOI 光學瑕疵檢測系統</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">把「氣壓機台 + FX3U」替換為「工業相機 + GPU 推論模型」。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>Harness 治具</strong>：用 <code>MockCameraAdapter</code> 餵入標準良/不良品圖庫，免接實體相機即可跑完整測試。</li><li><strong>70/30 分工</strong>：AI 寫影像前處理與 UI 統計，人類工程師調校光源角度與誤殺率門檻。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #059669;">
+            <h4 style="color:#059669;">📦 企業電商 / 倉儲訂單系統</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">把「機丙二動作規格」替換為「庫存扣減、退貨與發票開立規則」。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>意圖釐清</strong>：先透過詰問釐清「併發搶購防超賣」與「退款冪等性」並寫入 <code>intent.md</code> 經 PM 簽核。</li><li><strong>分階段上線</strong>：沙箱測試 → 影子流量 (Shadow Traffic) → 5% 金絲雀發佈 → 全量上線。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;background:var(--bg-item,#f8fafc);border-left:4px solid #2563eb;">
+          <h4>✅ 5 分鐘快速遷移到你下一個專案的行動清單</h4>
+          <ul style="font-size:13px;line-height:1.7;">
+            <li><strong>建立專案四層目錄</strong>：<code>Core</code>（純業務規則）、<code>Adapters</code>（外部整合）、<code>App/UI</code>（介面）、<code>Tests</code>（自動化治具）。</li>
+            <li><strong>設定單一驗證指令</strong>：確保在任何專案（C#/Python/Node.js）都能用一條指令回傳 Exit 0 或非零錯誤碼。</li>
+            <li><strong>明訂 70/30 權責</strong>：列出哪些高風險決策（資安、金流、工安）必須保留給人類簽核。</li>
+          </ul>
         </div>
       </section>
 

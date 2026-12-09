@@ -467,6 +467,9 @@
       <a class="toc-link" href="#uml-08">08. UML 活動圖 (Activity Diagram)</a>
       <a class="toc-link" href="#uml-09">09. UML 循序圖 (Sequence Diagram)</a>
       <a class="toc-link" href="#uml-10">10. UML 類別圖 (Class Diagram)</a>
+    
+      <div class="toc-group">跨領域遷移應用</div>
+      <a class="toc-link" href="#apply-elsewhere">🌍 套用到其他領域與專案</a>
     </aside>
 
     <main class="main-content">
@@ -2998,6 +3001,121 @@ END LOOP</pre>
               <line x1="1014" y1="315" x2="1014" y2="348" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ma)"/>
             </svg>
           </div>
+        </div>
+      </section>
+    
+      <!-- 跨領域遷移與其他專案套用實戰指南 -->
+      <section class="section" id="apply-elsewhere" style="border-top:4px solid #059669;">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">🌍 跨領域遷移總指南</span> 如果要應用到別的地方，如何完整複製這套 5-Day AI Agents 工程架構？</div>
+            <div class="sec-sub">無論是其他自動化機台、智慧醫療/金融系統、AIoT 邊緣裝置，或全端 SaaS / 資料管線，只需替換「領域介面、規格與沙箱」，整套五日方法論皆可無縫遷移！</div>
+          </div>
+          <a class="sub-day-pill" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到頂部</a>
+        </div>
+
+        <div class="svg-box" data-zoom="transfer-hub">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('transfer-hub',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('transfer-hub',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('transfer-hub')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1110 225" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1110" height="225" fill="#f8fafc"/>
+              <text x="555" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🌍 跨領域遷移實戰流程：如果要應用到別的地方，如何完整複製這套 5-Day AI Agents 工程架構？</text>
+              <path d="M 991 74 L 991 44 L 119 44 L 119 69" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="275" y="33" width="560" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="555" y="47" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">🔄 新專案上線後的每一次異常 → 5-Whys 覆盤回寫憲章與第 31 題 Eval → 越用越穩固的跨專案工程資產</text>
+              <g>
+                <rect x="24" y="74" width="190" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="74" width="190" height="24" rx="8" fill="#2563eb"/>
+                <text x="119" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Step 1 · 抽離介面</text>
+                <text x="119" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">複製 Day 1 解耦</text>
+                <text x="119" y="144" text-anchor="middle" font-size="10" fill="#334155">把 IIoAdapter 換成</text>
+                <text x="119" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563eb">你的硬體/API 抽象介面</text>
+              </g>
+              <line x1="214" y1="128" x2="238" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="242" y="74" width="190" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="242" y="74" width="190" height="24" rx="8" fill="#7c3aed"/>
+                <text x="337" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Step 2 · 掛載 MCP</text>
+                <text x="337" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">複製 Day 2 協定</text>
+                <text x="337" y="144" text-anchor="middle" font-size="10" fill="#334155">沙盒讀寫 + 生產唯讀</text>
+                <text x="337" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">消除 N×M 客製膠水碼</text>
+              </g>
+              <line x1="432" y1="128" x2="456" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="460" y="74" width="190" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="460" y="74" width="190" height="24" rx="8" fill="#059669"/>
+                <text x="555" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Step 3 · 結晶 Skill</text>
+                <text x="555" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">複製 Day 3 記憶</text>
+                <text x="555" y="144" text-anchor="middle" font-size="10" fill="#334155">領域紅線寫進 SKILL.md</text>
+                <text x="555" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#059669">搭配 Hook Exit 2 鎖考卷</text>
+              </g>
+              <line x1="650" y1="128" x2="674" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="678" y="74" width="190" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="678" y="74" width="190" height="24" rx="8" fill="#d97706"/>
+                <text x="773" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Step 4 · 沙箱與評測</text>
+                <text x="773" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">複製 Day 4 防護</text>
+                <text x="773" y="144" text-anchor="middle" font-size="10" fill="#334155">建 30 題黃金 Evals</text>
+                <text x="773" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#d97706">設 bands.yaml 健康斷路器</text>
+              </g>
+              <line x1="868" y1="128" x2="892" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="896" y="74" width="190" height="108" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                <rect x="896" y="74" width="190" height="24" rx="8" fill="#e11d48"/>
+                <text x="991" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Step 5 · 規格與上線</text>
+                <text x="991" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">複製 Day 5 治理</text>
+                <text x="991" y="144" text-anchor="middle" font-size="10" fill="#334155">Spec-First + BDD</text>
+                <text x="991" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#e11d48">三通道審查 + 4階段乾跑</text>
+              </g>
+              <rect x="24" y="192" width="1062" height="24" rx="8" fill="#0f172a"/>
+              <text x="555" y="208" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4ade80">💡 核心心法：只替換「領域介面、規格表與沙箱」，整套 5-Day AI Agents 工程骨架 100% 跨專案複用！</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;border-top:3px solid #2563eb;">
+            <h4 style="color:#2563eb;">🏭 1. 其他自動化設備 / 機丙一・三・四題 / 工廠產線</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">最直接的平行遷移：保留整套 C# (.NET 10) 四層架構、20ms FSM 與 FreeCAD 3D 數位孿生框架。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>只需替換</strong>：將 <code>MitsubishiFx3uSerialClient</code> 換成 <code>ModbusTcpClient</code>、<code>OpcUaClient</code> 或 <code>SiemensS7Client</code>。</li><li><strong>沿用資產</strong>：直接沿用 <code>C2SafetyInterlockGuard</code> 雙線圈互鎖、32 燈 HMI 樣板與 4 階段乾跑驗收 SOP。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #059669;">
+            <h4 style="color:#059669;">🚗 2. AIoT 邊緣裝置 / 機器人 / 無人機控制</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">將氣壓機台替換為 ROS 2 機器人、ESP32/STM32 感測節點或無人機飛控系統。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>沙箱替換</strong>：以 Gazebo / Isaac Sim / MQTT 虛擬感測器取代 FreeCAD 模擬器作為 AI 的安全試車場。</li><li><strong>控制帶替換</strong>：<code>bands.yaml</code> 改監控電池壓降、LiDAR 延遲與通訊掉包率，越界自動觸發返航斷路器。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #7c3aed;">
+            <h4 style="color:#7c3aed;">🏥 3. 金融風控 / 智慧醫療 / 企業 ERP 系統</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">將「物理防撞機」轉化為「資金安全、隱私合規與零帳務錯誤」的高可靠軟體工程。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>Skill 與門禁</strong>：把「急停保壓」替換為「交易冪等性、HIPAA/個資遮罩與禁止刪庫」寫入 <code>SKILL.md</code> 與 Hook。</li><li><strong>HITL 簽核</strong>：保留 <code>production-gate.sh</code> 雙人簽章與 Zero Ambient Authority，禁止 AI 直連正式資料庫。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #d97706;">
+            <h4 style="color:#d97706;">💻 4. 全端 Web SaaS / 資料工程 (BigQuery / Dataform)</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">套用於一般商業軟體、API 微服務或雲端數據管線，徹底告別失控的 Vibe Coding。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>Spec-First 落地</strong>：用 OpenAPI YAML + Gherkin BDD 取代 32 點 I/O 表作為唯一真理來源。</li><li><strong>30 題 Evals</strong>：將常見使用者旅程與 SQL Schema 驗證寫成 CI Continuous Evals，通過率 &lt;95% 禁止合併。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;background:var(--bg-item,#f8fafc);border-left:4px solid #2563eb;">
+          <h4>✅ 5 分鐘快速遷移到你下一個專案的行動清單</h4>
+          <ul style="font-size:13px;line-height:1.7;">
+            <li><strong>① 切出抽象層</strong>：先找出新專案中最危險或最難測的外部依賴（PLC、金流 API、資料庫），抽出統一介面並寫一個記憶體模擬器。</li>
+            <li><strong>② 寫出第一版 <code>intent.md</code> 與 <code>spec.md</code></strong>：條列 3~5 個最容易踩坑的邊界條件（就像機丙二的 EMS NC 反邏輯與 5584 位元序）。</li>
+            <li><strong>③ 掛上 1 個 Skill + 1 個 Hook</strong>：把領域紅線寫進 <code>SKILL.md</code>，並在 <code>PreToolUse</code> 禁止 AI 修 Bug 時偷改測試檔。</li>
+            <li><strong>④ 建立最小 10 題 Evals 與 4 階段上線清單</strong>：先在模擬環境全綠，再分階段切入真實環境並掛載 <code>bands.yaml</code> 監控。</li>
+          </ul>
         </div>
       </section>
     </main>

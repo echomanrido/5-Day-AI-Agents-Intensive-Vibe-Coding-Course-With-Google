@@ -493,6 +493,9 @@
       <a class="toc-link" href="#map-11">對應 11 • Day 2 + Day 4 (MCP 排錯與 5-…</a>
       <a class="toc-link" href="#uml-03">03 產生路徑圖 (Control/Data Path)</a>
       <a class="toc-link" href="#uml-09">09 產生 UML 循序圖 (UML Sequence Diagr…</a>
+    
+      <div class="toc-group">跨領域遷移應用</div>
+      <a class="toc-link" href="#apply-elsewhere">🌍 套用到其他領域與專案</a>
     </aside>
 
     <main class="main-content">
@@ -1410,6 +1413,98 @@ tools: [Read, Bash(dotnet test), Bash(dotnet build)]
               <text x="660" y="382" text-anchor="middle" font-size="10" font-weight="600" fill="#0369a1">6. RecordPs1AndDrift() // Check bands.yaml</text>
             </svg>
           </div>
+        </div>
+      </section>
+
+
+      <!-- 跨領域遷移與其他專案套用實戰指南 -->
+      <section class="section" id="apply-elsewhere" style="border-top:4px solid #059669;">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">🌍 Day 02 跨領域遷移</span> 如何把 Day 2（MCP / A2A / A2UI / AP2-UCP）套用到別的專案？</div>
+            <div class="sec-sub">將「MCP 破除 N×M + 分級唯讀遙測 + A2A 分工 + A2UI 互動面板」套用到任意跨系統整合場景。</div>
+          </div>
+          <a class="sub-day-pill" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 回到頂部</a>
+        </div>
+
+        <div class="svg-box" data-zoom="transfer-day02">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('transfer-day02',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('transfer-day02',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('transfer-day02')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1100 225" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1100" height="225" fill="#f8fafc"/>
+              <text x="550" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🌍 跨領域遷移實戰流程：如何把 Day 2（MCP / A2A / A2UI / AP2-UCP）套用到別的專案？</text>
+              <path d="M 955 74 L 955 44 L 145 44 L 145 69" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#mr)"/>
+              <rect x="270" y="33" width="560" height="20" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+              <text x="550" y="47" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">🔄 透過標準 MCP 與唯讀遙測，讓值班代理在任何領域（雲端/工廠/電商）都能 3 秒拉取日誌完成根因定位</text>
+              <g>
+                <rect x="24" y="74" width="242" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="24" y="74" width="242" height="24" rx="8" fill="#2563eb"/>
+                <text x="145" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1. 盤點 N×M</text>
+                <text x="145" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">找出碎片整合點</text>
+                <text x="145" y="144" text-anchor="middle" font-size="10" fill="#334155">資料庫/設備/API</text>
+                <text x="145" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563eb">統一收斂成 MCP</text>
+              </g>
+              <line x1="266" y1="128" x2="290" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="294" y="74" width="242" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="294" y="74" width="242" height="24" rx="8" fill="#7c3aed"/>
+                <text x="415" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2. 權限分級</text>
+                <text x="415" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">沙盒讀寫 / 正式唯讀</text>
+                <text x="415" y="144" text-anchor="middle" font-size="10" fill="#334155">防止 AI 誤觸生產</text>
+                <text x="415" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">嚴格 Schema 驗證</text>
+              </g>
+              <line x1="536" y1="128" x2="560" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="564" y="74" width="242" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                <rect x="564" y="74" width="242" height="24" rx="8" fill="#059669"/>
+                <text x="685" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3. A2A 角色化</text>
+                <text x="685" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">拆出獨立驗證代理</text>
+                <text x="685" y="144" text-anchor="middle" font-size="10" fill="#334155">實作/驗證/值班分離</text>
+                <text x="685" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#059669">有界流程防死循環</text>
+              </g>
+              <line x1="806" y1="128" x2="830" y2="128" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+              <g>
+                <rect x="834" y="74" width="242" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="834" y="74" width="242" height="24" rx="8" fill="#d97706"/>
+                <text x="955" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4. A2UI 畫布</text>
+                <text x="955" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">動態元件視覺化</text>
+                <text x="955" y="144" text-anchor="middle" font-size="10" fill="#334155">即時燈號/圖表/控制</text>
+                <text x="955" y="165" text-anchor="middle" font-size="9.8" font-weight="700" fill="#d97706">文字+UI 混合輸出</text>
+              </g>
+              <rect x="24" y="192" width="1052" height="24" rx="8" fill="#0f172a"/>
+              <text x="550" y="208" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4ade80">💡 核心心法：只替換「領域介面、規格表與沙箱」，整套 5-Day AI Agents 工程骨架 100% 跨專案複用！</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;border-top:3px solid #2563eb;">
+            <h4 style="color:#2563eb;">🏭 跨廠牌工廠 IoT (Modbus / OPC UA / MQTT)</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">解決 N 個 AI 模型對接 M 家不同廠牌 PLC（三菱、西門子、歐姆龍）的 N×M 危機。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>MCP 封裝</strong>：統一實作 <code>read_tags</code> 與 <code>query_alarm_history</code> 工具，正式產線嚴格鎖定唯讀。</li><li><strong>A2UI 戰情室</strong>：即時渲染全廠機台 OEE 狀態燈號與異常波形圖。</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0;border-top:3px solid #7c3aed;">
+            <h4 style="color:#7c3aed;">💼 企業多系統客服與自動採購</h4>
+            <p style="font-size:12.6px;color:var(--text-muted,#475569);margin-bottom:8px;">串聯 CRM、ERP、庫存系統與財務審批。</p>
+            <ul style="font-size:12.5px;line-height:1.65;">
+              <li><strong>A2A 協作</strong>：客服代理接收客訴 → 委派物流查詢代理 → 委派帳務核對代理，各司其職。</li><li><strong>AP2 / UCP</strong>：小額補貨在預算上限內自動下單，超額自動轉交主管簽核。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;background:var(--bg-item,#f8fafc);border-left:4px solid #2563eb;">
+          <h4>✅ 5 分鐘快速遷移到你下一個專案的行動清單</h4>
+          <ul style="font-size:13px;line-height:1.7;">
+            <li><strong>先做唯讀 MCP</strong>：新專案第一週先開放「唯讀查詢（Log、狀態、Schema）」MCP，零風險立即放大除錯效率。</li>
+            <li><strong>明確切分有界與無界</strong>：高頻即時控制或核心交易帳務用確定性程式碼（有界），診斷與規劃交給 Agent（無界）。</li>
+            <li><strong>標準化錯誤回傳</strong>：讓 MCP 工具回傳結構化錯誤碼與建議修復動作，大幅提升 Agent 自主除錯成功率。</li>
+          </ul>
         </div>
       </section>
 
