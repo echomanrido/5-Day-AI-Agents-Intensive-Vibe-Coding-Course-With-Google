@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 05：規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理） — 機電整合丙級二到數位孿生實戰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-item: #f8fafc;
+      --border-color: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --color-primary: #d97706;
+      --color-badge-bg: #fef3c7;
+      --color-badge-text: #92400e;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-item: #334155;
+      --border-color: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --color-primary: #fbbf24;
+      --color-badge-bg: #78350f;
+      --color-badge-text: #fde68a;
+      --code-bg: #020617;
+      --code-text: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-main); color: var(--text-main); line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-card); border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow-sm);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-main); }
+    .logo-icon {
+      width: 30px; height: 30px; background: linear-gradient(135deg, #d97706, #b45309);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none; padding: 7px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; color: var(--text-muted);
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--bg-item); color: var(--text-main); }
+    .nav-link.active { background: var(--color-badge-bg); color: var(--color-badge-text); border-color: var(--color-primary); }
+    .theme-btn {
+      background: var(--bg-item); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    .page-layout {
+      max-width: 1480px; margin: 0 auto;
+      display: grid; grid-template-columns: 265px 1fr; gap: 24px;
+      padding: 24px 20px 80px; align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .toc-sidebar { position: static !important; max-height: none !important; }
+    }
+    .toc-sidebar {
+      position: sticky; top: 76px; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;
+      max-height: calc(100vh - 96px); overflow-y: auto; box-shadow: var(--shadow-sm);
+    }
+    .toc-group { font-size: 11px; font-weight: 800; color: var(--color-primary); text-transform: uppercase; margin: 12px 0 6px; letter-spacing: 0.04em; }
+    .toc-group:first-child { margin-top: 0; }
+    .toc-link {
+      display: block; text-decoration: none; color: var(--text-muted);
+      font-size: 12.5px; padding: 5px 8px; border-radius: 6px; transition: all 0.15s;
+    }
+    .toc-link:hover { background: var(--bg-item); color: var(--color-primary); font-weight: 600; }
+
+    .main-content { min-width: 0; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #f8fafc; border-radius: 16px; padding: 34px 36px; margin-bottom: 24px;
+      border: 1px solid #334155;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(251,191,36,0.18); color: #fbbf24;
+      border: 1px solid rgba(251,191,36,0.4); padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 27px; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .hero p { font-size: 14.5px; color: #cbd5e1; margin-bottom: 16px; }
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #e2e8f0;
+    }
+
+    .section {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 26px; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .sec-title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .sec-badge { background: var(--color-primary); color: #fff; font-size: 11.5px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .sec-badge.uml { background: #2563eb; }
+    .sec-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+    .card { background: var(--bg-item); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; }
+    .card h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; color: var(--color-primary); }
+    .card p, .card li { font-size: 13px; }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+
+    /* Real Photo & 3D Gallery */
+    .media-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 14px;
+    }
+    .media-card {
+      background: var(--bg-item); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .media-card img {
+      width: 100%; height: 260px; object-fit: contain; background: #ffffff; cursor: zoom-in;
+      border-bottom: 1px solid var(--border-color); padding: 6px;
+    }
+    .media-caption { padding: 10px 14px; font-size: 12.5px; }
+    .media-caption strong { display: block; color: var(--text-main); margin-bottom: 2px; }
+    .media-caption span { color: var(--text-muted); font-size: 11.5px; }
+    .step-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1px solid #bfdbfe;
+      border-radius: 10px; padding: 14px 18px; margin-top: 16px; color: #1e293b;
+    }
+    .dl-btn {
+      display: inline-block; text-decoration: none; background: #2563eb; color: #fff;
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    }
+    .dl-btn:hover { background: #1d4ed8; }
+
+    /* Image Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 999;
+      justify-content: center; align-items: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 8px; background: #fff; padding: 8px; }
+
+    pre {
+      background: var(--code-bg); color: var(--code-text);
+      border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+      font-family: Consolas, Menlo, Monaco, monospace; font-size: 12.2px; line-height: 1.55;
+      margin: 12px 0; border: 1px solid #334155;
+    }
+    code.inline {
+      font-family: Consolas, Menlo, monospace; font-size: 12px;
+      background: var(--bg-item); border: 1px solid var(--border-color);
+      padding: 1px 6px; border-radius: 4px; color: var(--color-primary);
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-item); font-weight: 700; }
+
+    .svg-box {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 10px; overflow: hidden; position: relative; margin-top: 12px;
+    }
+    .svg-toolbar { position: absolute; top: 8px; right: 8px; z-index: 10; display: flex; gap: 4px; }
+    .z-btn {
+      background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; color: #1e293b;
+      padding: 3px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .z-btn:hover { border-color: #d97706; color: #d97706; }
+    .svg-viewport { cursor: grab; overflow: hidden; }
+    .svg-viewport:active { cursor: grabbing; }
+    .svg-viewport svg { display: block; width: 100%; height: auto; transform-origin: center center; transition: transform 0.08s ease-out; }
+
+    .divider-banner {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #fff; border-radius: 14px; padding: 22px 26px; margin: 32px 0 24px;
+    }
+    .divider-banner h3 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .divider-banner p { font-size: 13.5px; color: #dbeafe; }
+
+    /* Excerpt-to-Implementation Dual Box */
+    .book-map-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+    @media (max-width: 820px) { .book-map-box { grid-template-columns: 1fr; } }
+    .book-quote {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #451a03;
+    }
+    [data-theme="dark"] .book-quote {
+      background: linear-gradient(135deg, #451a03, #292524);
+      border-color: #b45309;
+      color: #fef3c7;
+    }
+    .book-quote h5, .impl-steps h5 {
+      font-size: 13px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .book-quote blockquote {
+      font-size: 12.6px; line-height: 1.6; margin: 0;
+      padding-left: 10px; border-left: 2px solid rgba(217,119,6,0.45);
+    }
+    .impl-steps {
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1px solid #93c5fd;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #0f172a;
+    }
+    [data-theme="dark"] .impl-steps {
+      background: linear-gradient(135deg, #172554, #064e3b);
+      border-color: #3b82f6;
+      color: #e2e8f0;
+    }
+    .impl-steps ol {
+      padding-left: 18px; margin: 0; font-size: 12.6px; line-height: 1.6;
+    }
+    .impl-steps li { margin-bottom: 3px; }
+
+    /* VS Code Dark+ Syntax Highlighting */
+    pre {
+      position: relative;
+      background: #0d1117 !important;
+      color: #e6edf3 !important;
+      border: 1px solid #30363d !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .hl-com  { color: #6a9955; font-style: italic; }
+    .hl-str  { color: #ce9178; }
+    .hl-kw   { color: #569cd6; font-weight: 700; }
+    .hl-ctrl { color: #c586c0; font-weight: 700; }
+    .hl-type { color: #4ec9b0; font-weight: 600; }
+    .hl-fn   { color: #dcdcaa; }
+    .hl-num  { color: #b5cea8; }
+    .hl-head { color: #fbbf24; font-weight: 800; }
+    .hl-key  { color: #79c0ff; font-weight: 700; }
+    .hl-attr { color: #9cdcfe; }
+
+
+    a.book-quote {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    a.book-quote:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -3px rgba(217, 119, 6, 0.25);
+      border-color: #d97706;
+    }
+    .open-ch-pill {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      background: #d97706;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+
+    /* Deep Engineering Detail Blocks inside map-01..map-12 */
+    .deep-block {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .deep-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .deep-title::before {
+      content: "▸";
+      color: var(--color-primary);
+      font-size: 15px;
+    }
+    .mini-note {
+      background: var(--bg-item);
+      border-left: 3px solid var(--color-primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.8px;
+      margin: 10px 0;
+    }
+
+  </style>
+  
+<style>
+  .sub-day-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    align-items: center;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .sub-day-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #2563eb;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  .sub-day-pill {
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+  }
+  .sub-day-pill:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #eff6ff;
+  }
+  .sub-day-pill.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+  }
+  .day-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .day-nav-card {
+    display: block;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    color: #0f172a;
+    transition: all 0.2s;
+  }
+  .day-nav-card:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(37,99,235,0.1);
+  }
+  .day-nav-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .day-nav-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .day-nav-desc {
+    font-size: 12.2px;
+    color: #475569;
+    line-height: 1.55;
+  }
+  .day-nav-go {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2563eb;
+  }
+</style>
+
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
+  </defs>
+</svg>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">G</div>
+      <div>
+        <h1>5-Day AI Agents Course 實戰知識庫</h1>
+        <span>Day 05 · 規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理）（機電整合丙級第二題 → FX3U + 3D 數位孿生）</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./index.html">互動投影片與心智圖</a>
+      <a class="nav-btn" href="./summary.html">全課程總結</a>
+      <a class="nav-btn" href="./architecture.html">全系統架構圖</a>
+      <a class="nav-btn active" href="./mechatronics_digital_twin.html">機電整合丙級二→數位孿生 &amp; UML</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-group">
+        <div class="side-title">機丙二 5-Day 系列專頁</div>
+        <a href="./mechatronics_digital_twin.html">📋 總結主頁 &amp; 10 大 UML</a>
+        <a href="./mechatronics_day01.html">Day 01 · 新世代 SDLC</a>
+        <a href="./mechatronics_day02.html">Day 02 · 智能體工具</a>
+        <a href="./mechatronics_day03.html">Day 03 · 智能體技能</a>
+        <a href="./mechatronics_day04.html">Day 04 · 安全與評估</a>
+        <a href="./mechatronics_day05.html" style='background:#eff6ff;color:#2563eb;font-weight:700;'>Day 05 · 規格驅動開發</a>
+      </div>
+      <div class="side-group">
+        <div class="side-title">本頁章節快速跳轉</div>
+        <a href="#day-hero">🎯 本日課程對應總覽</a>
+      <a href="#map-05">對應 05 • Day 5 (Spec-First 技術規格) 建立 …</a>
+      <a href="#map-09">對應 09 • Day 5 (三通道審查與雙人門禁) REVIEW.m…</a>
+      <a href="#uml-06">06 產生流程圖 (Detailed Decision Flowcha…</a>
+      <a href="#uml-07">07 產生 UML 狀態圖（UML State Diagram）</a>
+      <a href="#uml-10">10 產生 UML 類別圖 (UML Class Diagram)</a>
+      </div>
+    </aside>
+
+    <main class="main">
+  <div class="sub-day-bar">
+    <span class="sub-day-label">🤖 機丙二數位孿生實戰系列：</span>
+    <a class="sub-day-pill" href="./mechatronics_digital_twin.html">📋 總結主頁 & 10大UML</a>
+    <a class="sub-day-pill" href="./mechatronics_day01.html">Day 01 · 新世代 SDLC</a>
+    <a class="sub-day-pill" href="./mechatronics_day02.html">Day 02 · 智能體工具</a>
+    <a class="sub-day-pill" href="./mechatronics_day03.html">Day 03 · 智能體技能</a>
+    <a class="sub-day-pill" href="./mechatronics_day04.html">Day 04 · 安全與評估</a>
+    <a class="sub-day-pill active" href="./mechatronics_day05.html">Day 05 · 規格驅動開發</a>
+  </div>
+
+      <section class="hero" id="day-hero">
+        <div class="hero-badge">Day 05 專屬實戰頁 · 5-Day AI Agents Course ⇄ 機丙二數位孿生</div>
+        <h2>Day 05：規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理）</h2>
+        <p>將 Day 5 的 Spec-Driven Production Grade Development 完整貫徹於機丙二：以 spec.md 鎖定 32 點 IO、4 種圓料真值表、4 大計時器與 FreeCAD 5 軸關節，搭配 REVIEW.md 三通道審查與 production-gate.sh 雙人簽章發佈門禁。</p>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card" style="margin:0;">
+            <h4>🎯 本日核心學習重點與機丙二套用</h4>
+            <ul><li><strong>Spec-First 唯一真理來源</strong>：完整建立 4 種紅/黑圓料決策真值表、<code>T0/T1/T2/T_Cont</code> 計時器與 FreeCAD 5 軸規格。</li><li><strong>三通道審查代理與雙人發佈鎖</strong>：以 <code>REVIEW.md</code> 嚴審 Bugs / Safety / Compliance，實機 MSIX 必過教師+工程師雙人簽核。</li><li><strong>完整規格化 UML 藍圖</strong>：附上機丙二詳細決策流程圖、UML 2.5 狀態圖與完整 C# 物件導向類別圖。</li></ul>
+          </div>
+          <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h4>📖 對應原始課程教材</h4>
+              <p style="font-size:13px;color:#475569;margin-top:6px;">本頁完整對齊 5-Day AI Agents Intensive Vibe Coding Course 的 <strong>Day 05</strong>，並將其逐項落地於 Visual Studio 2026 (C# 14 / .NET 10 WPF) 機丙二控制系統與 FreeCAD 3D 數位孿生。</p>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="sub-day-pill active" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html" target="_blank" rel="noopener">↗ 開啟 Day 5 原始詳細投影片</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="section" id="map-05">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">對應 05 • Day 5 (Spec-First 技術規格)</span> 建立 <code>X0~X17 / Y0~Y17</code> 點位表與 3D 關節自由度 (<code>spec.md</code>)</div>
+            <div class="sec-sub">課程核心：左移安全審查並產出技術規格與原型 → 機丙二落地：精準定義 5 大運動軸自由度與三菱 FX3U 協定格式</div>
+          </div>
+        <div class="book-map-box" data-excerpt-for="map-05">
+          <a class="book-quote" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《5-Day AI Agents Intensive Vibe Coding Course》第 8 章">
+            <h5>📖 5-Day 課程精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看 Day 5 簡報</span></h5>
+            <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 左移安全審查</strong>：在設計階段即載入安全與架構 Skills，消滅事後重工。</li><li><strong>② 結構化技術規格</strong>：將意圖轉化為精準介面、點位與狀態契約 <code>spec.md</code>。</li><li><strong>③ 快速互動原型</strong>：先做可點擊 UI 原型驗證操作習慣，再寫正式後端程式。</li></ul>
+          </a>
+          <div class="impl-steps">
+            <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
+            <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 對齊官方圖檔</strong>：依 <code>02.機構圖</code> 與 <code>03.機構說明</code> 定案 <code>X0~X17 / Y0~Y17</code> 點位。</li><li><strong>② 定義 FX3U 與 3D 軸</strong>：寫定 <code>9600,7,E,1</code> 封包表與 STEP 5 軸關節行程。</li><li><strong>③ WPF 面板原型</strong>：先產出 ST/RST、EMS、COS1/2、16 顆 Y 鈕與 32 顆綠燈原型確認。</li></ul>
+          </div>
+        </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>📡 三菱 FX3U Serial Port 規格 (spec.md)</h4>
+            <ul>
+              <li><strong>參數</strong>：Baud 9600 / DataBits 7 / Parity Even / StopBits 1。</li>
+              <li><strong>讀 Y0~Y17</strong>：<code class="inline">02 30 30 30 41 30 30 32 03 36 36</code></li>
+              <li><strong>讀 X0~X17</strong>：<code class="inline">02 30 30 30 38 30 30 32 03 35 44</code></li>
+              <li><strong>強制 Y 切換</strong>：依目前讀取到的 Y 狀態自動反向發送 <code class="inline">37</code>(ON) 或 <code class="inline">38</code>(OFF)。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>🧊 FreeCAD 3D STEP 關節對映規格</h4>
+            <ul>
+              <li><strong>軸 A (Y0/Y1)</strong>：垂直雙桿滑台 Z 軸線性位移 <code class="inline">0~120mm</code> (<code class="inline">a0/a1</code>)。</li>
+              <li><strong>軸 B (Y2)</strong>：迴轉缸旋臂 90° 擺動 (<code class="inline">b0 ↔ b1</code>)。</li>
+              <li><strong>軸 C (Y3/Y4)</strong>：氣壓夾爪開合 (<code class="inline">c0</code>)。</li>
+              <li><strong>軸 E (Y6/Y7)</strong>：DC 馬達 180° 翻料 (<code class="inline">e0 ↔ e1</code>)；<strong>吸盤 D (Y5/Y10)</strong> 綁定圓料 (<code class="inline">ps1</code>)。</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="deep-block" data-deep="map-05">
+          <div class="deep-title">深度細節：4 種圓料決策真值表與 4 大關鍵計時器規格 (<code>spec.md</code>)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>料件顏色 (s2 / X12)</th><th>開口姿勢 (s1 / X11)</th><th>運轉紅燈 (RL / Y15)</th><th>執行路徑 (對應官方 04_flowchart.png)</th><th>最終出料姿勢</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>紅色</strong> (<code class="inline">s2 = 1</code>)</td><td><strong>開口朝上</strong> (<code class="inline">s1 = 1</code>)</td><td>恆亮</td><td>Step 1 → 2 → <strong>直跳 8 → 9 → 10 → 11</strong> → 12</td><td>開口朝上排料</td></tr>
+                <tr><td><strong>紅色</strong> (<code class="inline">s2 = 1</code>)</td><td><strong>開口朝下</strong> (<code class="inline">s1 = 0</code>)</td><td>恆亮</td><td>Step 1 → 2 → <strong>3~7 (夾爪180°翻轉)</strong> → 8~11 → 12</td><td>翻轉後朝上排料</td></tr>
+                <tr><td><strong>黑色</strong> (<code class="inline">s2 = 0</code>)</td><td><strong>開口朝上</strong> (<code class="inline">s1 = 1</code>)</td><td><strong>0.5s 亮 / 0.5s 滅閃爍</strong> (Step 3')</td><td>Step 1 → 2 → 3' → <strong>直跳 8 → 9 → 10 → 11</strong> → 12</td><td>開口朝上排料</td></tr>
+                <tr><td><strong>黑色</strong> (<code class="inline">s2 = 0</code>)</td><td><strong>開口朝下</strong> (<code class="inline">s1 = 0</code>)</td><td><strong>0.5s 亮 / 0.5s 滅閃爍</strong> (Step 3')</td><td>Step 1 → 2 → 3' → <strong>3~7 (夾爪180°翻轉)</strong> → 8~11 → 12</td><td>翻轉後朝上排料</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>計時器</th><th>設定時間</th><th>觸發條件</th><th>逾時／達標動作</th></tr></thead>
+              <tbody>
+                <tr><td><code class="inline">T0</code></td><td><strong>3 ~ 5 秒</strong></td><td>進料感測 <code class="inline">s0</code> 偵測到圓料</td><td>確認圓料放穩後鎖存 <code class="inline">s1 / s2</code> 並開始動作</td></tr>
+                <tr><td><code class="inline">T1</code></td><td><strong>0.5 ~ 1 秒</strong></td><td>Step 3 / 3'' 氣壓夾爪 <code class="inline">C+</code> 夾料</td><td>確保夾爪完全夾緊圓料後再執行 <code class="inline">A+</code> 上升</td></tr>
+                <tr><td><code class="inline">T2 / T3</code></td><td><strong>≥ 3 秒</strong></td><td>Step 23 / 23' 自動復歸啟動</td><td>黃燈 <code class="inline">YL</code> 0.5s 閃爍至少 3 秒且全軸回原點才停機</td></tr>
+                <tr><td><code class="inline">T_Cont</code></td><td><strong>10 秒</strong></td><td>連續循環 Step 12 回原點待機</td><td>10 秒內 <code class="inline">s0</code> 無進料 → 結束連續循環回 Step 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+<section class="section" id="map-09">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#d97706;">對應 09 • Day 5 (三通道審查與雙人門禁)</span> <code>REVIEW.md</code> 三通道工安審查 + <code>production-gate.sh</code> 雙人發佈門禁</div>
+            <div class="sec-sub">課程核心：AI 負責三通道掃描與 <code>@claude</code> 自動修補，具名人類 Code Owner 守住最後一公里 → 機丙二落地：實機連線版 MSIX 必須雙人簽核</div>
+          </div>
+        <div class="book-map-box" data-excerpt-for="map-09">
+          <a class="book-quote" href="./Day_05_Spec-Driven Production Grade Development in the Age of Vibe Coding/presentation.html" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《5-Day AI Agents Intensive Vibe Coding Course》第 13–15 章">
+            <h5>📖 5-Day 課程精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看 Day 5 簡報</span></h5>
+            <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① REVIEW.md 三通道</strong>：強制分開審查 Bugs、Security、Compliance，並限制最多 5 個 Nits。</li><li><strong>② @claude 評論串修復</strong>：審查者留評論即可喚起 AI 自動推送修復 Commit。</li><li><strong>③ 職責分離與發佈鎖</strong>：AI 永不可自批自合，生產發佈必過 <code>production-gate.sh</code>。</li></ul>
+          </a>
+          <div class="impl-steps">
+            <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
+            <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 撰寫機丙審查憲章</strong>：明訂核對 <code>04.流程圖.png</code>、T0/T2/10s 計時器與急停保壓。</li><li><strong>② PR 即時補齊防禦</strong>：於 PR 討論串 <code>@claude</code> 自動補全 8 進位索引邊界檢查。</li><li><strong>③ 實機版雙人簽章</strong>：打包連線實體 FX3U 的 MSIX 前，強制驗明教師與工程師授權碼。</li></ul>
+          </div>
+        </div>
+        </div>
+<pre># REVIEW.md — 機電整合丙級二審查憲章
+## Passes
+- Bugs: 檢查 FX3U 8進位點位 (Y0~Y7, Y10~Y17) 映射錯誤、T0(3~5s)/T2(≥3s)/10s 計時器遺漏。
+- Safety: 確認 EMS(X17 NC) 斷電保壓規則與復歸防碰撞順序（夾爪閉合必先 A+ 上升）無任何繞過。
+- Compliance: 動作步驟 100% 符合官方 04_flowchart.png 與 Step2 FX3U 封包表。
+## Cap the nits: 每次審查最多 5 個排版建議；實機連線版發佈需通過 production-gate.sh 驗明教師與工程師簽章。</pre>
+      
+        <div class="deep-block" data-deep="map-09">
+          <div class="deep-title">深度細節：<code>production-gate.sh</code> 實機發佈雙人簽核腳本與 <code>@claude</code> 修復範例</div>
+          <div class="grid-2">
+            <div>
+<pre>#!/bin/bash
+# ============================================================================
+# .claude/hooks/production-gate.sh (Stage 5 實機發佈硬門禁)
+# 凡打包連線實體三菱 FX3U 之 MSIX 正式版，必須檢核雙人簽核碼才放行！
+# ============================================================================
+if [[ -z "$INSTRUCTOR_APPROVAL_ID" || -z "$ENGINEER_APPROVAL_ID" ]]; then
+  echo "BLOCKED: 實機版發佈必須同時具備指導教師與控制工程師具名簽核！"
+  exit 2  # 物理阻斷無授權的實體機台部署
+fi
+echo "APPROVED by Instructor=$INSTRUCTOR_APPROVAL_ID, Engineer=$ENGINEER_APPROVAL_ID"</pre>
+            </div>
+            <div class="card">
+              <h4>💬 PR 討論串 <code>@claude</code> 自動修復實例</h4>
+              <p><strong>審查者留言 (Line 42)</strong>：<code class="inline">@claude DecodeFx3uBits 收到殘缺封包（長度 &lt; 8 bytes）時會拋 IndexOutOfRangeException，請補上長度與 STX/ETX/Checksum 校驗並補單元測試。</code></p>
+              <p style="margin-top:8px;"><strong>Claude 自動回應</strong>：已推送 Commit <code class="inline">a9f31c</code>，新增 <code class="inline">TryValidateChecksum()</code> 防禦並補上 3 組異常封包 xUnit 測試，CI 全綠，等待 Code Owner 核准合併！</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="section" id="uml-06">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge uml">06</span> 產生流程圖 (Detailed Decision Flowchart)</div>
+            <div class="sec-sub">整合原點檢查、COS1/COS2 模式分支、紅黑顏色與朝上朝下判別、黑料閃爍與 10 秒連續超時的完整演算法流程圖</div>
+          </div>
+        </div>
+        <div class="svg-box" data-zoom="u06">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('u06',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('u06',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('u06')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1100 325" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1100" height="325" fill="#f8fafc"/>
+              <text x="550" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">06. 機電整合丙級第二題 完整演算法決策流程圖 (Flowchart)</text>
+
+              <rect x="20" y="125" width="84" height="40" rx="20" fill="#1e293b"/>
+              <text x="62" y="150" text-anchor="middle" font-size="11.2" font-weight="700" fill="#fff">待機 S1</text>
+              <line x1="104" y1="145" x2="132" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <polygon points="200,104 265,145 200,186 135,145" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="200" y="142" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">原點 &amp; COS1右?</text>
+              <text x="200" y="157" text-anchor="middle" font-size="9.2" fill="#475569">a0,b0,c0 &amp; ST</text>
+
+              <line x1="200" y1="186" x2="200" y2="235" stroke="#d97706" stroke-width="1.8" marker-end="url(#ma)"/>
+              <text x="218" y="214" font-size="9.5" fill="#b45309">COS1左</text>
+              <rect x="122" y="239" width="156" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="200" y="258" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">S23~27 自動復歸</text>
+              <text x="200" y="274" text-anchor="middle" font-size="9.2" fill="#475569">YL閃≥3s 防碰撞歸位</text>
+
+              <line x1="265" y1="145" x2="305" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <text x="283" y="137" font-size="9.5" fill="#059669">工作</text>
+
+              <rect x="309" y="112" width="150" height="66" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="384" y="134" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065f46">S2: s0 進料 + T0(3~5s)</text>
+              <text x="384" y="151" text-anchor="middle" font-size="9.6" fill="#334155">紅料(s2=1): RL恆亮</text>
+              <text x="384" y="167" text-anchor="middle" font-size="9.6" fill="#be123c">黑料(s2=0): RL 0.5s閃</text>
+
+              <line x1="459" y1="145" x2="492" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <polygon points="555,104 615,145 555,186 495,145" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+              <text x="555" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">s1 朝上?</text>
+              <text x="555" y="157" text-anchor="middle" font-size="9.2" fill="#475569">姿勢感測</text>
+
+              <line x1="555" y1="186" x2="555" y2="235" stroke="#059669" stroke-width="1.8" marker-end="url(#ma)"/>
+              <text x="572" y="214" font-size="9.5" fill="#059669">NO(朝下)</text>
+              <rect x="468" y="239" width="174" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="555" y="258" text-anchor="middle" font-size="10.2" font-weight="700" fill="#166534">S3~S7 夾爪翻轉 180°</text>
+              <text x="555" y="274" text-anchor="middle" font-size="9.2" fill="#334155">C+ → A+ → R1/R2 → A- → C-</text>
+
+              <path d="M 642 261 L 740 261 L 740 184" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ma)"/>
+
+              <line x1="615" y1="145" x2="656" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <text x="633" y="137" font-size="9.5" fill="#2563eb">YES</text>
+
+              <rect x="660" y="112" width="165" height="66" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="742" y="134" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5b21b6">S8~S11 旋臂吸盤排料</text>
+              <text x="742" y="151" text-anchor="middle" font-size="9.6" fill="#334155">B進料(b1) → D+吸(ps1)</text>
+              <text x="742" y="167" text-anchor="middle" font-size="9.6" fill="#334155">B出料(b0) → D-放(!ps1)</text>
+
+              <line x1="825" y1="145" x2="862" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <polygon points="935,104 1005,145 935,186 865,145" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="935" y="142" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">連續 &amp; 10s進料?</text>
+              <text x="935" y="157" text-anchor="middle" font-size="9.2" fill="#475569">COS2_R &amp; s0</text>
+
+              <path d="M 935 104 L 935 60 L 384 60 L 384 108" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#ma)"/>
+              <text x="660" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">YES → 10 秒內進料自動執行下一循環</text>
+
+              <line x1="935" y1="186" x2="935" y2="235" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <text x="955" y="214" font-size="9.5" fill="#1e293b">NO</text>
+              <rect x="865" y="239" width="140" height="44" rx="22" fill="#1e293b"/>
+              <text x="935" y="265" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fbbf24">RL滅 GL亮 回待機</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+<section class="section" id="uml-07">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge uml">07</span> 產生 UML 狀態圖（UML State Diagram）</div>
+            <div class="sec-sub">UML 2.5 規範：包含初始偽狀態 (●)、Composite State <code>WorkingMode</code>、<code>entry/do/exit</code> 行為與 <code>EmergencyStopHold</code> 保壓狀態</div>
+          </div>
+        </div>
+        <div class="svg-box" data-zoom="u07">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('u07',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('u07',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('u07')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1120 385" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1120" height="385" fill="#f8fafc"/>
+              <text x="560" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">07. UML 2.5 狀態圖 (UML State Machine Diagram — 機丙二)</text>
+
+              <circle cx="42" cy="145" r="10" fill="#0f172a"/>
+              <line x1="52" y1="145" x2="88" y2="145" stroke="#0f172a" stroke-width="2" marker-end="url(#ma)"/>
+
+              <rect x="92" y="94" width="160" height="102" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+              <line x1="92" y1="120" x2="252" y2="120" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="172" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Standby (Step 1)</text>
+              <text x="102" y="140" font-size="10" fill="#334155">entry / GL=ON, RL=OFF</text>
+              <text x="102" y="158" font-size="10" fill="#334155">do / CheckOrigin(a0,b0,c0)</text>
+              <text x="102" y="176" font-size="10" fill="#334155">exit / GL=OFF, RL=ON</text>
+
+              <line x1="252" y1="145" x2="320" y2="145" stroke="#0f172a" stroke-width="2" marker-end="url(#ma)"/>
+              <text x="286" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">[COS1右&amp;ST]</text>
+
+              <!-- Composite State -->
+              <rect x="325" y="48" width="575" height="215" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+              <line x1="325" y1="76" x2="900" y2="76" stroke="#059669" stroke-width="1.5"/>
+              <text x="342" y="67" font-size="11.8" font-weight="800" fill="#065f46">WorkingMode (Composite) — do / SyncFX3U() &amp; Update3DSTEP()</text>
+
+              <circle cx="348" cy="145" r="7" fill="#065f46"/>
+              <line x1="355" y1="145" x2="378" y2="145" stroke="#065f46" stroke-width="1.6" marker-end="url(#ma)"/>
+
+              <rect x="382" y="96" width="145" height="96" rx="10" fill="#fff" stroke="#059669" stroke-width="1.6"/>
+              <line x1="382" y1="120" x2="527" y2="120" stroke="#059669"/>
+              <text x="454" y="112" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065f46">DetectPart (S2)</text>
+              <text x="390" y="138" font-size="9.6" fill="#334155">entry / TimerT0(3~5s)</text>
+              <text x="390" y="156" font-size="9.6" fill="#334155">do / Read(s1,s2)</text>
+              <text x="390" y="174" font-size="9.6" fill="#be123c">[!s2] RL_Blink(0.5s)</text>
+
+              <line x1="527" y1="145" x2="562" y2="145" stroke="#065f46" stroke-width="1.6" marker-end="url(#ma)"/>
+              <text x="544" y="137" text-anchor="middle" font-size="9" fill="#065f46">[!s1]</text>
+
+              <rect x="566" y="96" width="142" height="96" rx="10" fill="#fff" stroke="#059669" stroke-width="1.6"/>
+              <line x1="566" y1="120" x2="708" y2="120" stroke="#059669"/>
+              <text x="637" y="112" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065f46">Flip180 (S3~S7)</text>
+              <text x="574" y="138" font-size="9.6" fill="#334155">entry / C+ → A+(a1)</text>
+              <text x="574" y="156" font-size="9.6" fill="#334155">do / R1/R2(e1/e0)</text>
+              <text x="574" y="174" font-size="9.6" fill="#334155">exit / A-(a0) → C-(c0)</text>
+
+              <line x1="708" y1="145" x2="742" y2="145" stroke="#065f46" stroke-width="1.6" marker-end="url(#ma)"/>
+
+              <rect x="746" y="96" width="140" height="96" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+              <line x1="746" y1="120" x2="886" y2="120" stroke="#7c3aed"/>
+              <text x="816" y="112" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5b21b6">PickPlace (S8~11)</text>
+              <text x="754" y="138" font-size="9.6" fill="#334155">entry / B(b1) → D+(ps1)</text>
+              <text x="754" y="156" font-size="9.6" fill="#334155">do / B_Off(b0)</text>
+              <text x="754" y="174" font-size="9.6" fill="#334155">exit / D-(!ps1)</text>
+
+              <path d="M 454 192 L 454 235 L 816 235 L 816 196" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ma)"/>
+              <text x="635" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">[s1 朝上直接跳至 S8~S11]</text>
+
+              <!-- Exit to WaitNext -->
+              <line x1="900" y1="145" x2="962" y2="145" stroke="#0f172a" stroke-width="2" marker-end="url(#ma)"/>
+              <rect x="966" y="102" width="132" height="86" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+              <text x="1032" y="130" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0369a1">ModeCheck(S12)</text>
+              <text x="1032" y="150" text-anchor="middle" font-size="9.5" fill="#334155">[單一 / 10s無料]</text>
+              <text x="1032" y="168" text-anchor="middle" font-size="9.5" fill="#1d4ed8">→ Standby</text>
+
+              <!-- EStop & Homing -->
+              <rect x="370" y="298" width="235" height="70" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="2.2"/>
+              <line x1="370" y1="322" x2="605" y2="322" stroke="#be123c"/>
+              <text x="487" y="315" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">EStopHold (Step 22)</text>
+              <text x="382" y="341" font-size="9.8" fill="#334155">entry / MotorOff(); HoldGripVac()</text>
+              <text x="382" y="357" font-size="9.8" fill="#334155">do / IgnoreSTUntilEMSReleased()</text>
+
+              <rect x="665" y="298" width="235" height="70" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+              <line x1="665" y1="322" x2="900" y2="322" stroke="#d97706"/>
+              <text x="782" y="315" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">AutoHoming (S23~S27)</text>
+              <text x="677" y="341" font-size="9.8" fill="#334155">do / YL_Blink(0.5s, &gt;=3s)</text>
+              <text x="677" y="357" font-size="9.8" fill="#334155">exit / OriginReached → Standby</text>
+
+              <line x1="487" y1="263" x2="487" y2="294" stroke="#be123c" stroke-width="2.2" marker-end="url(#mr)"/>
+              <line x1="605" y1="333" x2="661" y2="333" stroke="#d97706" stroke-width="2" marker-end="url(#ma)"/>
+              <path d="M 370 333 L 172 333 L 172 200" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#ma)"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+<section class="section" id="uml-10">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge uml">10</span> 產生 UML 類別圖 (UML Class Diagram)</div>
+            <div class="sec-sub">Visual Studio 2026 C# 物件導向架構：包含獨立 <code>MitsubishiFx3uSerialClient</code>、<code>VirtualTwinIoAdapter</code>、<code>C2StepSequenceFsm</code>、<code>C2SafetyGuard</code> 與 <code>DigitalTwin3DScene (STEP)</code></div>
+          </div>
+        </div>
+        <div class="svg-box" data-zoom="u10">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('u10',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('u10',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('u10')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1120 475" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="impl" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M 1 1 L 11 6 L 1 11 z" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+                </marker>
+                <marker id="comp" viewBox="0 0 14 10" refX="2" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+                  <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#0f172a"/>
+                </marker>
+              </defs>
+              <rect width="1120" height="475" fill="#f8fafc"/>
+              <text x="560" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">10. UML 類別圖 (Class Diagram — C# / VS 2026 機丙二 + FX3U + 3D 數位孿生)</text>
+
+              <!-- Coordinator -->
+              <rect x="400" y="44" width="320" height="112" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+              <rect x="400" y="44" width="320" height="28" rx="4" fill="#1e293b"/>
+              <text x="560" y="63" text-anchor="middle" font-size="12" font-weight="800" fill="#fbbf24">C2CycleCoordinator</text>
+              <line x1="400" y1="106" x2="720" y2="106" stroke="#cbd5e1"/>
+              <text x="410" y="89" font-size="10" fill="#334155">- _ioAdapter : IIoAdapter</text>
+              <text x="410" y="101" font-size="10" fill="#334155">- _scanIntervalMs : int = 20</text>
+              <text x="410" y="123" font-size="10" fill="#0f172a">+ RunScanLoopAsync(ct) : Task</text>
+              <text x="410" y="140" font-size="10" fill="#0f172a">+ ToggleForceYAsync(idx) : Task</text>
+
+              <!-- IIoAdapter -->
+              <rect x="28" y="195" width="290" height="94" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="173" y="213" text-anchor="middle" font-size="10" font-style="italic" fill="#1d4ed8">&lt;&lt;interface&gt;&gt;</text>
+              <text x="173" y="229" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">IIoAdapter</text>
+              <line x1="28" y1="238" x2="318" y2="238" stroke="#93c5fd"/>
+              <text x="38" y="256" font-size="10" fill="#1e293b">+ ReadXYAsync(ct) : Task&lt;(bool[] X, bool[] Y)&gt;</text>
+              <text x="38" y="274" font-size="10" fill="#1e293b">+ ForceYAsync(idx, on, ct) : Task</text>
+
+              <!-- MitsubishiFx3uSerialClient -->
+              <rect x="14" y="340" width="186" height="108" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+              <rect x="14" y="340" width="186" height="24" fill="#dbeafe"/>
+              <text x="107" y="356" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">MitsubishiFx3uSerialClient</text>
+              <line x1="14" y1="395" x2="200" y2="395" stroke="#cbd5e1"/>
+              <text x="22" y="380" font-size="9.3" fill="#475569">- _port : SerialPort(9600,7,E,1)</text>
+              <text x="22" y="391" font-size="9.3" fill="#475569">- _lastY : bool[16]</text>
+              <text x="22" y="411" font-size="9.3" fill="#0f172a">+ DecodeFx3uBits(frame)</text>
+              <text x="22" y="426" font-size="9.3" fill="#0f172a">+ ToggleForceYAsync(idx)</text>
+              <text x="22" y="440" font-size="9.3" fill="#0f172a">+ ReadXYAsync()</text>
+
+              <!-- VirtualTwinIoAdapter -->
+              <rect x="212" y="340" width="175" height="108" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1.6"/>
+              <rect x="212" y="340" width="175" height="24" fill="#dbeafe"/>
+              <text x="299" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">VirtualTwinIoAdapter</text>
+              <line x1="212" y1="395" x2="387" y2="395" stroke="#cbd5e1"/>
+              <text x="220" y="382" font-size="9.3" fill="#475569">- _scene : DigitalTwin3D</text>
+              <text x="220" y="411" font-size="9.3" fill="#0f172a">+ SpawnPart(Red/Blk,Up/Dn)</text>
+              <text x="220" y="426" font-size="9.3" fill="#0f172a">+ InjectPs1VacLeak()</text>
+              <text x="220" y="440" font-size="9.3" fill="#0f172a">+ ReadXYAsync()</text>
+
+              <!-- C2StepSequenceFsm -->
+              <rect x="425" y="202" width="250" height="126" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+              <rect x="425" y="202" width="250" height="26" fill="#dcfce7"/>
+              <text x="550" y="219" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">C2StepSequenceFsm</text>
+              <line x1="425" y1="274" x2="675" y2="274" stroke="#cbd5e1"/>
+              <text x="435" y="244" font-size="9.8" fill="#334155">+ CurrentStep : C2Step (1..27)</text>
+              <text x="435" y="259" font-size="9.8" fill="#334155">+ IsBlackPart / IsFaceUp : bool</text>
+              <text x="435" y="290" font-size="9.8" fill="#0f172a">+ Step(inputs, dtMs) : IoOutputs</text>
+              <text x="435" y="305" font-size="9.8" fill="#0f172a">+ ExecuteFlipSubroutine()</text>
+              <text x="435" y="320" font-size="9.8" fill="#0f172a">+ ExecuteAutoHoming()</text>
+
+              <!-- C2SafetyGuard -->
+              <rect x="425" y="362" width="250" height="86" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <rect x="425" y="362" width="250" height="24" fill="#ffe4e6"/>
+              <text x="550" y="378" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">C2SafetyInterlockGuard</text>
+              <line x1="425" y1="406" x2="675" y2="406" stroke="#fda4af"/>
+              <text x="435" y="399" font-size="9.6" fill="#475569">- _holdGripOnEms : bool = true</text>
+              <text x="435" y="422" font-size="9.8" fill="#0f172a">+ CheckEmsNC(X17) : bool</text>
+              <text x="435" y="438" font-size="9.8" fill="#0f172a">+ GuardCollisionFreeHome()</text>
+
+              <!-- DigitalTwin3DScene -->
+              <rect x="768" y="195" width="320" height="120" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+              <rect x="768" y="195" width="320" height="26" fill="#f3e8ff"/>
+              <text x="928" y="212" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">DigitalTwin3DScene (FreeCAD STEP)</text>
+              <line x1="768" y1="264" x2="1088" y2="264" stroke="#cbd5e1"/>
+              <text x="778" y="237" font-size="9.8" fill="#334155">+ StepModel : Mechatronics_C2.step</text>
+              <text x="778" y="253" font-size="9.8" fill="#334155">+ AxisA_Z / AxisB_Deg / AxisE_Deg</text>
+              <text x="778" y="280" font-size="9.8" fill="#0f172a">+ UpdateJoints(Y0~Y17, dtMs) : void</text>
+              <text x="778" y="296" font-size="9.8" fill="#0f172a">+ Render32IoLedPanel(X, Y) : void</text>
+
+              <!-- StepPartModel & BandsMonitor -->
+              <rect x="768" y="352" width="154" height="96" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+              <rect x="768" y="352" width="154" height="24" fill="#f3e8ff"/>
+              <text x="845" y="368" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">RoundPartTwin</text>
+              <text x="776" y="392" font-size="9.4" fill="#334155">+ Color : Red | Black</text>
+              <text x="776" y="408" font-size="9.4" fill="#334155">+ Pose : Up | Down</text>
+              <text x="776" y="432" font-size="9.4" fill="#0f172a">+ AttachToGripOrVac()</text>
+
+              <rect x="936" y="352" width="156" height="96" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+              <rect x="936" y="352" width="156" height="24" fill="#fef3c7"/>
+              <text x="1014" y="368" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">BandsMonitor</text>
+              <text x="944" y="392" font-size="9.4" fill="#334155">- _bandsYaml : Config</text>
+              <text x="944" y="412" font-size="9.4" fill="#0f172a">+ CheckPs1EstablishMs()</text>
+              <text x="944" y="432" font-size="9.4" fill="#be123c">+ EmitIntentDraft()</text>
+
+              <!-- Relationships -->
+              <line x1="400" y1="118" x2="173" y2="195" stroke="#0f172a" stroke-width="1.8" marker-end="url(#ma)"/>
+              <line x1="550" y1="156" x2="550" y2="202" stroke="#0f172a" stroke-width="1.8" marker-start="url(#comp)"/>
+              <line x1="720" y1="118" x2="928" y2="195" stroke="#0f172a" stroke-width="1.8" marker-start="url(#comp)"/>
+
+              <line x1="107" y1="340" x2="145" y2="292" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+              <line x1="299" y1="340" x2="210" y2="292" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+
+              <line x1="550" y1="328" x2="550" y2="358" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#mr)"/>
+              <line x1="845" y1="315" x2="845" y2="352" stroke="#0f172a" stroke-width="1.8" marker-start="url(#comp)"/>
+              <text x="858" y="340" font-size="9.5" fill="#5b21b6">1..4</text>
+              <line x1="1014" y1="315" x2="1014" y2="348" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ma)"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:28px 0;"><a class="sub-day-pill" href="./mechatronics_day04.html">← Day 04 · 安全與評估</a><a class="sub-day-pill" href="./mechatronics_digital_twin.html">📋 返回機丙二總結主頁 &amp; 10大UML</a><a class="sub-day-pill active" href="./mechatronics_digital_twin.html">返回機丙二總結主頁 →</a></div>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="放大檢視">
+  </div>
+
+  <footer style="text-align:center;padding:24px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#ffffff;margin-top:32px;">
+    5-Day AI Agents Intensive Vibe Coding Course · Day 05 (規格驅動開發（Spec-First 哲學、BDD 與 Gherkin、4 層指令、5 大模式與審查代理）) 機丙二數位孿生實戰 | <a href="./mechatronics_digital_twin.html" style="color:#2563eb;text-decoration:none;font-weight:600;">返回機丙二總結主頁 ↩</a>
+  </footer>
+
+  <script>
+    const boxStates = {};
+    document.querySelectorAll('.svg-box').forEach(box => {
+      const id = box.getAttribute('data-zoom');
+      const vp = box.querySelector('.svg-viewport');
+      if (!id || !vp) return;
+      const svg = vp.querySelector('svg');
+      if (!svg) return;
+      boxStates[id] = { x: 0, y: 0, s: 1, svg };
+      let dragging = false, sx = 0, sy = 0;
+
+      vp.addEventListener('mousedown', (e) => {
+        dragging = true;
+        sx = e.clientX - boxStates[id].x;
+        sy = e.clientY - boxStates[id].y;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        boxStates[id].x = e.clientX - sx;
+        boxStates[id].y = e.clientY - sy;
+        applyBox(id);
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomBox(id, e.deltaY < 0 ? 1.1 : 0.9);
+      }, { passive: false });
+    });
+
+    function applyBox(id) {
+      const st = boxStates[id];
+      st.svg.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`;
+    }
+    function zoomBox(id, f) {
+      boxStates[id].s = Math.max(0.6, Math.min(3.0, boxStates[id].s * f));
+      applyBox(id);
+    }
+    function resetBox(id) {
+      boxStates[id].x = 0; boxStates[id].y = 0; boxStates[id].s = 1;
+      applyBox(id);
+    }
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function jumpTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function toggleTheme() {
+      const cur = document.body.getAttribute('data-theme') || 'light';
+      document.body.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+    }
+
+    // Offline VS Code Dark+ Single-Pass Syntax Highlighter (zero HTML tag corruption!)
+    function highlightCodeBlock(pre) {
+      const raw = pre.textContent;
+      const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const lines = raw.split('\n');
+      const isCSharp = /\b(public|sealed|class|using|namespace|Assert|Fact|async|await)\b/.test(raw);
+      const isPseudo = /\b(ALGORITHM|SWITCH|END LOOP|END SWITCH)\b/.test(raw);
+      const isYaml   = /^\s*(monitors:|on:|jobs:|runs-on:|threshold_max:|action:)/m.test(raw);
+      const isPs     = /\$ToolTarget|\$env:|Write-Error/.test(raw);
+
+      const csRegex = /("[^"]*"|'[^']*')|\b(0x[0-9A-Fa-f]+|\d+\.\d+|\d+)\b|\b(public|private|sealed|class|static|readonly|using|var|new|void|bool|int|byte|char|string|async|true|false)\b|\b(if|else|for|foreach|while|return|await|switch|case)\b|\b(Task|SerialPort|Parity|StopBits|CancellationToken|ReadOnlySpan|Convert|Assert|Fact|IIoAdapter|IDisposable|MitsubishiFx3uSerialClient|C2StepSequenceFsm|C2Step|IoInputs|IoOutputs)\b|\b([A-Z][A-Za-z0-9_]*)(?=\()/g;
+      const pseudoRegex = /("[^"]*"|'[^']*')|\b(ALGORITHM|INPUT|INIT|LOOP|EVERY|IF|NOT|THEN|ELSE|END|SWITCH|CASE|CONTINUE|AND|OR)\b|\b(\d+ms|\d+~\d+s|\d+s|\d+)\b|\b([A-Za-z_][A-Za-z0-9_]*)(?=\()/g;
+      const psRegex = /("[^"]*"|'[^']*')|(\$[A-Za-z0-9_:]+)|\b(if|else|exit|and|or|-match|-eq)\b|\b(Write-Error|Get-ChildItem|Get-Content|ConvertFrom-Json)\b|\b(\d+)\b/g;
+      const mdRegex = /("[^"]*"|'[^']*')|\b(dotnet|claude|git|Build|Test|Lint|Bugs|Safety|Compliance|Author|Status|Commands|Architecture)\b|\b(X\d+|Y\d+|s[0-2]|a[01]|b[01]|c0|ps1|e[01]|EMS|COS1|COS2|RL|GL|YL|FX3U|IIoAdapter|PeriodicTimer|MitsubishiFx3uSerialClient)\b|\b(\d+ms|\d+s|\d+%)\b/g;
+
+      const colored = lines.map(line => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('//')) return `<span class="hl-com">${esc(line)}</span>`;
+        if (!isCSharp && !isPseudo && /^#{1,3}\s+/.test(trimmed)) {
+          if (isYaml || isPs || trimmed.startsWith('# [') || trimmed.startsWith('# ===')) {
+            return `<span class="hl-com">${esc(line)}</span>`;
+          }
+          return `<span class="hl-head">${esc(line)}</span>`;
+        }
+        if ((isYaml || isPs) && trimmed.startsWith('#')) return `<span class="hl-com">${esc(line)}</span>`;
+
+        let codePart = line, comPart = '';
+        const cIdx = line.indexOf('//');
+        const hIdx = (!isCSharp && !isPseudo) ? line.indexOf(' #') : -1;
+        if (cIdx !== -1 && !line.slice(0, cIdx).includes('://')) {
+          codePart = line.slice(0, cIdx);
+          comPart = `<span class="hl-com">${esc(line.slice(cIdx))}</span>`;
+        } else if (hIdx !== -1) {
+          codePart = line.slice(0, hIdx);
+          comPart = `<span class="hl-com">${esc(line.slice(hIdx))}</span>`;
+        }
+
+        let s = esc(codePart);
+        if (isCSharp) {
+          s = s.replace(csRegex, (m, str, num, kw, ctrl, typ, fn) => {
+            if (str)  return `<span class="hl-str">${str}</span>`;
+            if (num)  return `<span class="hl-num">${num}</span>`;
+            if (kw)   return `<span class="hl-kw">${kw}</span>`;
+            if (ctrl) return `<span class="hl-ctrl">${ctrl}</span>`;
+            if (typ)  return `<span class="hl-type">${typ}</span>`;
+            if (fn)   return `<span class="hl-fn">${fn}</span>`;
+            return m;
+          });
+        } else if (isPseudo) {
+          s = s.replace(pseudoRegex, (m, str, ctrl, num, fn) => {
+            if (str)  return `<span class="hl-str">${str}</span>`;
+            if (ctrl) return `<span class="hl-ctrl">${ctrl}</span>`;
+            if (num)  return `<span class="hl-num">${num}</span>`;
+            if (fn)   return `<span class="hl-fn">${fn}</span>`;
+            return m;
+          });
+        } else if (isYaml) {
+          s = s.replace(/^(\s*-?\s*)([A-Za-z0-9_-]+:)/, '$1<span class="hl-key">$2</span>');
+          s = s.replace(/("[^"]*"|'[^']*')|\b(\d+\.\d+|\d+)\b/g, (m, str, num) =>
+            str ? `<span class="hl-str">${str}</span>` : `<span class="hl-num">${num}</span>`
+          );
+        } else if (isPs) {
+          s = s.replace(psRegex, (m, str, attr, ctrl, fn, num) => {
+            if (str)  return `<span class="hl-str">${str}</span>`;
+            if (attr) return `<span class="hl-attr">${attr}</span>`;
+            if (ctrl) return `<span class="hl-ctrl">${ctrl}</span>`;
+            if (fn)   return `<span class="hl-fn">${fn}</span>`;
+            if (num)  return `<span class="hl-num">${num}</span>`;
+            return m;
+          });
+        } else {
+          s = s.replace(mdRegex, (m, str, kw, typ, num) => {
+            if (str) return `<span class="hl-str">${str}</span>`;
+            if (kw)  return `<span class="hl-kw">${kw}</span>`;
+            if (typ) return `<span class="hl-type">${typ}</span>`;
+            if (num) return `<span class="hl-num">${num}</span>`;
+            return m;
+          });
+        }
+        return s + comPart;
+      }).join('\n');
+
+      pre.innerHTML = colored;
+    }
+    // Run immediately since script is at bottom of body
+    document.querySelectorAll('pre').forEach(highlightCodeBlock);
+
+  </script>
+</body>
+</html>
